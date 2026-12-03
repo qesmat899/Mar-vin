@@ -53,7 +53,7 @@
 
 ## Entscheidungen (dauerhaft, mit Datum)
 
-- UGC-Ads: fester KI-Avatar „UGC-Avatar 01“ (Bilder, Prompt, Ablauf in `playbook/azizam/ugc-avatar/`); vor dem Schalten als KI-Inhalt kennzeichnen. [Mar, 2026-12-03]
+- UGC-Ads: fester KI-Avatar „Frau Caro“ (UGC-Avatar 01) (Bilder, Prompt, Ablauf in `playbook/azizam/ugc-avatar/`); vor dem Schalten als KI-Inhalt kennzeichnen. [Mar, 2026-12-03]
 - Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #02, **nächste: #03**. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]

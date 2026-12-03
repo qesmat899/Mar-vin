@@ -1,9 +1,11 @@
-# UGC-Avatar 01 (KI-generiert)
+# UGC-Avatar 01 „Frau Caro“ (KI-generiert)
 
 Von Mar am 03.12.2026 als fester Avatar für UGC-Ads gewählt („merke dir diesen Avatar“). Erstes Video mit ihr:
 Velvet Vanilla, 5 s, 9:16 (Pixelcut, Asset `asset_572881e61f814c34a1e67285834ba2c2`), von Mar als „perfekt“ bewertet.
 
-**Keine echte Person.** Kein Name, keine erfundene Biografie, keine Kundenaussagen in ihrem Mund (Briefing:
+Name: **Frau Caro** (von Mar am 03.12.2026 vergeben).
+
+**Keine echte Person.** Keine erfundene Biografie, nicht als echte Kundin oder Creatorin ausgeben, keine Kundenaussagen in ihrem Mund (Briefing:
 „Testimonials echt“, keine erfundenen Bewertungen). Vor dem Schalten als KI-Inhalt kennzeichnen (Meta/TikTok-Regeln).
 
 ## Referenzbilder
