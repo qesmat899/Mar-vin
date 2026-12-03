@@ -64,6 +64,7 @@ REGISTRY: list[tuple[str, str, str, str]] = [
     ("playbook/azizam/SYSTEM-AUFBAU.md", "ACTIVE", "Aufbauplan des Systems", ""),
     ("playbook/azizam/swipe-file.md", "ACTIVE", "Kundenzitate (wörtlich, mit Quelle)", ""),
     ("playbook/azizam/creator-outreach.csv", "ACTIVE", "Creator-Tracking (noch leer)", ""),
+    ("playbook/azizam/ugc-avatar/*", "ACTIVE", "KI-Avatar für UGC-Ads: Referenzbilder, Prompt, Regeln", ""),
     ("playbook/azizam/*", "REFERENCE", "Playbook-Umsetzung (Markt, Personas, Angles, Recht …)", ""),
     ("playbook/SYSTEM.md", "REFERENCE", "Playbook auf einer Seite", ""),
     ("playbook/README.md", "REFERENCE", "Übersicht Playbook-Ordner", ""),
