@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-11-21 [Code]
+> Zuletzt aktualisiert: 2026-12-03 [Code]
 
 ---
 
@@ -116,16 +116,13 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
+- **2026-12-03 [Code]** Logo druckfertig (Auftrag Mar): Rahmen und „FRAGRANCES“ entfernt, als Vektor nachgezeichnet. Druck-PDF Gold CMYK 35/42/77/25 (aus dem Logo gemessen; Markenfarbe legt Mar fest), PDF/X-3 mit ISO Coated v2 300 % nach Flyeralarm-Checkliste, dazu Schwarz K 100, SVG, PNG 300 dpi und die Wortmarke einzeln in `marke/logo/` (Mindestgröße und Vorgaben in der README). Pixelcut-Hochskalieren war in der Sitzung nicht freigegeben.
 - **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
 - **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).
-- **2026-11-20 [Code]** Teaser live: Kollektion `drop-1` (fünf Düfte), fünf Fragezeichen-Karten, neun im Nebel („Bald geht es weiter“, Mar); Startseite ohne „Begriffe“, Footer ohne Newsletter und Menü, nur Aufklappmenü „Rechtliches“ (Impressum, AGB, Widerruf, Versand, Datenschutz, Kontakt; deutsche Bezeichnungen im Theme, weil die Shop-Grundsprache Englisch ist); Nebel als WebGL-Wolke neu (Mars Kritik an der CSS-Wolke), Theme mit Mars Go neu veröffentlicht; 14 Düfte auf „Entwurf“ (Direktlinks 404). Skill `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI) angelegt.
-- **2026-11-20 [Code]** Preisleiter B (`D-007`) live in Shopify. Drop 1 (`D-008`): Velvet Vanilla, Dolce Sole, Orphéa, Calura, Assassin. Theme-Kopie „Azizam – Drop 1 Teaser 20.11. (Claude)“: 5 Fragezeichen-Karten (Hinweis aus Metafeld `noten`) + 9 im Nebel (Kennung d01–d14, Zuordnung in der Block-Notiz), Kollektion `drop-1` angelegt, Warteliste mit Tags `warteliste`/`interesse-dXX`, Favoriten = Drop 1, alte Launch-Liste aus; nichts veröffentlicht. Cookie-Banner läuft, Meta/TikTok-Pixel fehlen (Apps, Mar).
-- **2026-11-09 [Code]** Duftberater neu (Auftrag Mar): adaptive Beratung (3–5 einfache Fragen, Mittel 4,1), Freitext neu (Abneigung hart, „nicht zu …“ weich), Bewertung nach Duftprofil (12 Merkmale mit Status bestätigt/geschätzt/unbekannt), Ergebnis ohne Prozent mit Begründung, Unterschied der Alternativen, 10-ml-Link und Nachjustieren. 17 Metafeld-Definitionen `azizam_profil.*` in Shopify angelegt (Pflege im Admin), Kontrolle `npm run profile`. 119 Tests grün; `npm run qualitaet`: 41/41 Kundenprofile, 0 Verstöße, 1,1 % leer. Offen: Dolce Sole 21,9 % Platz 1 (Ziel ≤ 15 %), Profilwerte von Mar bestätigen.
 
 ### Verlauf (zusammengefasst)
 
-- 2026-11-04/09: Gesamtcheck Live-Seite, Versandprofil (4,95 € unter 20 €), Discovery-Set live; Duftberater als React-Insel mit Metafeldern `azizam_berater.*`; Bildreihenfolge getauscht (Stimmungsbild zuerst).
-- 2026-10-02/04: SYNC.md, `CLAUDE-MASTER.md` und `ARBEITSWEISE.md` angelegt.
+- 2026-11-04/20: Gesamtcheck Live-Seite, Versandprofil (4,95 € unter 20 €), Discovery-Set live; Duftberater als React-Insel, seit 09.11. adaptiv mit Duftprofil (Metafelder `azizam_profil.*`; offen: Dolce Sole 21,9 % Platz 1, Profilwerte von Mar bestätigen); 20.11. Preisleiter B (`D-007`) und Drop 1 (`D-008`) live, Teaser mit WebGL-Nebel, die 14 dunklen auf „Entwurf“, Skill `ui-komponenten`.
 
 ---
 
