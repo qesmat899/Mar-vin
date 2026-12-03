@@ -30,3 +30,7 @@ Echte Hauttextur, kein starker Beauty-Filter. Setting bisher: Altstadt-Gasse mit
    Produktbild als `elements`. Deckel bleibt zu, kein Sprühen.
 3. Kosten bisher: 2 Startbilder 90 Credits, 5-s-Video 120 Credits. Das Video kommt ohne Tonspur; Sound in
    CapCut/TikTok/Instagram ergänzen.
+4. **Mit Sprache:** `gemini-omni-1.1`, 5 s, 9:16, 1080p (165 Credits), nur `start_frame` + `end_frame`, **kein**
+   `references`-Bild (sonst ignoriert das Modell das Startbild und erzeugt eine andere Frau). Prompt beginnt mit
+   „Animate this exact photo …“, Satz wörtlich in Anführungszeichen, Aussprache „ah-zee-ZAHM“. Erzeugt Stimme,
+   Lippenbewegung und Umgebungston in einem.
