@@ -55,6 +55,7 @@
 
 - **Preis-, Sortiments- & Launch-Strategie freigegeben** (Referenz: `playbook/azizam/preis-launch-strategie.md`): 50 ml 39,90 €, 30 ml 29,90 €, 10 ml gestrichen (`D-010`); Probierset 5 × 2 ml 9,90 € mit Gutschein (`D-011`); Versand 4,90 €, frei ab 59 € (`D-012`); Bundles „Tag & Abend“ und 3 × 30 ml, kein Dauerrabatt (`D-013`); Dankeskarte + 2-ml-Probe eines anderen Dufts (`D-014`); Launch neue Linie März/April 2027, keine Vorbestellungen (`D-015`). Ersetzt `D-004`, `D-006`, `D-007`. Gilt sofort, beide Proben liegen bei, Flakonpreis vorläufig 4,14 € (`komponenten.csv`, ASSUMPTION) bis Mar den endgültigen nennt. [Mar, 2026-11-25]
 - Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #07, **nächste: #08**. [Mar, 2026-11-09]
+- UGC-Ads: fester KI-Avatar „Frau Caro“ (UGC-Avatar 01) (Bilder, Prompt, Ablauf in `playbook/azizam/ugc-avatar/`); vor dem Schalten als KI-Inhalt kennzeichnen. [Mar, 2026-12-03]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
 - Theme-Änderungen als Kopie statt GitHub-Verbindung. [Mar, 2026-11-04]
