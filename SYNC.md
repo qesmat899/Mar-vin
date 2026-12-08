@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-12-03 [Code]
+> Zuletzt aktualisiert: 2026-12-08 [Code]
 
 ---
 
@@ -42,8 +42,9 @@
 
 ## Aktueller Stand (überschreiben, nicht anhängen)
 
-- Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar (Kaufweg bis Warenkorb am 21.11. geprüft). Positionierung noch nicht festgelegt.
-- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), **seit 25.11. nur 30/50 ml zu 29,90/39,90 €** (`D-010`), Probierset statt Discovery-Set (`D-011`), Versand 4,90 €/frei ab 59 € (`D-012`), Bundles als automatische Rabatte (`D-013`); Grundpreis €/100 ml an allen Preisen. **Shop ist passwortgeschützt** (geprüft 25.11.). #03–#06 (Passwortseite) entstanden 23./24.11. ohne Eintrag hier. Live seit 25.11. (Mar): „Azizam #07 – Preise & Probierset 25.11. (Claude)“ = #06 + neue Texte. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
+- Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar. Stand Shopify 08.12.: 0 Bestellungen, 323 Besuche (280 direkt), 3 Kontakte auf der Warteliste. Positionierung noch nicht festgelegt.
+- **Launch-Plan (Vorschlag 08.12., Artifact „Azizam Launch-Plan Yalda“, Aufgaben im Todoist-Abschnitt „Launch Yalda 21.12.“):** Presale als Early Access aus dem Drop-01-Bestand (Freundeskreis ab 10.12., Warteliste/Social ab 14.12., Weihnachts-Bestellschluss Do 17.12.), öffentlicher Launch Mo 21.12. (Yalda), Silvester bis 27.12., Werbung klein ab 21.12. und Test im Januar. Wartet auf Mars Entscheidungen (siehe Offene Fragen).
+- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), **seit 25.11. nur 30/50 ml zu 29,90/39,90 €** (`D-010`), Probierset statt Discovery-Set (`D-011`), Versand 4,90 €/frei ab 59 € (`D-012`), Bundles als automatische Rabatte (`D-013`); Grundpreis €/100 ml an allen Preisen. Shop ist öffentlich erreichbar (Produktseite ohne Passwort, geprüft 08.12.; am 25.11. war er passwortgeschützt). #03–#06 (Passwortseite) entstanden 23./24.11. ohne Eintrag hier. Live seit 25.11. (Mar): „Azizam #07 – Preise & Probierset 25.11. (Claude)“ = #06 + neue Texte. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
 - **Drop-1-Teaser live (20.11.):** Theme „Azizam – Drop 1 Teaser 20.11. (Claude)“ von Mar veröffentlicht; Nebel als WebGL-Wolke (nach Aceternity „cloud-shader“, `assets/azizam-nebel.js` nur im Theme, Lizenz) live mit Mars Go. Die 14 dunklen Düfte stehen in Shopify auf „Entwurf“ (Ausblenden aus dem Kanal ist über den Konnektor gesperrt; Mars Go 20.11.); zum Enthüllen wieder auf „Aktiv“.
@@ -61,11 +62,10 @@
 - Theme-Änderungen als Kopie statt GitHub-Verbindung. [Mar, 2026-11-04]
 - Azizam-Namen für alle 19 Düfte (Liste in `duefte.csv`); Markenprüfung der Namen und Intensität 1–5 je Duft (Metafeld `azizam.intensitaet`) von Mar als erledigt bestätigt. [Mar, 2026-11-03]
 - Start mit **30 ml und 50 ml**. **100 ml kommt später**, wenn sich einige 30/50-ml-Flaschen verkauft haben. [Mar, 2026-10-03]
-- Stil: luxuriös mit Goldakzent, hohe schlanke Form, Glas nicht foliert, Magnetkappe gewünscht. Max. ca. 3 € pro Flakon, erste Bestellung 100–200 Stück. [Chat, 2026-10]
-- Drei zuvor vorgeschlagene Standardflakons (schwarz/kantig, mattschwarz mit Goldkappe, schwer quadratisch mit Box) wurden abgelehnt.
-- Eigene Kreation/Sample erst später.
+- Stil: luxuriös mit Goldakzent, hohe schlanke Form, Glas nicht foliert, Magnetkappe gewünscht. Max. ca. 3 € pro Flakon, erste Bestellung 100–200 Stück. Abgelehnt: drei Standardflakons (schwarz/kantig, mattschwarz mit Goldkappe, schwer quadratisch mit Box). Eigene Kreation/Sample erst später. [Chat, 2026-10]
 - Bleiben gültig aus dem Playbook (09/2026): 30 % Duftöl als Kernversprechen; keine erfundenen Bewertungen; keine Herstellungsaussagen wie „Handgefertigt in Deutschland“, „Seltene Zutaten“, „Haute Parfumerie“. [Mar, 2026-10-03]
 - Les Sables Roses ist im Sortiment (`D-002`). [Mar, 2026-10-16]
+- Launch-Planung ohne Rechtsteil: Rechtliches erledigt Mar selbst. [Mar, 2026-12-08]
 - Kein Privatkram im Repo: Adresse, Telefon, USt-IdNr. stehen nur im Impressum. [Mar, 2026-10-03]
 - Buchhaltung macht der Steuerberater (kein Buchhaltungsprogramm). Geschäftsjahr = Kalenderjahr. Wochenüberblick montags. Claude-Plan: Pro. Geschäfts-E-Mail ist `azizamfragrance@gmail.com` (ohne „s“). [Mar, 2026-10-04]
 
@@ -73,6 +73,7 @@
 
 ## Offene Fragen
 
+- **Launch Yalda – Mar entscheidet:** (1) Termin öffentlicher Launch (Vorschlag Mo 21.12.) · (2) Presale = Early Access aus Bestand oder Vorbestellung der neuen Flakons (Vorbestellung würde `D-015` „keine Vorbestellungen“ ändern) · (3) Extra statt Rabatt (`D-013`): nummerierte Drop-01-Flasche, Geschenkset 44,90 € oder nur Proben · (4) Werbung Dezember 10 €/Tag ab 21.12. (≈ 110 €) ja/nein. Dazu: Sind die 99 Flaschen in Shopify (je Duft 10 × 30 ml + 10 × 50 ml) abgefüllt und versandfertig? Erst dann Texte mit Stückzahl.
 - **Bestand klären:** In Shopify stehen je Duft 10 Stück pro Größe (10/30/50 ml = 900 ml Duft, Mar 04.11.); die letzte Bestandsaufnahme im Repo (07.10., `bestand_bewegungen.csv`) zeigt bei allen Düften außer Velvet Vanilla weniger Duft (z. B. Sicilia Nobile ca. 95 ml). Mar: gibt es neuere Zugänge oder schon abgefüllte Flaschen? Dann in `bestand_bewegungen.csv` nachtragen.
 - KI-Duftberater: Claude-API-Kosten (geschätzt ca. 0,02 $ je Beratung mit Sonnet 5.5, Tageslimit 300) und Vercel-Hosting brauchen Mars Zustimmung; API wird separat von Pro bezahlt. Kopf-/Herz-/Basisnote, Haltbarkeit, Sillage sind für alle Düfte UNKNOWN (Vorlage: `npm run luecken`).
 - UI-Bibliotheken shadcn/ui, Magic UI, Aceternity UI über Skill `ui-komponenten` nutzbar (frei, ohne Schlüssel; Mar 20.11.). 21st.dev: Der hinterlegte Schlüssel wird nicht als Konto erkannt (Antwort „signed-out“, nur 2 freie Abrufe/Tag; Hauptdomain `21st.dev` ohne Schlüssel, nur `api.21st.dev` bekommt ihn). Mar prüft Schlüssel bzw. Abo; der Duftberater braucht 21st.dev nicht.
@@ -88,7 +89,6 @@
 - Kosmetikrecht: Die Fabrik stellt die nötigen Dokumente bereit (Sicherheitsbewertung, INCI u. a.), Mar trägt die Produkte selbst im CPNP-Portal der EU ein (Mar, 04.10.). Offen: Liste der Fabrik-Dokumente prüfen (deckt sie CPSR/PIF-Inhalte und die erweiterte Allergen-Kennzeichnung nach VO (EU) 2023/1545 ab?), CPNP-Eintrag je Duft vor dem ersten Onlineverkauf.
 - Zwei Duftlinien (Heritage/Editions) aus dem Playbook: offen. Mar entscheidet erst, wenn Flakon, Verpackung und Tüte endgültig gekauft sind (Suche läuft, Stand 16.10.).
 - Shop-Grundsprache ist Englisch (Rechtstext-Titel, „Email address“ u. a. erscheinen englisch). Vorschlag: in Shopify unter Einstellungen → Sprachen Deutsch als Standard setzen (Mar).
-- Positionierung und Markenauftritt für die Zielgruppe.
 
 ---
 
@@ -97,11 +97,11 @@
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
 | Mar | Testbestellung: 4,90 € unter 59 €, kostenlos ab 59 € nach Rabatten? (Entwurfsrechnung im Admin zeigte 5,99 €/Express 9,99 €, Herkunft unklar) · Bestellbestätigungs-E-Mail: Satz „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“ ergänzen · AGB § 1: Domain azizamfragrances.de statt .com · Code `PROBIERSET` auf die Karte im Probierset | offen |
+| Mar | Launch Yalda: 4 Entscheidungen + Bestandszahl an Claude, dann Aufgaben im Todoist-Abschnitt „Launch Yalda 21.12.“ (Apps „Facebook & Instagram“, „TikTok“, „Google & YouTube“ verbinden inkl. Double-Opt-in und Testkauf, Freundeskreis, Creator, Filmtag 12.12.) | offen |
+| Code | Nach Mars Entscheidungen: Theme-Kopie #08 (Weihnachts-Bestellschluss-Banner, Early-Access-Hinweis, Countdown auf 21.12.), 14 Skripte mit Captions, 3 Mails (14./17./21.12.), Ad-Texte; Montags-Zahlen aus Shopify | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
-| Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
 | Mar | Shop-Livegang: Shopify-Einstellungen (Sprache Deutsch, Shopname, Steuern aus, Versand, Zahlung), Rechtstexte, dann Theme veröffentlichen und Passwort entfernen. Checkliste im Chat vom 03.11. | in Arbeit |
-| Mar | PR #6 prüfen und über das Merge nach `Azizam` entscheiden (offene Punkte in der PR-Beschreibung) | offen |
 | Mar | Flakon (30 ml), Etikett und Verpackung selbst klären — ohne Claude, bis Mar es wieder einbringt | offen |
 | Code | Struktur für Marketing-/Wachstums-Skills im Repo vorbereiten | offen |
 | Mar | KI-Duftberater freischalten: (1) Anthropic-API-Schlüssel anlegen, (2) Claude Code anlegen lassen: Vercel-Projekt `azizam-berater` (Team MARN), Schlüssel trägt Mar dort selbst ein, (3) Theme-Kopie „Azizam – KI-Duftberater 05.11. (Claude)“ prüfen und veröffentlichen, (4) API-Adresse in der Section eintragen. Anleitung: `shopify/berater/README.md` | offen |
@@ -115,15 +115,13 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
+- **2026-12-08 [Code]** Launch-Plan auf Mars Wunsch (Launch in 2 Wochen mit Presale, Kanäle TikTok/Instagram/Meta/Google; ohne Rechtliches): Artifact „Azizam Launch-Plan Yalda“ mit Zeitstrahl, Kanalbewertung, Tag-für-Tag-Plan, Hooks, Drehliste und Vorlagen; 15 Aufgaben in Todoist. Grundlage: Shopify-Abfrage 08.12., Ledger `D-009`–`D-015`, DHL-Frist Weihnachten (Abgabe bis Mo 21.12.). Offene Branches (Strategie 25.11., Logo, Frau Caro) in `claude/hopeful-cerf-owcl5x` zusammengeführt.
 - **2026-12-03 [Code]** Logo druckfertig (Auftrag Mar): auf Mars Wunsch komplett nach ihrer neuen Logo-Vorlage (Wortmarke + großes Emblem) als Vektor nachgezeichnet, ersetzt die erste Fassung. Hauptlogo mit ausgesparten Gravurlinien (ab ca. 40 mm Breite), `azizam-logo-klein_*` flach (ab ca. 20 mm), Wortmarke einzeln. Gold CMYK 35/42/77/25 (gemessen; Markenfarbe legt Mar fest), PDF/X-3 mit ISO Coated v2 300 % nach Flyeralarm-Checkliste, dazu K 100, SVG, PNG in `marke/logo/` (README). Pixelcut-Hochskalieren war nicht freigegeben.
 - **2026-11-25 [Code]** Preis-, Sortiments- & Launch-Strategie (von Mar freigegeben) als `playbook/azizam/preis-launch-strategie.md` abgelegt und in den Ledger übernommen (`D-010`–`D-015`, ersetzt `D-004`/`D-006`/`D-007`). Mit Mars Go sofort in Shopify: Preise 29,90/39,90 €, 19 × 10 ml gelöscht, Discovery-Set Entwurf, Probierset angelegt, Code `PROBIERSET`, automatische Rabatte Duo/3 × 30 ml, Versand 4,90 €/frei ab 59 €; Menü, Seiten „Versand und Lieferung“ und „Kontakt“ angepasst; Texte in Theme-Kopie #07. Komplettprüfung danach: Vertrauensleiste (Standard „ab 60 €“), Duftberater-Links („Discovery Set“) korrigiert, #07 neu veröffentlicht (Änderungen waren noch nicht live); Tags Tagesduft/Abendduft aus Metafeld Tageszeit; `brand.json` und Playbook-Kapitel auf `D-010`–`D-015`.
-- **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
-- **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).
-- **2026-11-20 [Code]** Teaser live: Kollektion `drop-1` (fünf Düfte), fünf Fragezeichen-Karten, neun im Nebel („Bald geht es weiter“, Mar); Startseite ohne „Begriffe“, Footer ohne Newsletter und Menü, nur Aufklappmenü „Rechtliches“ (Impressum, AGB, Widerruf, Versand, Datenschutz, Kontakt; deutsche Bezeichnungen im Theme, weil die Shop-Grundsprache Englisch ist); Nebel als WebGL-Wolke neu (Mars Kritik an der CSS-Wolke), Theme mit Mars Go neu veröffentlicht; 14 Düfte auf „Entwurf“ (Direktlinks 404). Skill `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI) angelegt.
 
 ### Verlauf (zusammengefasst)
 
-- 2026-11-04/20: Gesamtcheck Live-Seite, Versandprofil (4,95 € unter 20 €), Discovery-Set live; Duftberater als React-Insel, am 09.11. adaptiv neu (Metafelder `azizam_profil.*`; offen: Dolce Sole zu oft Platz 1, Profilwerte von Mar bestätigen); 20.11. Preisleiter B (`D-007`, inzwischen ersetzt) live, Drop 1 (`D-008`) mit Kollektion `drop-1` und Teaser-Theme.
+- 2026-11-04/21: Gesamtcheck Live-Seite, Discovery-Set, Duftberater als React-Insel (09.11. adaptiv, Metafelder `azizam_profil.*`; offen: Dolce Sole zu oft Platz 1, Profilwerte von Mar bestätigen); 20./21.11. Drop 1 (`D-008`) mit Teaser (Kollektion `drop-1`, WebGL-Nebel, übrige Düfte auf „Entwurf“), Grundpreis €/100 ml, Probe zu jeder Flasche (`D-009`), Theme-Kopie #02 „Next Level“.
 - 2026-10-02/04: SYNC.md, `CLAUDE-MASTER.md` und `ARBEITSWEISE.md` angelegt.
 
 ---

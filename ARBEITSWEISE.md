@@ -34,11 +34,11 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 5. **Wiederholt sich etwas dreimal → Skill oder Automatik daraus machen.**
 6. **Entscheiden tut Mar.** Claude liefert Optionen mit Begründung.
 
-## Gerade dran (Stand 21.11.2026)
+## Gerade dran (Stand 08.12.2026)
 
+- **Launch Yalda 21.12.:** 4 Entscheidungen + Bestandszahl → **Mar**; Theme-Kopie #08, Skripte, Mails, Ad-Texte → **Code**; Filmen, Posten, DMs, Packen → **Mar** (Plan: Artifact „Azizam Launch-Plan Yalda“, Aufgaben in Todoist)
 - **Website „Next Level“:** Theme-Kopie „Azizam #02 – Next Level 21.11. (Claude)“ in der Vorschau ansehen und veröffentlichen, PR mergen → **Mar**; Feinschliff nach Rückmeldung → **Code**
 - **KI-Duftberater:** nach dem Merge prüfen, ob Vercel neu gebaut hat und `/api/status` + Anfrage von .de klappen; sonst `ERLAUBTE_HERKUNFT` in Vercel ergänzen → **Mar** (Vercel) / **Code**
-- **Release nach außen (Instagram, Meta Ads, TikTok):** Pixel/Einwilligung, „Vor den Pixeln“-Liste in Todoist → **Mar**; Texte und Hooks → **Chat**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
 - **Logo drucken:** Dateien in `marke/logo/` (Druck-PDF für Flyeralarm, welche Datei ab welcher Größe: README); Gold als Markenfarbe bestätigen → **Mar**; Layout je Produkt (Etikett, Karte) mit Beschnitt → **Code**
 - Flakon + Verpackung finden → **Chat**
