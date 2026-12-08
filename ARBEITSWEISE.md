@@ -36,7 +36,7 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 
 ## Gerade dran (Stand 08.12.2026)
 
-- **Launch Yalda 21.12.:** 4 Entscheidungen + Bestandszahl → **Mar**; Theme-Kopie #08, Skripte, Mails, Ad-Texte → **Code**; Filmen, Posten, DMs, Packen → **Mar** (Plan: Artifact „Azizam Launch-Plan Yalda“, Aufgaben in Todoist)
+- **Launch Yalda 21.12.:** Theme-Kopie „Azizam #08 – Yalda-Vorbestellung 08.12. (Claude)“ ansehen und veröffentlichen (bis Do 10.12. früh), Ombroso als zehnten Duft bestätigen → **Mar** (Shopify); Skripte, Mail-Entwürfe, Meta-Anzeigentexte → **Code**; Filmen, Posten, DMs, Abfüllen, Packen → **Mar** (Plan: Artifact „Azizam Launch-Plan Yalda“, Aufgaben in Todoist)
 - **Website „Next Level“:** Theme-Kopie „Azizam #02 – Next Level 21.11. (Claude)“ in der Vorschau ansehen und veröffentlichen, PR mergen → **Mar**; Feinschliff nach Rückmeldung → **Code**
 - **KI-Duftberater:** nach dem Merge prüfen, ob Vercel neu gebaut hat und `/api/status` + Anfrage von .de klappen; sonst `ERLAUBTE_HERKUNFT` in Vercel ergänzen → **Mar** (Vercel) / **Code**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
