@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-11-25 [Code]
+> Zuletzt aktualisiert: 2026-12-03 [Code]
 
 ---
 
@@ -114,6 +114,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
+- **2026-12-03 [Code]** Logo druckfertig (Auftrag Mar): auf Mars Wunsch komplett nach ihrer neuen Logo-Vorlage (Wortmarke + großes Emblem) als Vektor nachgezeichnet, ersetzt die erste Fassung. Hauptlogo mit ausgesparten Gravurlinien (ab ca. 40 mm Breite), `azizam-logo-klein_*` flach (ab ca. 20 mm), Wortmarke einzeln. Gold CMYK 35/42/77/25 (gemessen; Markenfarbe legt Mar fest), PDF/X-3 mit ISO Coated v2 300 % nach Flyeralarm-Checkliste, dazu K 100, SVG, PNG in `marke/logo/` (README). Pixelcut-Hochskalieren war nicht freigegeben.
 - **2026-11-25 [Code]** Preis-, Sortiments- & Launch-Strategie (von Mar freigegeben) als `playbook/azizam/preis-launch-strategie.md` abgelegt und in den Ledger übernommen (`D-010`–`D-015`, ersetzt `D-004`/`D-006`/`D-007`). Mit Mars Go sofort in Shopify: Preise 29,90/39,90 €, 19 × 10 ml gelöscht, Discovery-Set Entwurf, Probierset angelegt, Code `PROBIERSET`, automatische Rabatte Duo/3 × 30 ml, Versand 4,90 €/frei ab 59 €; Menü, Seiten „Versand und Lieferung“ und „Kontakt“ angepasst; Texte in Theme-Kopie #07. Komplettprüfung danach: Vertrauensleiste (Standard „ab 60 €“), Duftberater-Links („Discovery Set“) korrigiert, #07 neu veröffentlicht (Änderungen waren noch nicht live); Tags Tagesduft/Abendduft aus Metafeld Tageszeit; `brand.json` und Playbook-Kapitel auf `D-010`–`D-015`.
 - **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
 - **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).

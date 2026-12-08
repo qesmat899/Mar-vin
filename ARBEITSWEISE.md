@@ -40,6 +40,7 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 - **KI-Duftberater:** nach dem Merge prüfen, ob Vercel neu gebaut hat und `/api/status` + Anfrage von .de klappen; sonst `ERLAUBTE_HERKUNFT` in Vercel ergänzen → **Mar** (Vercel) / **Code**
 - **Release nach außen (Instagram, Meta Ads, TikTok):** Pixel/Einwilligung, „Vor den Pixeln“-Liste in Todoist → **Mar**; Texte und Hooks → **Chat**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
+- **Logo drucken:** Dateien in `marke/logo/` (Druck-PDF für Flyeralarm, welche Datei ab welcher Größe: README); Gold als Markenfarbe bestätigen → **Mar**; Layout je Produkt (Etikett, Karte) mit Beschnitt → **Code**
 - Flakon + Verpackung finden → **Chat**
 - `CLAUDE-MASTER.md` ins Projekt „Azizam“ hochladen, globale Anweisung + Memory aus `playbook/templates/claude-anweisungen.md` setzen → **Mar** (claude.ai)
 - Azizam-System nach `playbook/azizam/SYSTEM-AUFBAU.md` aufbauen: jetzt Stufe 0–1 (Profil steht, Montag „Monday brief“, Wettbewerbs- und Rechts-Routine) → **Code**/**Cloud-Routine**

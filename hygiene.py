@@ -74,6 +74,7 @@ REGISTRY: list[tuple[str, str, str, str]] = [
     ("frontend/*", "REFERENCE", "3D-Flakon-Komponenten (warten auf Flakon)", ""),
     ("shopify/berater/*", "ACTIVE", "Quelle des Duftberaters (React-Insel); Build schreibt nach shopify/theme/assets/azizam-berater.*", ""),
     ("shopify/theme/*", "ACTIVE", "Eigene Azizam-Bausteine fürs Shopify-Theme (Quelle für das Entwurfs-Theme)", ""),
+    ("marke/logo/*", "ACTIVE", "Logo-Dateien (Druck-PDF CMYK für Flyeralarm, SVG, PNG); Farbwerte und Mindestgröße in README", ""),
 ]
 
 # Eindeutig temporär oder generiert: darf nicht dauerhaft im Repo liegen.

@@ -76,6 +76,7 @@ Experimente) stehen nur im Decision Ledger `azizam/commercial/entscheidungen.csv
 | 09/2026 | **Herstellungs-Aussagen kommen von der Website runter** („Handgefertigt in Deutschland", „Seltene Zutaten", „Haute Parfumerie", der Komposition-Absatz). Regeln und Ersatztexte für den Neustart: `azizam/07-recht-retention.md`. |
 | 09/2026 | **Der Bewertungsblock kommt runter** (4.8 von 5, 247 Bewertungen, drei Testimonials) — ohne echte Verkäufe wettbewerbswidrig. Ersetzt durch Risikoumkehr über das 30-Tage-Rückgaberecht. |
 | 09/2026 | **30 ml wird online nicht beworben** — unter 30 € trägt der Preis kein Paid Media. Bleibt als Einstieg und Post-Purchase-Upsell. Beruht auf dem alten Preis 29,99 € `OUTDATED`; mit echten Preisen neu prüfen. |
+| 03.12.2026 | **Neues Logo:** Mars neue Vorlage (Wortmarke „AZIZAM“ + großes Emblem mit Flakon und Ranken) ersetzt das bisherige Logo. Druck- und Webdateien in `marke/logo/`. |
 
 ### Was offen ist
 
