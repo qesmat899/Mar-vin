@@ -93,7 +93,7 @@ Regeln:
 
 ## 9. Timing & Saison
 
-- **Black Friday (27.11.2026) / Weihnachten 2026:** neue Flakons nicht verfügbar → nur mit bisheriger Ware oder gar nicht mitmachen; **keine Vorbestellungen**
+- **Black Friday (27.11.2026) / Weihnachten 2026:** neue Flakons nicht verfügbar → nur mit bisheriger Ware oder gar nicht mitmachen; **keine Vorbestellungen** (am 08.12.2026 geändert: Vorbestellung der 10 Winterdüfte bis 18.12., Versand 19.12., Launch 21.12., siehe `D-016`)
 - **Valentinstag 2027:** wahrscheinlich zu knapp
 - **Launch neue Linie: März/April 2027**, danach Hauptsaison **Abibälle, Abschlussfeiern, Festivals (Mai–Juli)** → genau die Zielgruppe und das Argument "Abend-Duft"
 - Muttertag 9.5.2027 + Hochzeitssaison → 30 ml und Geschenkset
