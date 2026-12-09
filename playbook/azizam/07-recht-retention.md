@@ -104,6 +104,36 @@ Privatverkauf (ob Privatverkauf zulässig ist, beurteilt der Skill `azizam-compl
 ☐ Streichpreise nur mit niedrigstem Preis der letzten 30 Tage · ☐ LUCID-Registrierung + Systembeteiligung (VerpackG) ·
 ☐ GPSR: Herstellerangaben, verantwortliche Person, Sicherheitshinweise auf Produktseite · ☐ Kündigungsbutton (§ 312k BGB) sobald Wardrobe-Abo live.
 
+### Website-Check nach dem Release (20 Punkte)
+
+> **Wann:** nach dem Release, nicht davor (Mar, 09.12.2026), am Live-Shop. **Quelle der Liste:** Instagram-Reel von
+> @niki.aroca („20 things to ask Claude so your site doesn't get sued“), nur Stichworte. Die Einordnung für Azizam
+> (DE/EU) ist von Claude, keine Rechtsberatung; ⚠️ = Rechtsstand vor dem Check mit Primärquelle prüfen.
+> Ablauf: Claude prüft den Live-Shop (Text, Klickwege, automatische Barrierefreiheits-Prüfung), Mar entscheidet über Änderungen.
+
+| # | Punkt | Was bei Azizam zu prüfen ist |
+|---|---|---|
+| 1 | Datenschutzerklärung | nennt alle Dienste, die wirklich laufen (Shopify, Zahlungsanbieter, Pixel, Mail-Tool, KI-Duftberater über Vercel/Anthropic) |
+| 2 | AGB | passen zu Widerruf, Versand, Zahlungsarten und § 19 UStG; keine Shopify-Standardtexte auf Englisch |
+| 3 | Cookie-Richtlinie | in DE meist Teil der Datenschutzerklärung; Liste stimmt mit den tatsächlich gesetzten Cookies überein |
+| 4 | Cookie-Einwilligung | § 25 TDDDG: „Ablehnen“ gleichwertig auf erster Ebene; Pixel und Analytics feuern erst nach Zustimmung (Netzwerk-Test) |
+| 5 | Erstattung / Widerruf | Widerrufsbelehrung + Musterformular; ⚠️ Widerrufsfunktion („Widerrufsbutton“) nach RL (EU) 2023/2673 ab 19.06.2026 prüfen; keine eigene Behauptung, geöffnetes Parfum sei ausgeschlossen, ohne Prüfung |
+| 6 | Einwilligung bei Formularen | Warteliste/Newsletter: Double-Opt-in, Hinweis auf Datenschutz; Kontaktformular ohne vorangekreuzte Häkchen |
+| 7 | Nur notwendige Daten | Formulare fragen nur ab, was gebraucht wird (Art. 5 DSGVO), z. B. Warteliste nur E-Mail |
+| 8 | Analytics-Tracking | Shopify-Analytics, Meta-/TikTok-Pixel: nur mit Einwilligung, in der Datenschutzerklärung genannt |
+| 9 | Drittanbieter-Einbettungen | Videos, Schriften, Instagram/TikTok-Einbettungen, Duftberater-Skript: laden sie vor der Einwilligung Daten nach außen? |
+| 10 | Barrierefreiheit | ⚠️ BFSG seit 28.06.2025; Ausnahme für Kleinstunternehmen bei Dienstleistungen prüfen; unabhängig davon WCAG 2.1 AA als Maßstab |
+| 11 | Alt-Texte | alle Produkt-, Hero- und Kachelbilder in Shopify mit sinnvollem Alt-Text |
+| 12 | Farbkontraste | Gold auf Dunkel bzw. Creme, Nebel-Teaser, Preise: Kontrast mind. 4,5 : 1 für Text |
+| 13 | Tastaturbedienung | Duftberater, Warteliste, Warenkorb, Aufklappmenü „Rechtliches“, Cookie-Banner ohne Maus bedienbar, Fokus sichtbar |
+| 14 | Klare Button-Beschriftungen | Icon-Buttons (Favoriten, Warenkorb, Menü) mit Beschriftung; Bestellbutton „zahlungspflichtig bestellen“ (§ 312j BGB) |
+| 15 | Fake-Bewertungen | keine erfundenen oder gefilterten Bewertungen/Testimonials (§ 5b UWG); Hinweis, ob und wie Bewertungen geprüft werden |
+| 16 | Unbelegte Behauptungen | alle Texte gegen die Verbotsliste in `brand-briefing.md` und Art. 20 Kosmetik-VO (Haltbarkeit, Herkunft, Gesundheit, Dupes) |
+| 17 | Unternehmensangaben | Impressum (§ 5 DDG) vollständig und überall gleich (Hausnummer!); GPSR-Angaben auf Produktseiten |
+| 18 | Bild-Urheberrecht | Rechte an Fotos, Videos, KI-Bildern, Schriften belegt und abgelegt |
+| 19 | Anwendbare lokale Gesetze | PAngV (Endpreis, Grundpreis, Streichpreise), § 19 UStG-Hinweis, VerpackG/LUCID, CPNP je Duft; ⚠️ OS-Plattform-Link seit Abschaltung 07/2025 entfernen |
+| 20 | Andere rechtliche Risiken | Markenrecht (Duftnamen, keine Designer-Namen), Lieferländer, Jugendschutz bei Werbung, Creator-Kennzeichnung |
+
 ### Werbung & Creator — Azizam-spezifisch
 
 | Thema | Regel | Konkret für Azizam |
