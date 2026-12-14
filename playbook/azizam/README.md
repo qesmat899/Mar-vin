@@ -19,6 +19,7 @@
 | [04-produkt-marke.md](04-produkt-marke.md) | Kap. 2.3 + Teil III | Produktfilter, Unique Mechanism, Brand-Steckbrief, Culture-Brand-Bausteine |
 | [05-offer-unit-economics.md](05-offer-unit-economics.md) | Kap. 4.2–4.3 | Echte Zahlen: alle Größen × Kanäle, Offer-Struktur, Break-even-ROAS |
 | [06-creator-skalierung.md](06-creator-skalierung.md) | Kap. 3.3, 4.4–4.7 | Creator-Kriterien, Anschreiben, Beispiel-Briefing, Funnel, Skalierungsregel |
+| [marketing/ads/ad-formate.md](marketing/ads/ad-formate.md) | Kap. 1.6 (Creatives) | 100 Ad-Formate, je Format eingeordnet (✅/⚠️/✗) mit Auflagen und Startvorschlag |
 | [07-recht-retention.md](07-recht-retention.md) | Kap. 5.2–5.3 | Kosmetik-VO, CPNP, Gefahrgut, Markenrecht; Flows und Retention |
 | [90-tage-plan.md](90-tage-plan.md) | Kap. 5.4 | Der Fahrplan als Checkliste — Fortschritt mit `playbook.py status` |
 | [swipe-file.md](swipe-file.md) | Kap. 2.1 | Voice-of-Customer-Sammlung (wörtliche Zitate mit Quelle) |
