@@ -1,0 +1,152 @@
+{{ 'azizam.css' | asset_url | stylesheet_tag }}
+{{ 'azizam-nacht.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Startseiten-Hero zur Yalda-Edition (16.12.2026, Wunsch Mar: Edition und Startseite verbinden).
+  Bild bzw. Video füllt die ganze Fläche, darüber die Nacht. Countdown und Knöpfe folgen dem Pre-Sale-Zustand
+  aus den Theme-Einstellungen „Azizam Pre-Sale“ (data-az-nur: wait = vor dem Start, open = läuft, over/zu = danach).
+  Das Video spielt einmal und bleibt auf dem letzten Bild stehen; bei reduzierter Bewegung nur das Standbild.
+{%- endcomment -%}
+{%- liquid
+  assign poster = section.settings.poster
+  assign still = section.settings.still | default: poster
+  assign edition = section.settings.edition
+  assign edition_url = edition.url | default: routes.all_products_collection_url
+-%}
+<section class="az azn-hero" aria-labelledby="azn-hero-{{ section.id }}" data-azn-hero>
+  <div class="azn-hero__media" aria-hidden="true">
+    {%- if section.settings.video_url != blank -%}
+      <video class="azn-hero__video" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback
+        {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% endif %} data-azn-hero-video>
+        {%- if section.settings.video_url_mobile != blank -%}<source src="{{ section.settings.video_url_mobile }}" type="video/mp4" media="(max-width: 899px)">{%- endif -%}
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {%- endif -%}
+    {%- if still != blank -%}
+      {{ still | image_url: width: 1800 | image_tag: class: 'azn-hero__still', loading: 'eager', sizes: '100vw', widths: '720, 1080, 1440, 1800', alt: '' }}
+    {%- endif -%}
+  </div>
+  <div class="azn-hero__nacht" aria-hidden="true"></div>
+
+  <div class="az-wrap azn-hero__inner">
+    {%- if section.settings.persisch != blank -%}
+      <p class="azn-hero__fa"><span lang="fa">{{ section.settings.persisch }}</span>{% if section.settings.persisch_text != blank %}<span class="azn-hero__fa-de">{{ section.settings.persisch_text }}</span>{% endif %}</p>
+    {%- endif -%}
+    <h1 id="azn-hero-{{ section.id }}" class="az-h azn-hero__titel">{{ section.settings.titel_1 }}{% if section.settings.titel_2 != blank %} <em>{{ section.settings.titel_2 }}</em>{% endif %}</h1>
+    {%- if section.settings.text != blank -%}<p class="azn-hero__text">{{ section.settings.text }}</p>{%- endif -%}
+
+    <div class="azn-uhr" data-azn-uhr data-az-nur="wait open" aria-live="off">
+      <p class="azn-uhr__label">
+        <span data-az-nur="wait">{{ section.settings.uhr_vor }}</span>
+        <span data-az-nur="open">{{ section.settings.uhr_laeuft }}</span>
+      </p>
+      <p class="azn-uhr__zahlen" role="timer">
+        <span><b data-t>–</b><small>Tage</small></span>
+        <span><b data-h>––</b><small>Std.</small></span>
+        <span><b data-m>––</b><small>Min.</small></span>
+        <span><b data-s>––</b><small>Sek.</small></span>
+      </p>
+    </div>
+
+    <div class="azn-hero__aktion" data-az-nur="wait">
+      {%- render 'azizam-erinnerung', fid: 'azn-hero-erinnerung', titel: '', platzhalter: section.settings.form_platzhalter, button: section.settings.form_button, erfolg: section.settings.form_erfolg, hinweis: section.settings.form_hinweis -%}
+      {%- if section.settings.link_label != blank -%}<a class="az-link azn-hero__link" href="{{ section.settings.link_ziel | default: '#favoriten' }}">{{ section.settings.link_label }} <span aria-hidden="true">↓</span></a>{%- endif -%}
+    </div>
+    <div class="azn-hero__aktion" data-az-nur="open">
+      <a class="azn-knopf" href="{{ edition_url }}">{{ section.settings.knopf_laeuft }}</a>
+      {%- if section.settings.link_label != blank -%}<a class="az-link azn-hero__link" href="{{ section.settings.link_ziel | default: '#favoriten' }}">{{ section.settings.link_label }} <span aria-hidden="true">↓</span></a>{%- endif -%}
+    </div>
+    <div class="azn-hero__aktion" data-az-nur="over zu">
+      <a class="azn-knopf" href="{{ section.settings.knopf_danach_ziel | default: routes.all_products_collection_url }}">{{ section.settings.knopf_danach }}</a>
+    </div>
+
+    {%- if section.settings.fakten != blank -%}
+      <p class="azn-hero__fakten">
+        {%- assign teile = section.settings.fakten | split: '·' -%}
+        {%- for t in teile -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<span>{{ tt }}</span>{%- endif -%}{%- endfor -%}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-azn-hero]');
+    if (!root) return;
+    var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var v = root.querySelector('[data-azn-hero-video]');
+    if (v) {
+      if (ruhig) { v.pause(); }
+      else {
+        v.muted = true;
+        var los = false;
+        var start = function () { if (los) return; los = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+        var geladen = function () { var b = v.buffered, d = v.duration; return v.readyState >= 3 && b.length > 0 && d > 0 && b.end(b.length - 1) >= d - 0.25; };
+        var pruefen = function () { if (geladen()) start(); };
+        ['loadeddata', 'progress', 'suspend', 'canplaythrough'].forEach(function (e) { v.addEventListener(e, pruefen); });
+        pruefen();
+        setTimeout(start, 4000);
+      }
+    }
+    var uhr = root.querySelector('[data-azn-uhr]');
+    if (!uhr) return;
+    var el = { t: uhr.querySelector('[data-t]'), h: uhr.querySelector('[data-h]'), m: uhr.querySelector('[data-m]'), s: uhr.querySelector('[data-s]') };
+    var zwei = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var ps = window.azizamPresale;
+      if (!ps) return;
+      var z = document.documentElement.getAttribute('data-az-presale');
+      var ziel = z === 'wait' ? ps.start : (z === 'open' ? ps.ende : NaN);
+      if (isNaN(ziel)) return;
+      var sek = Math.max(0, Math.floor((ziel - Date.now()) / 1000));
+      el.t.textContent = Math.floor(sek / 86400);
+      el.h.textContent = zwei(Math.floor(sek / 3600) % 24);
+      el.m.textContent = zwei(Math.floor(sek / 60) % 60);
+      el.s.textContent = zwei(sek % 60);
+    };
+    tick();
+    var timer = null;
+    var an = function () { if (!timer) timer = setInterval(tick, 1000); };
+    var aus = function () { clearInterval(timer); timer = null; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? (tick(), an()) : aus(); }).observe(uhr);
+    } else { an(); }
+    document.addEventListener('az:presale', tick);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Azizam Yalda-Start",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Bild und Video" },
+    { "type": "text", "id": "video_url", "label": "Video-URL (MP4, Desktop)" },
+    { "type": "text", "id": "video_url_mobile", "label": "Video-URL fürs Handy (MP4, hochkant)" },
+    { "type": "image_picker", "id": "poster", "label": "Erstes Bild des Videos (lädt sofort)" },
+    { "type": "image_picker", "id": "still", "label": "Standbild bei reduzierter Bewegung" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "persisch", "label": "Persischer Schriftzug", "default": "یلدا" },
+    { "type": "text", "id": "persisch_text", "label": "Erklärung daneben", "default": "Yalda-Edition" },
+    { "type": "text", "id": "titel_1", "label": "Überschrift", "default": "Die längste Nacht" },
+    { "type": "text", "id": "titel_2", "label": "Überschrift, zweiter Teil (Gold)", "default": "des Jahres." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Zehn Düfte für die Nacht, in der man zusammen wach bleibt, bis das Licht zurückkommt." },
+    { "type": "text", "id": "fakten", "label": "Faktenzeile (mit · trennen)", "default": "Rund 30 % Duftöl · In Deutschland abgefüllt · Versand ab 59 € kostenlos", "info": "Nur Belegtes eintragen. Ein Preis braucht den Grundpreis je 100 ml." },
+    { "type": "header", "content": "Countdown" },
+    { "type": "text", "id": "uhr_vor", "label": "Vor dem Start", "default": "Pre-Sale startet Mo 21.12., 00:00 Uhr. Noch" },
+    { "type": "text", "id": "uhr_laeuft", "label": "Während des Pre-Sales", "default": "Pre-Sale läuft bis So 27.12. Noch" },
+    { "type": "header", "content": "Vor dem Start: Erinnerung" },
+    { "type": "text", "id": "form_platzhalter", "label": "Platzhalter", "default": "Deine E-Mail-Adresse" },
+    { "type": "text", "id": "form_button", "label": "Button", "default": "Erinnere mich" },
+    { "type": "text", "id": "form_erfolg", "label": "Danke-Text", "default": "Danke! Wir schreiben dir, sobald der Pre-Sale startet." },
+    { "type": "textarea", "id": "form_hinweis", "label": "Hinweis unter dem Feld", "default": "Mit dem Eintragen willigst du ein, E-Mails von Azizam zu erhalten. Abmelden geht jederzeit über den Link in jeder E-Mail." },
+    { "type": "header", "content": "Knöpfe" },
+    { "type": "collection", "id": "edition", "label": "Kollektion der Edition" },
+    { "type": "text", "id": "knopf_laeuft", "label": "Button während des Pre-Sales", "default": "Jetzt vorbestellen" },
+    { "type": "text", "id": "knopf_danach", "label": "Button nach dem Pre-Sale", "default": "Düfte entdecken" },
+    { "type": "url", "id": "knopf_danach_ziel", "label": "Ziel nach dem Pre-Sale" },
+    { "type": "text", "id": "link_label", "label": "Textlink", "default": "Die zehn Düfte ansehen" },
+    { "type": "text", "id": "link_ziel", "label": "Textlink-Ziel", "default": "#favoriten" }
+  ],
+  "presets": [{ "name": "Azizam Yalda-Start" }]
+}
+{% endschema %}

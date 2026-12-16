@@ -1,0 +1,188 @@
+{{ 'azizam.css' | asset_url | stylesheet_tag }}
+{{ 'azizam-nacht.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Gründer-Geschichte mit Video (16.12.2026, Wunsch Mar: Azizam als Marke eines einzelnen Gründers zeigen,
+  mit Ausschnitt aus dem animierten Release-Video). Links ein Hochkant-Video wie ein Reel: stummer Ausschnitt in
+  Schleife, Klick öffnet das ganze Video mit Ton im Dialog. Hinter dem Video ein weicher Schein in den Farben des
+  laufenden Bilds (Muster nach Magic UI „backlight“, MIT, hier als kleines Canvas statt SVG-Filter, damit es auf dem
+  Handy flüssig bleibt). Rahmen mit wanderndem Lichtstrahl (nach Magic UI „border-beam“, MIT).
+  KI-Inhalt wird gekennzeichnet (Bildunterschrift). Versprechen nur mit Belegtem füllen.
+{%- endcomment -%}
+{%- liquid
+  assign teaser = section.settings.teaser
+  assign film = section.settings.film
+  assign teaser_src = section.settings.teaser_url
+  assign beste = 0
+  if teaser != blank
+    for s in teaser.sources
+      if s.mime_type == 'video/mp4' and s.height <= 960 and s.height > beste
+        assign teaser_src = s.url
+        assign beste = s.height
+      endif
+    endfor
+  endif
+  assign film_src = section.settings.film_url
+  assign beste = 0
+  if film != blank
+    for s in film.sources
+      if s.mime_type == 'video/mp4' and s.height <= 1280 and s.height > beste
+        assign film_src = s.url
+        assign beste = s.height
+      endif
+    endfor
+  endif
+  if teaser != blank
+    assign poster_url = teaser.preview_image | image_url: width: 720
+  else
+    assign poster_url = section.settings.poster_url
+  endif
+  if film != blank
+    assign film_poster = film.preview_image | image_url: width: 720
+  else
+    assign film_poster = section.settings.film_poster_url | default: poster_url
+  endif
+-%}
+<section class="az az-section azn-gr" id="geschichte" aria-labelledby="azn-gr-{{ section.id }}" data-azn-gr>
+  <div class="azn-gr__licht" aria-hidden="true"></div>
+  <div class="az-wrap azn-gr__grid">
+    <header class="azn-gr__kopf">
+      <h2 id="azn-gr-{{ section.id }}" class="az-h azn-gr__titel">{{ section.settings.titel_1 }}{% if section.settings.titel_2 != blank %} <em>{{ section.settings.titel_2 }}</em>{% endif %}</h2>
+    </header>
+
+    {%- if teaser_src != blank -%}
+    <figure class="azn-reel">
+      <canvas class="azn-reel__schein" width="18" height="32" aria-hidden="true" data-azn-schein></canvas>
+      <div class="azn-reel__rahmen">
+        <video class="azn-reel__video" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture
+          {% if poster_url != blank %}poster="{{ poster_url }}"{% endif %} aria-hidden="true" data-azn-teaser>
+          <source src="{{ teaser_src }}" type="video/mp4">
+        </video>
+        {%- if film_src != blank -%}
+          <button type="button" class="azn-reel__play" data-azn-auf aria-haspopup="dialog">
+            <span class="azn-reel__kreis" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="azn-reel__play-text"><b>{{ section.settings.play_label }}</b><small>{{ section.settings.play_info }}</small></span>
+          </button>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.caption != blank -%}<figcaption class="azn-reel__unter">{{ section.settings.caption }}</figcaption>{%- endif -%}
+    </figure>
+    {%- endif -%}
+
+    <div class="azn-gr__text">
+      {%- if section.settings.text != blank -%}<div class="azn-gr__fliess">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="azn-gr__liste" role="list">
+          {%- for block in section.blocks -%}
+            <li class="azn-gr__punkt" {{ block.shopify_attributes }}>
+              <span class="azn-gr__gross">{{ block.settings.gross }}</span>
+              <span class="azn-gr__punkt-text"><b>{{ block.settings.titel }}</b>{% if block.settings.text != blank %}<span>{{ block.settings.text }}</span>{% endif %}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <div class="azn-gr__fuss">
+        {%- if section.settings.signatur != blank -%}<p class="azn-gr__sig">{{ section.settings.signatur }}</p>{%- endif -%}
+        {%- if section.settings.link_label != blank -%}<a class="az-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label }} <span aria-hidden="true">→</span></a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if film_src != blank -%}
+  <dialog class="azn-film" aria-label="{{ section.settings.play_label | escape }}" data-azn-film>
+    <div class="azn-film__box">
+      <video class="azn-film__video" controls playsinline preload="none" {% if film_poster != blank %}poster="{{ film_poster }}"{% endif %}>
+        <source src="{{ film_src }}" type="video/mp4">
+      </video>
+      <button type="button" class="azn-film__zu" data-azn-zu aria-label="Video schließen">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    {%- if section.settings.caption != blank -%}<p class="azn-film__unter">{{ section.settings.caption }}</p>{%- endif -%}
+  </dialog>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-azn-gr]');
+    if (!root) return;
+    var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var t = root.querySelector('[data-azn-teaser]');
+    var c = root.querySelector('[data-azn-schein]');
+    var ctx = c && c.getContext ? c.getContext('2d') : null;
+    var malen = null;
+    var schein = function () {
+      if (!ctx || !t || t.readyState < 2) return;
+      try { ctx.drawImage(t, 0, 0, c.width, c.height); } catch (e) {}
+    };
+    var sichtbar = false;
+    var dialogOffen = false;
+    var steuern = function () {
+      if (!t) return;
+      if (sichtbar && !dialogOffen && !ruhig) {
+        if (t.preload !== 'auto') { t.preload = 'auto'; }
+        var p = t.play(); if (p && p.catch) p.catch(function () {});
+        if (!malen) malen = setInterval(schein, 180);
+      } else {
+        t.pause();
+        clearInterval(malen); malen = null;
+      }
+    };
+    if (t) {
+      t.addEventListener('loadeddata', schein);
+      if (ruhig) { t.preload = 'metadata'; }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { sichtbar = es[0].isIntersecting; steuern(); }, { rootMargin: '120px 0px' }).observe(t);
+      } else { sichtbar = true; steuern(); }
+    }
+    var d = root.querySelector('[data-azn-film]');
+    var auf = root.querySelector('[data-azn-auf]');
+    if (!d || !auf || !d.showModal) { if (auf) auf.hidden = !d || !d.showModal; return; }
+    var fv = d.querySelector('video');
+    auf.addEventListener('click', function () {
+      dialogOffen = true; steuern();
+      d.showModal();
+      var p = fv.play(); if (p && p.catch) p.catch(function () {});
+    });
+    var schliessen = function () { d.close(); };
+    d.querySelector('[data-azn-zu]').addEventListener('click', schliessen);
+    d.addEventListener('click', function (e) { if (e.target === d) schliessen(); });
+    d.addEventListener('close', function () { fv.pause(); dialogOffen = false; steuern(); auf.focus(); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Azizam Gründer & Video",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titel_1", "label": "Überschrift", "default": "Ein Typ. Eine Idee." },
+    { "type": "text", "id": "titel_2", "label": "Überschrift, zweiter Teil (Gold)", "default": "Stück für Stück." },
+    { "type": "richtext", "id": "text", "label": "Text (Ich-Form)", "default": "<p>Hinter Azizam steht kein Konzern und keine Agentur, sondern ich. Ich baue die Marke allein auf: Düfte auswählen, auf der eigenen Haut testen, Flakons, Website, jede Bestellung.</p><p>Groß machen will ich Azizam Stück für Stück. Lieber wenige Düfte, hinter denen ich stehe, als viele, die ich selbst nicht tragen würde.</p>" },
+    { "type": "text", "id": "signatur", "label": "Unterschrift", "default": "Gründer von Azizam", "info": "z. B. dein Vorname" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Zur Yalda-Edition" },
+    { "type": "url", "id": "link", "label": "Link-Ziel" },
+    { "type": "header", "content": "Video" },
+    { "type": "video", "id": "teaser", "label": "Kurzer Ausschnitt (stumm, Schleife)" },
+    { "type": "text", "id": "teaser_url", "label": "oder Ausschnitt als URL (MP4)" },
+    { "type": "text", "id": "poster_url", "label": "Vorschaubild als URL (nur ohne Video oben)" },
+    { "type": "video", "id": "film", "label": "Ganzes Video (mit Ton, im Dialog)" },
+    { "type": "text", "id": "film_url", "label": "oder ganzes Video als URL (MP4)" },
+    { "type": "text", "id": "film_poster_url", "label": "Vorschaubild ganzes Video als URL" },
+    { "type": "text", "id": "play_label", "label": "Knopf", "default": "Die ganze Geschichte" },
+    { "type": "text", "id": "play_info", "label": "Knopf, kleine Zeile", "default": "1:12 · mit Ton" },
+    { "type": "text", "id": "caption", "label": "Bildunterschrift (KI kennzeichnen)", "default": "Animiert mit KI. Meine Geschichte in 72 Sekunden." }
+  ],
+  "blocks": [
+    {
+      "type": "punkt", "name": "Versprechen",
+      "settings": [
+        { "type": "text", "id": "gross", "label": "Groß (Zahl oder kurzes Wort)" },
+        { "type": "text", "id": "titel", "label": "Titel" },
+        { "type": "textarea", "id": "text", "label": "Erklärung", "info": "Nur Belegtes. Keine Versprechen zu Haltbarkeit in Stunden." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Azizam Gründer & Video" }]
+}
+{% endschema %}

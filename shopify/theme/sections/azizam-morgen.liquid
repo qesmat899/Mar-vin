@@ -1,0 +1,53 @@
+{{ 'azizam.css' | asset_url | stylesheet_tag }}
+{{ 'azizam-nacht.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Abschluss der Startseite: das Morgengrauen nach der längsten Nacht (16.12.2026). Die Startseite beginnt in der Nacht
+  (Yalda-Start) und endet hier im ersten Licht. Der Horizont hellt sich beim Hineinscrollen auf (nur wo der Browser
+  scrollgesteuerte Animationen kann und Bewegung erwünscht ist; sonst steht das Bild ruhig).
+  Knöpfe folgen dem Pre-Sale-Zustand wie im Yalda-Start.
+{%- endcomment -%}
+{%- assign edition_url = section.settings.edition.url | default: routes.all_products_collection_url -%}
+<section class="az azn-morgen" aria-labelledby="azn-mo-{{ section.id }}">
+  <div class="azn-morgen__himmel" aria-hidden="true">
+    <span class="azn-morgen__sonne"></span>
+    <span class="azn-morgen__horizont"></span>
+  </div>
+  <div class="az-wrap azn-morgen__inner">
+    <h2 id="azn-mo-{{ section.id }}" class="az-h azn-morgen__titel">{{ section.settings.titel_1 }}{% if section.settings.titel_2 != blank %} <em>{{ section.settings.titel_2 }}</em>{% endif %}</h2>
+    {%- if section.settings.text != blank -%}<div class="azn-morgen__text">{{ section.settings.text }}</div>{%- endif -%}
+    <div class="azn-morgen__aktion" data-az-nur="wait">
+      {%- if section.settings.vor_text != blank -%}<p class="azn-morgen__wann">{{ section.settings.vor_text }}</p>{%- endif -%}
+      {%- render 'azizam-erinnerung', fid: 'azn-morgen-erinnerung', titel: '', platzhalter: section.settings.form_platzhalter, button: section.settings.form_button, erfolg: section.settings.form_erfolg, hinweis: section.settings.form_hinweis -%}
+    </div>
+    <div class="azn-morgen__aktion" data-az-nur="open">
+      <a class="azn-knopf" href="{{ edition_url }}">{{ section.settings.knopf_laeuft }}</a>
+    </div>
+    <div class="azn-morgen__aktion" data-az-nur="over zu">
+      <a class="azn-knopf" href="{{ section.settings.knopf_danach_ziel | default: routes.all_products_collection_url }}">{{ section.settings.knopf_danach }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Azizam Morgengrauen",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titel_1", "label": "Überschrift", "default": "Nach der längsten Nacht" },
+    { "type": "text", "id": "titel_2", "label": "Überschrift, zweiter Teil (Gold)", "default": "kommt das Licht zurück." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>In der längsten Nacht des Jahres bleiben viele persische Familien lange wach, zusammen. Es gibt Granatäpfel und Wassermelone, jemand liest aus Hafis vor, und man feiert, dass die Tage ab jetzt wieder länger werden.</p><p>Für diese Nacht gibt es zehn Azizam-Düfte.</p>" },
+    { "type": "collection", "id": "edition", "label": "Kollektion der Edition" },
+    { "type": "header", "content": "Vor dem Start" },
+    { "type": "text", "id": "vor_text", "label": "Zeile über dem Formular", "default": "Pre-Sale ab Mo 21.12., 00:00 Uhr. Wir erinnern dich." },
+    { "type": "text", "id": "form_platzhalter", "label": "Platzhalter", "default": "Deine E-Mail-Adresse" },
+    { "type": "text", "id": "form_button", "label": "Button", "default": "Erinnere mich" },
+    { "type": "text", "id": "form_erfolg", "label": "Danke-Text", "default": "Danke! Wir schreiben dir, sobald der Pre-Sale startet." },
+    { "type": "textarea", "id": "form_hinweis", "label": "Hinweis unter dem Feld", "default": "Mit dem Eintragen willigst du ein, E-Mails von Azizam zu erhalten. Abmelden geht jederzeit über den Link in jeder E-Mail." },
+    { "type": "header", "content": "Während und nach dem Pre-Sale" },
+    { "type": "text", "id": "knopf_laeuft", "label": "Button während des Pre-Sales", "default": "Jetzt vorbestellen" },
+    { "type": "text", "id": "knopf_danach", "label": "Button nach dem Pre-Sale", "default": "Alle Düfte ansehen" },
+    { "type": "url", "id": "knopf_danach_ziel", "label": "Ziel nach dem Pre-Sale" }
+  ],
+  "presets": [{ "name": "Azizam Morgengrauen" }]
+}
+{% endschema %}

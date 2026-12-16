@@ -1,0 +1,19 @@
+{%- comment -%}
+  Erinnerungs-Formular für den Pre-Sale (Shopify-Kundenformular, Tags wie im Editions-Block).
+  Parameter: fid (eindeutige Formular-ID), titel, platzhalter, button, erfolg, hinweis.
+{%- endcomment -%}
+{%- form 'customer', id: fid, class: 'azn-form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter,warteliste,presale-erinnerung">
+  {%- if form.posted_successfully? -%}
+    <p class="azn-form__ok" role="status">{{ erfolg }}</p>
+  {%- else -%}
+    {%- if titel != blank -%}<p class="azn-form__titel">{{ titel }}</p>{%- endif -%}
+    <div class="azn-form__feld">
+      <label for="{{ fid }}-email" class="visually-hidden">E-Mail-Adresse</label>
+      <input id="{{ fid }}-email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ platzhalter | escape }}">
+      <button type="submit">{{ button }}</button>
+    </div>
+    {%- if form.errors -%}<p class="azn-form__fehler" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+    {%- if hinweis != blank -%}<p class="azn-form__hinweis">{{ hinweis }}{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">Datenschutz</a>{% endif %}</p>{%- endif -%}
+  {%- endif -%}
+{%- endform -%}
