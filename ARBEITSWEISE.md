@@ -34,9 +34,9 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 5. **Wiederholt sich etwas dreimal → Skill oder Automatik daraus machen.**
 6. **Entscheiden tut Mar.** Claude liefert Optionen mit Begründung.
 
-## Gerade dran (Stand 08.12.2026)
+## Gerade dran (Stand 16.12.2026)
 
-- **Launch Yalda 21.12.:** Theme-Kopie „Azizam #08 – Yalda-Vorbestellung 08.12. (Claude)“ ansehen und veröffentlichen (bis Do 10.12. früh), Ombroso als zehnten Duft bestätigen → **Mar** (Shopify); Skripte, Mail-Entwürfe, Meta-Anzeigentexte → **Code**; Filmen, Posten, DMs, Abfüllen, Packen → **Mar** (Plan: Artifact „Azizam Launch-Plan Yalda“, Aufgaben in Todoist)
+- **Instagram-Start und Pre-Sale ab Mo 21.12., 00:00 (`D-020`):** heute Abend Account einrichten und die ersten 3 Beiträge posten, bis So jeden Tag ein Reel, Creator-DMs → **Mar** (Instagram/TikTok, Plan und Grafiken: Artifact „Azizam Instagram-Start“); Entscheidungen zu Shop bis 21.12., Pre-Sale-Ende/Versand und Ombroso → **Mar**, am besten bis Do 17.12. (abwägen gern im **Chat**); danach Theme-Kopie #09, Reel- und Werbetexte, Montags-Zahlen → **Code**; Gründervideo prüfen und kürzen → **Code** (Video in den Chat oder auf Drive)
 - **Website „Next Level“:** Theme-Kopie „Azizam #02 – Next Level 21.11. (Claude)“ in der Vorschau ansehen und veröffentlichen, PR mergen → **Mar**; Feinschliff nach Rückmeldung → **Code**
 - **KI-Duftberater:** nach dem Merge prüfen, ob Vercel neu gebaut hat und `/api/status` + Anfrage von .de klappen; sonst `ERLAUBTE_HERKUNFT` in Vercel ergänzen → **Mar** (Vercel) / **Code**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
