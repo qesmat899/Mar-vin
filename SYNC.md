@@ -98,7 +98,7 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen: Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Bilder in Pixelcut (17.12.), Ablauf und Texte im Chat-Prompt vom 17.12. | offen |
+| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
