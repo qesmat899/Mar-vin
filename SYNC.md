@@ -98,7 +98,7 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
+| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
@@ -116,7 +116,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-17 [Code]** Yalda-Video vorbereitet: 6 Yalda-Bilder (Muse Image) und 3 Hochformat-Ausschnitte der Duft-Bilder in Pixelcut; Texte nur aus Shop-Metafeldern und Mars Angaben. Cantina aus der Cloud-Sitzung nicht erreichbar (Anmeldung nötig; Vercel-Desktop: keine Berechtigung; kein Computer verbunden), Übergabe an Chat. Vor Mars Klarstellung 5 Pixelcut-Videoclips erzeugt (565 Credits); Restguthaben 119 Credits (zusätzlich ca. 400 Credits durch einen anderen Vorgang am selben Tag).
+- **2026-12-17 [Code]** Yalda-Video vorbereitet: 6 Yalda-Bilder (Muse Image) und 3 Hochformat-Ausschnitte der Duft-Bilder in Pixelcut; Texte nur aus Shop-Metafeldern und Mars Angaben. Cantina aus der Cloud-Sitzung nicht erreichbar (Anmeldung nötig; Vercel-Desktop: keine Berechtigung; kein Computer verbunden), Übergabe an Chat. Vor Mars Klarstellung 5 Pixelcut-Videoclips erzeugt (565 Credits); Restguthaben 119 Credits (zusätzlich ca. 400 Credits durch einen anderen Vorgang am selben Tag). Mars Character Bible der 3D-Figur als `playbook/azizam/markenfigur.md` abgelegt (mit Kurzfassung für Video-Prompts).
 - **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
 - **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).
 
