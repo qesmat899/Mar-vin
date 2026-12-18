@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-11-21 [Code]
+> Zuletzt aktualisiert: 2026-12-17 [Code]
 
 ---
 
@@ -43,17 +43,18 @@
 ## Aktueller Stand (überschreiben, nicht anhängen)
 
 - Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar (Kaufweg bis Warenkorb am 21.11. geprüft). Positionierung noch nicht festgelegt.
-- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), 10/30/50 ml, Preise nach `D-007`, Grundpreis €/100 ml an allen Preisen. Live-Theme seit 21.11.: „Azizam – Grundpreis 21.11. (Claude)“ (Drop-1-Teaser, Hero-Video-Fix, Grundpreis). Wartet auf Mar: „Azizam #02 – Next Level 21.11. (Claude)“ (siehe Log 21.11.). Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
+- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Größen und Preise im Shop weichen seit Dezember von `D-007` ab (siehe Offene Fragen). Live-Theme laut Shopify (17.12.): „Azizam #10 – Startseite & Berater 16.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
-- **Drop-1-Teaser live (20.11.):** Theme „Azizam – Drop 1 Teaser 20.11. (Claude)“ von Mar veröffentlicht; Nebel als WebGL-Wolke (nach Aceternity „cloud-shader“, `assets/azizam-nebel.js` nur im Theme, Lizenz) live mit Mars Go. Die 14 dunklen Düfte stehen in Shopify auf „Entwurf“ (Ausblenden aus dem Kanal ist über den Konnektor gesperrt; Mars Go 20.11.); zum Enthüllen wieder auf „Aktiv“.
-- **CPNP:** Für die fünf Drop-1-Düfte laut Mar vorhanden, damit verkaufsbereit (Mar, 20.11.); Nachweise noch nicht abgelegt.
+- **Shopify-Stand 17.12. (per Konnektor gelesen [Code]):** aktiv sind Drop 1 und sieben weitere (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar, seit 08.12.), sieben weitere auf „Entwurf“; nur 30/50 ml zu 29,90/39,90 €, Probierset 5 × 2 ml aktiv. **Yalda-Edition** (Karussell in Pixelcut): Pre-Sale 21.12., 00:00 Uhr bis 27.12.; von Mar bestätigt (17.12.): Versand 28.12., jede Flasche nummeriert, Geschenkkarte über das Notizfeld.
+- **CPNP:** Für die fünf Drop-1-Düfte laut Mar vorhanden, damit verkaufsbereit (Mar, 20.11.); Nachweise noch nicht abgelegt. Für die übrigen Düfte nicht vorhanden (Mar, 17.12.).
 
 ---
 
 ## Entscheidungen (dauerhaft, mit Datum)
 
-- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #02, **nächste: #03**. [Mar, 2026-11-09]
+- Werkzeuge für Bild und Video: Pixelcut nur für Bilder, Videos macht Cantina; Musik, wenn überhaupt, über Cantina; Arcads nicht verwenden. [Mar, 2026-12-17]
+- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #10 (Stand Shopify 17.12.), **nächste: #11**. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
@@ -74,12 +75,12 @@
 
 ## Offene Fragen
 
+- **Compliance, vor dem Pre-Sale 21.12.:** Sieben aktive Shop-Düfte (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar) haben laut Mar keinen CPNP-Eintrag, sind aber bestellbar und im Yalda-Karussell beworben. Verkauf und Werbung je Duft erst nach CPNP (`D-008`). Mar entscheidet (CPNP nachholen oder Düfte bis dahin auf Entwurf).
+- **Preise und Versand widersprüchlich:** Shop und Karussell 29,90/39,90 €, Ledger `D-007` 29,99/44,99 € (10 ml im Shop nicht mehr vorhanden); Karussell „Versand frei ab 59 €“, Ledger `D-006` ab 20 €. Mar: gültigen Stand nennen, dann Ledger nachziehen.
 - **Bestand klären:** In Shopify stehen je Duft 10 Stück pro Größe (10/30/50 ml = 900 ml Duft, Mar 04.11.); die letzte Bestandsaufnahme im Repo (07.10., `bestand_bewegungen.csv`) zeigt bei allen Düften außer Velvet Vanilla weniger Duft (z. B. Sicilia Nobile ca. 95 ml). Mar: gibt es neuere Zugänge oder schon abgefüllte Flaschen? Dann in `bestand_bewegungen.csv` nachtragen.
-- KI-Duftberater: Claude-API-Kosten (geschätzt ca. 0,02 $ je Beratung mit Sonnet 5.5, Tageslimit 300) und Vercel-Hosting brauchen Mars Zustimmung; API wird separat von Pro bezahlt. Kopf-/Herz-/Basisnote, Haltbarkeit, Sillage sind für alle Düfte UNKNOWN (Vorlage: `npm run luecken`).
+- KI-Duftberater: Claude-API-Kosten (geschätzt ca. 0,02 $ je Beratung mit Sonnet 5.5, Tageslimit 300) und Vercel-Hosting brauchen Mars Zustimmung; API wird separat von Pro bezahlt. Kopf-/Herz-/Basisnote, Haltbarkeit, Sillage sind für alle Düfte UNKNOWN (Vorlage: `npm run luecken`). **Ohne KI seit dem Shopwechsel:** Der Server (mar-vin.vercel.app) lehnte Anfragen von azizamfragrances.de ab (CORS, geprüft 21.11.), der Berater rechnete deshalb nur im Browser. Fix im Code (Branch `claude/relaxed-galileo-s09d74`), wirkt nach Merge und Vercel-Deploy. Ist in Vercel die Variable `ERLAUBTE_HERKUNFT` gesetzt, dort die .de-Domains ergänzen (Mar).
 - UI-Bibliotheken shadcn/ui, Magic UI, Aceternity UI über Skill `ui-komponenten` nutzbar (frei, ohne Schlüssel; Mar 20.11.). 21st.dev: Der hinterlegte Schlüssel wird nicht als Konto erkannt (Antwort „signed-out“, nur 2 freie Abrufe/Tag; Hauptdomain `21st.dev` ohne Schlüssel, nur `api.21st.dev` bekommt ihn). Mar prüft Schlüssel bzw. Abo; der Duftberater braucht 21st.dev nicht.
 - Weitere Bundles (Signature, Tag & Nacht) offen; Trio verworfen, Reiseflakon 10 ml umgesetzt (`D-005`). Stückkosten der Proben UNKNOWN.
-- Theme-Änderungen laufen über Kopien, die Mar veröffentlicht (keine GitHub-Verbindung, Mar 04.11.). Wartet: „Azizam #02 – Next Level 21.11. (Claude)“. Die Kopien aus „My Store 3“ (05.–11.11., u. a. #01 „Nächstbester Duft“) sind mit dem Shopwechsel hinfällig; ihre Inhalte stecken in #02.
-- **KI-Duftberater ohne KI seit dem Shopwechsel:** Der Server (mar-vin.vercel.app) lehnte Anfragen von azizamfragrances.de ab (CORS, geprüft 21.11.), der Berater rechnete deshalb nur im Browser. Fix im Code (Branch `claude/relaxed-galileo-s09d74`), wirkt nach Merge und Vercel-Deploy. Ist in Vercel die Variable `ERLAUBTE_HERKUNFT` gesetzt, dort die .de-Domains ergänzen (Mar).
 - Vorschlag: Geldformat in Shopify auf „12,99 €“ statt „€12,99“ (Einstellungen → Shopdetails → Währungsformat); Knopf „Auschecken“ → „Zur Kasse“ (Theme-Texte). Mar entscheidet.
 - Shop-Einstellung „Preise inkl. Steuern“ ist an; der Warenkorb schrieb deshalb „Inkl. … Steuern“. In #02 per Theme durch den § 19-Hinweis ersetzt; Einstellung selbst mit dem Steuerberater prüfen (Mar).
 - GPSR: Produktseiten brauchen Name, Post- und E-Mail-Adresse der verantwortlichen Person; bisher steht die Anschrift laut Entscheidung nur im Impressum. Mar entscheidet (Feld im Theme-Baustein „Azizam Produktinfos“).
@@ -97,12 +98,11 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar | Theme-Kopie „Azizam #02 – Next Level 21.11. (Claude)“ in der Vorschau prüfen und veröffentlichen; PR des Branches `claude/relaxed-galileo-s09d74` mergen (enthält auch die offenen Stände Drop 1, Grundpreis, Berater-Feinschliff und #11) | offen |
+| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
 | Mar | Shop-Livegang: Shopify-Einstellungen (Sprache Deutsch, Shopname, Steuern aus, Versand, Zahlung), Rechtstexte, dann Theme veröffentlichen und Passwort entfernen. Checkliste im Chat vom 03.11. | in Arbeit |
-| Mar | PR #6 prüfen und über das Merge nach `Azizam` entscheiden (offene Punkte in der PR-Beschreibung) | offen |
 | Mar | Flakon (30 ml), Etikett und Verpackung selbst klären — ohne Claude, bis Mar es wieder einbringt | offen |
 | Code | Struktur für Marketing-/Wachstums-Skills im Repo vorbereiten | offen |
 | Mar | KI-Duftberater freischalten: (1) Anthropic-API-Schlüssel anlegen, (2) Claude Code anlegen lassen: Vercel-Projekt `azizam-berater` (Team MARN), Schlüssel trägt Mar dort selbst ein, (3) Theme-Kopie „Azizam – KI-Duftberater 05.11. (Claude)“ prüfen und veröffentlichen, (4) API-Adresse in der Section eintragen. Anleitung: `shopify/berater/README.md` | offen |
@@ -116,16 +116,13 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
+- **2026-12-17 [Code]** Yalda-Video vorbereitet: 6 Yalda-Bilder (Muse Image) und 3 Hochformat-Ausschnitte der Duft-Bilder in Pixelcut; Texte nur aus Shop-Metafeldern und Mars Angaben. Cantina aus der Cloud-Sitzung nicht erreichbar (Anmeldung nötig; Vercel-Desktop: keine Berechtigung; kein Computer verbunden), Übergabe an Chat. Vor Mars Klarstellung 5 Pixelcut-Videoclips erzeugt (565 Credits); Restguthaben 119 Credits (zusätzlich ca. 400 Credits durch einen anderen Vorgang am selben Tag). Mars Character Bible der 3D-Figur als `playbook/azizam/markenfigur.md` abgelegt (mit Kurzfassung für Video-Prompts).
 - **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
 - **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).
-- **2026-11-20 [Code]** Teaser live: Kollektion `drop-1` (fünf Düfte), fünf Fragezeichen-Karten, neun im Nebel („Bald geht es weiter“, Mar); Startseite ohne „Begriffe“, Footer ohne Newsletter und Menü, nur Aufklappmenü „Rechtliches“ (Impressum, AGB, Widerruf, Versand, Datenschutz, Kontakt; deutsche Bezeichnungen im Theme, weil die Shop-Grundsprache Englisch ist); Nebel als WebGL-Wolke neu (Mars Kritik an der CSS-Wolke), Theme mit Mars Go neu veröffentlicht; 14 Düfte auf „Entwurf“ (Direktlinks 404). Skill `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI) angelegt.
-- **2026-11-20 [Code]** Preisleiter B (`D-007`) live in Shopify. Drop 1 (`D-008`): Velvet Vanilla, Dolce Sole, Orphéa, Calura, Assassin. Theme-Kopie „Azizam – Drop 1 Teaser 20.11. (Claude)“: 5 Fragezeichen-Karten (Hinweis aus Metafeld `noten`) + 9 im Nebel (Kennung d01–d14, Zuordnung in der Block-Notiz), Kollektion `drop-1` angelegt, Warteliste mit Tags `warteliste`/`interesse-dXX`, Favoriten = Drop 1, alte Launch-Liste aus; nichts veröffentlicht. Cookie-Banner läuft, Meta/TikTok-Pixel fehlen (Apps, Mar).
-- **2026-11-09 [Code]** Duftberater neu (Auftrag Mar): adaptive Beratung (3–5 einfache Fragen, Mittel 4,1), Freitext neu (Abneigung hart, „nicht zu …“ weich), Bewertung nach Duftprofil (12 Merkmale mit Status bestätigt/geschätzt/unbekannt), Ergebnis ohne Prozent mit Begründung, Unterschied der Alternativen, 10-ml-Link und Nachjustieren. 17 Metafeld-Definitionen `azizam_profil.*` in Shopify angelegt (Pflege im Admin), Kontrolle `npm run profile`. 119 Tests grün; `npm run qualitaet`: 41/41 Kundenprofile, 0 Verstöße, 1,1 % leer. Offen: Dolce Sole 21,9 % Platz 1 (Ziel ≤ 15 %), Profilwerte von Mar bestätigen.
 
 ### Verlauf (zusammengefasst)
 
-- 2026-11-04/09: Gesamtcheck Live-Seite, Versandprofil (4,95 € unter 20 €), Discovery-Set live; Duftberater als React-Insel mit Metafeldern `azizam_berater.*`; Bildreihenfolge getauscht (Stimmungsbild zuerst).
-- 2026-10-02/04: SYNC.md, `CLAUDE-MASTER.md` und `ARBEITSWEISE.md` angelegt.
+- 2026-10-02 bis 12-16: SYNC.md, `CLAUDE-MASTER.md`, `ARBEITSWEISE.md` angelegt; Versandprofil, Discovery-Set, Duftberater (React-Insel, adaptive Fragen, Metafelder `azizam_berater.*`/`azizam_profil.*`); Preisleiter `D-007` und Drop 1 (`D-008`) live, Teaser mit Fragezeichen-Karten und Nebel, Kollektion `drop-1`, Warteliste. Danach Theme-Kopien #03–#10 (Passwortseite, Preise & Probierset, Yalda-Vorbestellung, Pre-Sale, Startseite) laut Shopify-Themeliste, Inhalte nicht in diesem Repo protokolliert.
 
 ---
 
