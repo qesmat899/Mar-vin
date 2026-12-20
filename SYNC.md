@@ -47,7 +47,7 @@
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
 - **Shopify-Stand 17.12. (per Konnektor gelesen [Code]):** aktiv sind Drop 1 und sieben weitere (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar, seit 08.12.), sieben weitere auf „Entwurf“; nur 30/50 ml zu 29,90/39,90 €, Probierset 5 × 2 ml aktiv. **Yalda-Edition** (Karussell in Pixelcut): Pre-Sale 21.12., 00:00 Uhr bis 27.12.; von Mar bestätigt (17.12.): Versand 28.12., jede Flasche nummeriert, Geschenkkarte über das Notizfeld.
-- **Neue Angebote ab 21.12. (live, Mar 20.12.):** Tag & Nacht Set 2 × 50 ml zu 69,99 € (`D-010`), automatischer 2+1-Rabatt auf Drop 1 ab 21.12., 00:00 Uhr, ohne Enddatum (`D-011`); Probierset 5 × 2 ml aktiv und bestellbar.
+- **Neue Angebote ab 21.12. (live, Mar 20.12.):** Tag & Nacht Set 2 × 50 ml zu 69,99 € (`D-010`), automatischer 2+1-Rabatt auf Drop 1 ab 21.12., 00:00 Uhr, bewusst ohne Enddatum (Mar, 20.12.; `D-011`); Probierset 5 × 2 ml aktiv und bestellbar.
 - **CPNP:** Für die fünf Drop-1-Düfte laut Mar vorhanden, damit verkaufsbereit (Mar, 20.11.); Nachweise noch nicht abgelegt. Für die übrigen Düfte nicht vorhanden (Mar, 17.12.).
 
 ---
@@ -119,12 +119,10 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 - **2026-12-20 [Code]** Per Konnektor live gestellt: Produkt „Tag & Nacht Set – 2 × 50 ml“ (6 Kombinationen, nur Drop-1-Düfte), automatischer Rabatt „2+1 gratis – Drop 1“ (Start 21.12. 00:00 Berlin); Probierset geprüft (aktiv, im Onlineshop, bestellbar). Ledger `D-010`, `D-011`.
 - **2026-12-17 [Code]** Yalda-Video vorbereitet: 6 Yalda-Bilder (Muse Image) und 3 Hochformat-Ausschnitte der Duft-Bilder in Pixelcut; Texte nur aus Shop-Metafeldern und Mars Angaben. Cantina aus der Cloud-Sitzung nicht erreichbar (Anmeldung nötig; Vercel-Desktop: keine Berechtigung; kein Computer verbunden), Übergabe an Chat. Vor Mars Klarstellung 5 Pixelcut-Videoclips erzeugt (565 Credits); Restguthaben 119 Credits (zusätzlich ca. 400 Credits durch einen anderen Vorgang am selben Tag). Mars Character Bible der 3D-Figur als `playbook/azizam/markenfigur.md` abgelegt (mit Kurzfassung für Video-Prompts).
-- **2026-11-21 [Code]** „Next Level“ in Theme-Kopie #02 (nichts veröffentlicht): Duftberater-Felder in Creme mit Goldlinie und dunklen Buchstaben-Tasten (Wunsch Mar), Skript lädt erst bei Bedarf; Startseite neu geordnet (Hero mit Faktenzeile und Link zum Berater → Die ersten fünf → „Erst testen“ mit Live-Preisen → Berater → Warum Azizam → Nach Anlass → Teaser ohne doppelte Düfte → FAQ mit 11 Fragen); Duftfarbe (Bildfarbe des Dufts als Schein) auf Favoriten, Kacheln und Duftwelt; Produktseite „Erst testen?“; Warenkorb deutsch, § 19-Hinweis, Versand-Fortschritt (aus #11). Vier offene Branches zusammengeführt. 121 Berater-Tests, 66 Python-Tests grün.
-- **2026-11-21 [Code]** Grundpreis €/100 ml an allen Preisen und Hero-Video-Fix live (Mar); Probe zu jeder 30/50-ml-Flasche als `D-009` (Hinweis erst, wenn Proben beiliegen).
 
 ### Verlauf (zusammengefasst)
 
-- 2026-10-02 bis 12-16: SYNC.md, `CLAUDE-MASTER.md`, `ARBEITSWEISE.md` angelegt; Versandprofil, Discovery-Set, Duftberater (React-Insel, adaptive Fragen, Metafelder `azizam_berater.*`/`azizam_profil.*`); Preisleiter `D-007` und Drop 1 (`D-008`) live, Teaser mit Fragezeichen-Karten und Nebel, Kollektion `drop-1`, Warteliste. Danach Theme-Kopien #03–#10 (Passwortseite, Preise & Probierset, Yalda-Vorbestellung, Pre-Sale, Startseite) laut Shopify-Themeliste, Inhalte nicht in diesem Repo protokolliert.
+- 2026-10-02 bis 12-16: SYNC.md, `CLAUDE-MASTER.md`, `ARBEITSWEISE.md` angelegt; Versandprofil, Discovery-Set, Duftberater (React-Insel, adaptive Fragen, Metafelder `azizam_berater.*`/`azizam_profil.*`); Preisleiter `D-007` und Drop 1 (`D-008`) live, Teaser mit Fragezeichen-Karten und Nebel, Kollektion `drop-1`, Warteliste. Danach Theme-Kopien #03–#10 (Passwortseite, Preise & Probierset, Yalda-Vorbestellung, Pre-Sale, Startseite) laut Shopify-Themeliste, Inhalte nicht in diesem Repo protokolliert. 21.11.: Grundpreis €/100 ml live, Probe zu jeder Flasche (`D-009`), Theme-Kopie #02 „Next Level“ (Berater-Design, Startseite neu, Warenkorb deutsch).
 
 ---
 
