@@ -95,7 +95,7 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar | Live-Theme #11: gespeicherte Probierset-Änderungen veröffentlichen lassen (Hero-Button „Erst testen“, Handy-Leiste, fünf Düfte auf der Set-Seite, „Versandkostenfrei“ an Preis und Warenkorb); Versandseite (Rechtstext) um den Satz zum Probierset ergänzen; echtes Foto vom Set schicken (Set-Seite hat kein Bild) | offen |
+| Mar | Versandseite (Rechtstext) um den Satz zum Probierset ergänzen: „Bestellungen, die nur das Probierset enthalten, verschicken wir kostenlos.“; echtes Foto vom Set schicken (Set-Seite hat kein Bild) | offen |
 | Mar | Buffer-Entwürfe prüfen und freigeben: Story Yalda 21.12. 20:30, Karussell 2+1 25.12. 18:30, Stories Pre-Sale-Ende 26.12. 19:00 und 27.12. 12:00; Reel-Idee 23.12. (Video aus Cantina, Hook-Satz von Mar) | offen |
 | Mar | Shopify → Marketing → Automatisierungen: Mail bei abgebrochenem Checkout einschalten (2 Abbrüche seit 14.12.) | offen |
 | Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
@@ -116,7 +116,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-21 [Code]** Probierset per Konnektor: Preis 9,99 €, Gutschein `PROBIERSET` 9,99 €, Standardversand 0 € über interne Kollektionen `versand-probensets`/`versand-standard` im Markt Deutschland, im Warenkorb geprüft (`D-015`). Theme #11 um den Probierset-Weg ergänzt; gespeichert, nicht veröffentlicht.
+- **2026-12-21 [Code]** Probierset per Konnektor: Preis 9,99 €, Gutschein `PROBIERSET` 9,99 €, Standardversand 0 € über interne Kollektionen `versand-probensets`/`versand-standard` im Markt Deutschland, im Warenkorb geprüft (`D-015`). Theme #11 um den Probierset-Weg ergänzt (Hero-Button, Handy-Leiste, fünf Düfte auf der Set-Seite, „Versandkostenfrei“ an Preis und Warenkorb), auf Mars Freigabe veröffentlicht und live geprüft.
 - **2026-12-21 [Code]** Instagram über Buffer angebunden (nur Entwürfe; 4 Posts, 1 Reel-Idee). Theme #11 mit 2+1 (2+1-Sektion, Hinweis auf Drop-1-Seiten, Leiste → Drop 1) von Mar veröffentlicht. Erste Bestellung #1002 (Probierset). Preise/Versand laut Karussell (`D-013`, `D-014`).
 - **2026-12-20 [Code]** Per Konnektor live gestellt: Produkt „Tag & Nacht Set – 2 × 50 ml“ (6 Kombinationen, nur Drop-1-Düfte), automatischer Rabatt „2+1 gratis – Drop 1“ (Start 21.12. 00:00 Berlin); Probierset geprüft (aktiv, im Onlineshop, bestellbar). Ledger `D-010`, `D-011`.
 
