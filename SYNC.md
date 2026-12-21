@@ -43,11 +43,11 @@
 ## Aktueller Stand (überschreiben, nicht anhängen)
 
 - Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar (Kaufweg bis Warenkorb am 21.11. geprüft). Positionierung noch nicht festgelegt.
-- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Preise 29,90/39,90 € und Versand frei ab 59 € gelten (Mar 21.12., `D-013`, `D-014`). Live-Theme laut Shopify (17.12.): „Azizam #10 – Startseite & Berater 16.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
+- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Preise 29,90/39,90 € und Versand frei ab 59 € gelten (Mar 21.12., `D-013`, `D-014`). Live-Theme seit 21.12. (von Mar veröffentlicht): „Azizam #11 – 2+1 Angebot 21.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
 - **Shopify-Stand 17.12. (per Konnektor gelesen [Code]):** aktiv sind Drop 1 und sieben weitere (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar, seit 08.12.), sieben weitere auf „Entwurf“; nur 30/50 ml zu 29,90/39,90 €, Probierset 5 × 2 ml aktiv. **Yalda-Edition** (Karussell in Pixelcut): Pre-Sale 21.12., 00:00 Uhr bis 27.12.; von Mar bestätigt (17.12.): Versand 28.12., jede Flasche nummeriert, Geschenkkarte über das Notizfeld.
-- **Neue Angebote ab 21.12. (live, Mar 20.12.):** Tag & Nacht Set 2 × 50 ml zu 69,99 € (`D-010`), automatischer 2+1-Rabatt auf Drop 1 ab 21.12., 00:00 Uhr, bewusst ohne Enddatum (Mar, 20.12.; `D-011`); Probierset 5 × 2 ml aktiv und bestellbar. Sichtbar über Menüpunkt und Kollektion „Angebote“ sowie Leiste oben im Shop. Shop-Bestand je Duft 10 × 30 ml + 10 × 50 ml (`D-012`); Set und Probierset ziehen keinen Bestand ab.
+- **Neue Angebote ab 21.12. (live, Mar 20.12.):** Tag & Nacht Set 2 × 50 ml zu 69,99 € (`D-010`), automatischer 2+1-Rabatt auf Drop 1 ab 21.12., 00:00 Uhr, bewusst ohne Enddatum (Mar, 20.12.; `D-011`); Probierset 5 × 2 ml (Velvet Vanilla, Dolce Sole, Orphéa, Calura, Assassin) zu 9,99 €, versandkostenfrei, Gutschein 9,99 € auf die erste 50-ml-Flasche (`D-015`). Sichtbar über Menüpunkt und Kollektion „Angebote“ sowie Leiste oben im Shop. Shop-Bestand je Duft 10 × 30 ml + 10 × 50 ml (`D-012`); Set und Probierset ziehen keinen Bestand ab.
 - **CPNP:** Für die fünf Drop-1-Düfte laut Mar vorhanden, damit verkaufsbereit (Mar, 20.11.); Nachweise noch nicht abgelegt. Für die übrigen Düfte nicht vorhanden (Mar, 17.12.). CPNP regelt Mar selbst; Claude bringt das Thema nicht mehr auf (Mar, 21.12.).
 
 ---
@@ -59,7 +59,7 @@
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preise einheitlich für alle Düfte: 30 ml 29,90 €, 50 ml 39,90 €, 10 ml derzeit nicht im Angebot; verbindlich im Ledger `D-013` (ersetzt D-007). [Mar, 2026-12-21]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
-- Kostenloser Versand ab 59 €, darunter 4,90 €; Ledger `D-014` (ersetzt D-006). [Mar, 2026-12-21]
+- Kostenloser Versand ab 59 €, darunter 4,90 €; Ledger `D-014` (ersetzt D-006). Probierset 9,99 €, Versand immer frei (`D-015`). [Mar, 2026-12-21]
 - Kein Entdecker-Trio; Discovery-Set als Einstiegsangebot (`D-004`); Theme-Änderungen als Kopie statt GitHub-Verbindung. [Mar, 2026-11-04]
 - Azizam-Namen für alle 19 Düfte (Liste in `duefte.csv`); Markenprüfung der Namen und Intensität 1–5 je Duft (Metafeld `azizam.intensitaet`) von Mar als erledigt bestätigt. [Mar, 2026-11-03]
 - Start mit **30 ml und 50 ml**. **100 ml kommt später**, wenn sich einige 30/50-ml-Flaschen verkauft haben. [Mar, 2026-10-03]
@@ -95,7 +95,7 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar | Theme-Kopie #11 „2+1 Angebot 21.12. (Claude)“ in der Vorschau ansehen und veröffentlichen (2+1-Sektion Startseite, Hinweis Drop-1-Produktseiten, Leiste → Drop 1) | offen |
+| Mar | Live-Theme #11: gespeicherte Probierset-Änderungen veröffentlichen lassen (Hero-Button „Erst testen“, Handy-Leiste, fünf Düfte auf der Set-Seite, „Versandkostenfrei“ an Preis und Warenkorb); Versandseite (Rechtstext) um den Satz zum Probierset ergänzen; echtes Foto vom Set schicken (Set-Seite hat kein Bild) | offen |
 | Mar | Buffer-Entwürfe prüfen und freigeben: Story Yalda 21.12. 20:30, Karussell 2+1 25.12. 18:30, Stories Pre-Sale-Ende 26.12. 19:00 und 27.12. 12:00; Reel-Idee 23.12. (Video aus Cantina, Hook-Satz von Mar) | offen |
 | Mar | Shopify → Marketing → Automatisierungen: Mail bei abgebrochenem Checkout einschalten (2 Abbrüche seit 14.12.) | offen |
 | Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
@@ -116,8 +116,8 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-21 [Code]** Theme-Kopie #11 „2+1 Angebot 21.12. (Claude)“ (nicht veröffentlicht): 2+1-Sektion nach dem Yalda-Start, Hinweis unter dem Kaufen-Knopf nur bei Drop-1-Düften, Preise und Grundpreis live aus Shopify; Leiste verlinkt auf Drop 1 statt „Angebote“. Buffer: 4 Instagram-Entwürfe und 1 Reel-Idee (siehe Aufgaben).
-- **2026-12-21 [Code]** Instagram über Buffer angebunden (Kanal `azizam.fragrances`, kostenloser Tarif, nur Entwürfe, Veröffentlichen nach Mars Freigabe). Erste echte Bestellung #1002 (Probierset). Preise/Versand laut Karussell bestätigt (`D-013`, `D-014`).
+- **2026-12-21 [Code]** Probierset per Konnektor: Preis 9,99 €, Gutschein `PROBIERSET` 9,99 €, Standardversand 0 € über interne Kollektionen `versand-probensets`/`versand-standard` im Markt Deutschland, im Warenkorb geprüft (`D-015`). Theme #11 um den Probierset-Weg ergänzt; gespeichert, nicht veröffentlicht.
+- **2026-12-21 [Code]** Instagram über Buffer angebunden (nur Entwürfe; 4 Posts, 1 Reel-Idee). Theme #11 mit 2+1 (2+1-Sektion, Hinweis auf Drop-1-Seiten, Leiste → Drop 1) von Mar veröffentlicht. Erste Bestellung #1002 (Probierset). Preise/Versand laut Karussell (`D-013`, `D-014`).
 - **2026-12-20 [Code]** Per Konnektor live gestellt: Produkt „Tag & Nacht Set – 2 × 50 ml“ (6 Kombinationen, nur Drop-1-Düfte), automatischer Rabatt „2+1 gratis – Drop 1“ (Start 21.12. 00:00 Berlin); Probierset geprüft (aktiv, im Onlineshop, bestellbar). Ledger `D-010`, `D-011`.
 
 ### Verlauf (zusammengefasst)

@@ -52,7 +52,7 @@ ausdrücklich nicht bestätigt. Aus `UNKNOWN`-Werten wird nichts Neues abgeleite
 | Flakon | noch nicht gewählt; max. ca. 3 € je Flakon `RECORDED (Mar)` — eine **Obergrenze, keine Kostenangabe** |
 | Konzentration | **30 % Duftöl bei jedem Duft** `RECORDED (Mar)` (branchenüblich 12–18 %) |
 | Größen | **Start mit 30 ml und 50 ml**; 100 ml kommt später, wenn sich einige 30/50 ml verkauft haben `RECORDED (Mar)` 03.10.2026 |
-| Preise | **30 ml 29,90 €, 50 ml 39,90 €, Versand frei ab 59 €** `RECORDED (Mar)` 21.12.2026, verbindlich im Ledger `D-013`, `D-014`; Angebote `D-010`, `D-011`. Stückkosten `UNKNOWN`, Marge ungeprüft |
+| Preise | **30 ml 29,90 €, 50 ml 39,90 €, Versand frei ab 59 €** `RECORDED (Mar)` 21.12.2026, verbindlich im Ledger `D-013`, `D-014`; Angebote `D-010`, `D-011`; Probierset 5 × 2 ml 9,99 €, versandkostenfrei, Gutschein 9,99 € `D-015`. Stückkosten `UNKNOWN`, Marge ungeprüft |
 | Warenkosten (COGS) | `UNKNOWN`. Alte Werte 30 ml 6,28 € · 50 ml 7,80 € `OUTDATED` — abgeleitet aus unbelegten Komponenten (38 €/500 ml, 3 €-Obergrenze, 1,00 € Etikett/Box `ASSUMPTION`), Verschluss fehlt |
 | Rechner | `playbook.py economics` rechnet nur mit den alten Werten aus `brand.json` — Ergebnisse sind Modellrechnungen, keine Geschäftsdaten |
 | Firma | Marvin Farienfar, Einzelunternehmer, Würzburg · **Kleinunternehmer nach § 19 UStG** (Mar 03.10.2026), keine MwSt. · USt-IdNr. vorhanden |

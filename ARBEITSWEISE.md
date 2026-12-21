@@ -36,7 +36,7 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 
 ## Gerade dran (Stand 21.12.2026)
 
-- **Yalda-Pre-Sale bis So 27.12., 23:59 Uhr:** Theme-Kopie „Azizam #11 – 2+1 Angebot 21.12. (Claude)“ in der Vorschau ansehen und veröffentlichen → **Mar** (Shopify); Mail bei abgebrochenem Checkout einschalten → **Mar** (Shopify)
+- **Yalda-Pre-Sale bis So 27.12., 23:59 Uhr:** Probierset-Änderungen im Live-Theme #11 veröffentlichen (Freigabe an **Code**), Versandseite um den Probierset-Satz ergänzen, Foto vom Set schicken, Mail bei abgebrochenem Checkout einschalten → **Mar** (Shopify)
 - **Instagram:** Entwürfe in Buffer prüfen und freigeben → **Mar** (Buffer); Reel-Video zur Idee vom 23.12. → **Cantina**, Texte → **Chat**
 - **Release nach außen (Instagram, Meta Ads, TikTok):** Pixel/Einwilligung, „Vor den Pixeln“-Liste in Todoist → **Mar**; Texte und Hooks → **Chat**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
