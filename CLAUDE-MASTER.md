@@ -79,7 +79,8 @@ Aktuelle Aussagen belegt? Widerspruch zu Mars Dokumenten? Risiken und offene Pun
 
 **In Claude Code verfügbare Konnektoren (Stand 04.10.2026 ✅):** Shopify, Gmail, Google Calendar, Google Drive,
 Todoist, Vercel, GitHub, Pixelcut (Bilder), QuickBooks (über das Small-Business-Plugin). Xero war nicht erreichbar.
-Regeln aus `ARBEITSWEISE.md`: Shopify lesen frei, ändern nur mit Freigabe. E-Mails nie automatisch senden.
+Seit 21.12.2026 ✅ zusätzlich **Buffer** mit dem Instagram-Kanal `azizam.fragrances` (kostenloser Tarif).
+Regeln aus `ARBEITSWEISE.md`: Shopify lesen frei, ändern nur mit Freigabe. E-Mails nie automatisch senden. Buffer: nur Entwürfe, Veröffentlichen nur mit Mars Freigabe.
 
 **Faustregel** (aus `ARBEITSWEISE.md`): Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine Datei stehen → Code.
 
