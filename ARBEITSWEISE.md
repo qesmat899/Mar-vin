@@ -34,13 +34,13 @@ Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine 
 5. **Wiederholt sich etwas dreimal → Skill oder Automatik daraus machen.**
 6. **Entscheiden tut Mar.** Claude liefert Optionen mit Begründung.
 
-## Gerade dran (Stand 21.11.2026)
+## Gerade dran (Stand 21.12.2026)
 
-- **Website „Next Level“:** Theme-Kopie „Azizam #02 – Next Level 21.11. (Claude)“ in der Vorschau ansehen und veröffentlichen, PR mergen → **Mar**; Feinschliff nach Rückmeldung → **Code**
-- **KI-Duftberater:** nach dem Merge prüfen, ob Vercel neu gebaut hat und `/api/status` + Anfrage von .de klappen; sonst `ERLAUBTE_HERKUNFT` in Vercel ergänzen → **Mar** (Vercel) / **Code**
+- **Yalda-Pre-Sale bis So 27.12., 23:59 Uhr:** Theme-Kopie „Azizam #11 – 2+1 Angebot 21.12. (Claude)“ in der Vorschau ansehen und veröffentlichen → **Mar** (Shopify); Mail bei abgebrochenem Checkout einschalten → **Mar** (Shopify)
+- **Instagram:** Entwürfe in Buffer prüfen und freigeben → **Mar** (Buffer); Reel-Video zur Idee vom 23.12. → **Cantina**, Texte → **Chat**
 - **Release nach außen (Instagram, Meta Ads, TikTok):** Pixel/Einwilligung, „Vor den Pixeln“-Liste in Todoist → **Mar**; Texte und Hooks → **Chat**
 - **Repo auf privat stellen** (ist öffentlich) → **Mar** (GitHub)
-- Flakon + Verpackung finden → **Chat**
+- Flakon + Verpackung finden → **Mar** (selbst, bis Mar es wieder einbringt)
 - `CLAUDE-MASTER.md` ins Projekt „Azizam“ hochladen, globale Anweisung + Memory aus `playbook/templates/claude-anweisungen.md` setzen → **Mar** (claude.ai)
 - Azizam-System nach `playbook/azizam/SYSTEM-AUFBAU.md` aufbauen: jetzt Stufe 0–1 (Profil steht, Montag „Monday brief“, Wettbewerbs- und Rechts-Routine) → **Code**/**Cloud-Routine**
 - Dokumente der Fabrik je Duft sammeln (die Fabrik liefert die Rechtsdokumente, u. a. Sicherheitsbewertung und INCI), danach jeden Duft selbst im CPNP-Portal eintragen → **Mar** (Stand `SYNC.md`)
