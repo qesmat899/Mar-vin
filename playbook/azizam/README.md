@@ -23,7 +23,7 @@
 | [90-tage-plan.md](90-tage-plan.md) | Kap. 5.4 | Der Fahrplan als Checkliste — Fortschritt mit `playbook.py status` |
 | [swipe-file.md](swipe-file.md) | Kap. 2.1 | Voice-of-Customer-Sammlung (wörtliche Zitate mit Quelle) |
 | [brand-briefing.md](brand-briefing.md) | Kap. 5.1 | Das permanente Marken-Briefing für die KI — wird bei jedem Prompt mitgegeben |
-| [markenfigur.md](markenfigur.md) | — | Character Bible der 3D-Figur, die Azizam-Videos moderiert (Referenz liegt in Cantina) |
+| [markenfigur.md](markenfigur.md) | — | Character Bible der 3D-Figur, die Azizam-Videos moderiert (Referenzbild noch in Cantina, siehe Datei) |
 | [brand.json](brand.json) | — | Zahlen und Prompt-Standardwerte für `playbook.py` |
 | [creator-outreach.csv](creator-outreach.csv) | Kap. 4.4 | Outreach-Tracking (100+ Zeilen Ziel) |
 

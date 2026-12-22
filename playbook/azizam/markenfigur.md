@@ -2,8 +2,8 @@
 
 > **Was das ist:** Die feste Beschreibung der 3D-Animationsfigur, die Azizam-Videos moderiert. Text von Mar,
 > eingebracht am 17.12.2026 [Code], unten unverändert übernommen (nur als Markdown formatiert).
-> **Referenzbild und gespeicherter Charakter liegen in Cantina**, nicht im Repo. Videos macht Cantina, Pixelcut nur
-> Bilder (Entscheidung in `SYNC.md`).
+> **Das Referenzbild liegt noch in Cantina**, nicht im Repo. Mar lädt es dort herunter und nutzt es als Referenz im
+> gültigen Video-Werkzeug (Entscheidung in `SYNC.md`).
 > Nicht verwechseln mit den Kunden-Personas in `02-personas-pains.md`: „Hauptpersona“ meint hier die Figur, nicht die
 > Zielgruppe.
 >
@@ -17,7 +17,7 @@ Bei Abweichung gilt die Bible.
 
 ```text
 FIGUR (höchste Priorität)
-Hauptfigur ist mein gespeicherter Charakter in Cantina. Nicht neu erzeugen; das finale Referenzbild ist die verbindliche Vorlage. In jeder Szene und jeder Perspektive dieselbe Person:
+Hauptfigur ist die Person auf dem hochgeladenen Referenzbild. Nicht neu erfinden; das Referenzbild ist die verbindliche Vorlage. In jeder Szene und jeder Perspektive dieselbe Person:
 – erwachsener Mann, leicht ovales Gesicht, warmer olivfarbener Hautton, warme braune Augen, markante Augenbrauen, natürliche Nase und Lippen, leicht definierter Kiefer, Muttermale an denselben Stellen wie im Referenzbild
 – dunkelbraunes bis schwarzes, gewelltes Haar, nach hinten gekämmt, oben leicht voluminös, Seiten kürzer
 – gepflegter Schnurrbart und sauber getrimmter Kinnbart, dunkel, immer dieselbe Form
