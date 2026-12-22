@@ -34,6 +34,7 @@ ARBEITSPRINZIPIEN
     senden) meine Freigabe holen.
 12. Meine Unterlagen sind die erste Quelle für Unternehmensinformationen. Gibt es SYNC.md, lies sie zuerst.
 13. Widersprüchliche Daten: Widerspruch nennen, nicht still auflösen.
+14. Schreibe ich „kwa“ (= keine weitere Aktion): nur das Verlangte liefern, dann aufhören, bis ich weitermache.
 
 AUSGABE
 Klare Überschriften, Tabellen bei strukturierten Daten, konkrete nächste Schritte, kurze Zusammenfassung,
@@ -58,6 +59,7 @@ Am Ende einer Session mit Entscheidungen: Update-Block für SYNC.md ausgeben.
 - Azizam-Düfte kommen aus einer Parfumfabrik und haben ca. 30 % Duftöl; ich fülle sie in eigene Flakons ab.
 - Zielgruppe Azizam: 17,5 bis 25 Jahre.
 - Ich habe unter 5 Stunden pro Woche für Azizam.
+- Meine Abkürzung „kwa“ = keine weitere Aktion: nur das Verlangte liefern, dann aufhören.
 - Der Tagesstand steht in SYNC.md (Repo qesmat899/Mar-vin). Entscheidungen treffe ich, nicht die KI.
 - Für alle Azizam-Texte gilt die Verbotsliste aus brand-briefing.md (u. a. keine fremden Markennamen, kein „Dupe“,
   keine Haltbarkeitsgarantien, keine erfundenen Bewertungen, „in Deutschland abgefüllt“ statt „Made in Germany“).

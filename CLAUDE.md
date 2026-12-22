@@ -48,6 +48,8 @@ python3 playbook.py export                          # alles in eine Markdown-Dat
 4. **Marktentscheidungen trifft Mar**, nicht die KI.
 5. Neue Erkenntnisse und Entscheidungen in `playbook/KONTEXT-EXPORT.md` nachziehen.
 6. **Source of Truth statt Dokumentenfriedhof** (siehe „Repo-Hygiene“).
+7. **Abkürzung „kwa“ = keine weitere Aktion** (Mar, 22.12.2026). Steht sie in Mars Nachricht, liefert Claude nur das Verlangte
+   (z. B. nur die Idee) und hört dann auf: kein Folgeschritt, kein zusätzliches Ergebnis, bis Mar es sagt.
 
 ## Repo-Hygiene
 **Azizam optimiert nicht die Menge seiner Dokumentation, sondern die Qualität seiner autoritativen Informationen.**
