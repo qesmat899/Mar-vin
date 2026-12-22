@@ -1,6 +1,6 @@
 ---
 name: ki-video
-description: Regie-Checkliste, Workflow und Prompt-Vorlage für KI-generierte Videos von Azizam auf externen Generierungs-Websites (Cantina, Kling, Veo, Runway u. a.). Immer zuerst verwenden, sobald ein KI-Video geplant, ein Video-Prompt geschrieben oder verbessert, ein Startbild für Image-to-Video vorbereitet oder ein generierter Clip beurteilt wird. Auslöser u. a. 'KI-Video', 'Video-Prompt', 'Video generieren', 'Cantina', 'Kling', 'Veo', 'Runway', 'Image-to-Video', 'Produktvideo', 'Reel/Clip mit KI', 'Yalda-Video', 'Markenfigur-Video'. Hat bei Azizam Vorrang vor dem allgemeinen Skill 'video'.
+description: Regie-Checkliste, Workflow und Prompt-Vorlage für KI-generierte Videos von Azizam auf externen Generierungs-Websites (Kling AI, Google Flow). Immer zuerst verwenden, sobald ein KI-Video geplant, ein Video-Prompt geschrieben oder verbessert, ein Startbild für Image-to-Video vorbereitet oder ein generierter Clip beurteilt wird. Auslöser u. a. 'KI-Video', 'Video-Prompt', 'Video generieren', 'Kling', 'Google Flow', 'Veo', 'Runway', 'Image-to-Video', 'Produktvideo', 'Reel/Clip mit KI', 'Yalda-Video', 'Markenfigur-Video'. Hat bei Azizam Vorrang vor dem allgemeinen Skill 'video'.
 ---
 
 # KI-Video für Azizam
@@ -12,8 +12,8 @@ Regieanweisung.
 
 ## Vor dem ersten Prompt (Azizam)
 
-1. **Werkzeug:** Welches Tool gilt, steht in `SYNC.md` unter „Entscheidungen“ (Stand 17.12.2026: Videos macht Cantina,
-   Pixelcut nur Bilder, Arcads nicht). Kling, Veo und Runway sind in Mars Checkliste Beispiele, kein Werkzeugwechsel.
+1. **Werkzeug:** Welches Tool gilt, steht in `SYNC.md` unter „Entscheidungen“ (Stand 22.12.2026: Videos nur mit
+   Kling AI oder Google Flow, Pixelcut nur Bilder, Cantina und Arcads nicht).
 2. **Credits:** Generieren kostet. Erst Prompt und Zahl der Versuche zeigen, dann nach Mars Freigabe generieren.
 3. **Welcher Duft:** Nur Düfte bewerben, die laut `SYNC.md` einen CPNP-Eintrag haben (`D-008`).
 4. **Zutaten im Bild sind eine Aussage:** Orange, Vanille, Rose usw. nur zeigen, wenn die Note für diesen Duft bestätigt ist.
