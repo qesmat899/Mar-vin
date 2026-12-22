@@ -1,4 +1,5 @@
 komponente_id,bezeichnung,art,duft_id,einheit,preis_eur_je_einheit,preis_basis,lieferant_ref,status,quelle,stand,notiz
-flakon-set,Flakon mit Sprühkopf und Deckel,flakon,,stueck,2.7407,gezahlt_brutto,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,"296 € für 108 Stück bezahlt (gerundet 2,74 €). Größe (30/50 ml) und Lieferkosten offen; Beleg fehlt"
+flakon-50ml,Flakon 50 ml mit Sprühkopf und Deckel,flakon,,stueck,2.7407,gezahlt_brutto,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,"296 € für 108 Stück bezahlt (gerundet 2,74 €). Alle 108 Stück 50 ml, Lieferkosten enthalten; Beleg fehlt. Kosten für 30-ml-Flakons UNKNOWN"
 logo,Logo/Etikett je Flasche,etikett,,stueck,0.20,UNKNOWN,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,Angabe Mar 20 Cent; Beleg fehlt
 verpackung,Schachtel und Versandkarton je Flasche,box,,stueck,0.70,UNKNOWN,,ASSUMPTION,"Mar in Claude Code, 2026-12-22",2026-12-22,"Angabe Mar: etwa 70 Cent für Schachtel und Versandkarton zusammen; Aufteilung nicht bekannt, Beleg fehlt. Versandkarton gehört rechnerisch zu Versand/Fulfillment, nicht zu COGS"
+probenflasche-2ml,Probenfläschchen 2 ml,probenbehaelter,,stueck,0.30,UNKNOWN,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,"Angabe Mar 30 Cent, ohne Duftinhalt (2 ml); Beleg fehlt"
