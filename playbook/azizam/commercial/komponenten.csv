@@ -1,1 +1,4 @@
 komponente_id,bezeichnung,art,duft_id,einheit,preis_eur_je_einheit,preis_basis,lieferant_ref,status,quelle,stand,notiz
+flakon-set,Flakon mit Sprühkopf und Deckel,flakon,,stueck,2.7407,gezahlt_brutto,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,"296 € für 108 Stück bezahlt (gerundet 2,74 €). Größe (30/50 ml) und Lieferkosten offen; Beleg fehlt"
+logo,Logo/Etikett je Flasche,etikett,,stueck,0.20,UNKNOWN,,RECORDED,"Mar in Claude Code, 2026-12-22",2026-12-22,Angabe Mar 20 Cent; Beleg fehlt
+verpackung,Verpackung je Flasche,box,,stueck,0.70,UNKNOWN,,ASSUMPTION,"Mar in Claude Code, 2026-12-22",2026-12-22,"Angabe Mar: etwa 70 Cent. Offen, ob Produktschachtel oder inkl. Versandkarton; Beleg fehlt"

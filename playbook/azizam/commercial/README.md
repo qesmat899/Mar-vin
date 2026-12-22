@@ -2,7 +2,7 @@
 
 Struktur für echte Produkt-, Bestands-, Angebots-, Verkaufs-, Experiment- und Entscheidungsdaten.
 **Stand 07.10.2026:** Erste Bestandsaufnahme von Mar eingetragen (19 Gebinde, damals noch ohne Blue Talisman und Megamare; Lieferant; Füllstände per
-Augenmaß). Komponenten, Offers, Transaktionen, Kunden, Experimente und Entscheidungen sind noch leer. Prüfen und auswerten: `python3 playbook.py daten --brand azizam`. Code: `commercial.py`.
+Augenmaß). Komponenten: Flakon, Logo, Verpackung seit 22.12.2026. Stückliste, Offers, Transaktionen, Kunden und Experimente sind noch leer. Prüfen und auswerten: `python3 playbook.py daten --brand azizam`. Code: `commercial.py`.
 
 ## Regeln
 
