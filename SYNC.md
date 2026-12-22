@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-12-20 [Code]
+> Zuletzt aktualisiert: 2026-12-22 [Code]
 
 ---
 
@@ -54,7 +54,7 @@
 
 ## Entscheidungen (dauerhaft, mit Datum)
 
-- Werkzeuge für Bild und Video: Pixelcut nur für Bilder, Videos macht Cantina; Musik, wenn überhaupt, über Cantina; Arcads nicht verwenden. [Mar, 2026-12-17]
+- Werkzeuge für Bild und Video: Pixelcut nur für Bilder, Videos macht Cantina; Musik, wenn überhaupt, über Cantina; Arcads nicht verwenden. [Mar, 2026-12-17] Für jedes KI-Video gilt Mars Regie-Checkliste: `.claude/skills/ki-video/SKILL.md`. [Mar, 2026-12-22]
 - Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #10 (Stand Shopify 17.12.), **nächste: #11**. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]
@@ -99,7 +99,7 @@
 
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
-| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). | offen |
+| Mar/Chat | Yalda-Video (60 s, 9:16) in Cantina erstellen, im 3D-Animationsstil mit Mars Avatar (liegt in Cantina; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort bei Cantina an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). Vorher `.claude/skills/ki-video/SKILL.md` in den Chat laden (Mar). Vorschlag: nach der Checkliste jede Szene aus Einstellungen von 5–8 s schneiden statt 15 s am Stück. | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
