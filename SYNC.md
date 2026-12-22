@@ -116,7 +116,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-21 [Code]** Probierset per Konnektor: Preis 9,99 €, Gutschein `PROBIERSET` 9,99 €, Standardversand 0 € über interne Kollektionen `versand-probensets`/`versand-standard` im Markt Deutschland, im Warenkorb geprüft (`D-015`). Theme #11 um den Probierset-Weg ergänzt (Hero-Button, Handy-Leiste, fünf Düfte auf der Set-Seite, „Versandkostenfrei“ an Preis und Warenkorb), auf Mars Freigabe veröffentlicht und live geprüft.
+- **2026-12-21 [Code]** Probierset per Konnektor: Preis 9,99 €, Gutschein `PROBIERSET` 9,99 €, Standardversand 0 € über interne Kollektionen `versand-probensets`/`versand-standard` im Markt Deutschland, im Warenkorb geprüft (`D-015`). Theme #11 um den Probierset-Weg ergänzt (Hero-Button, Handy-Leiste, fünf Düfte auf der Set-Seite, „Versandkostenfrei“ an Preis und Warenkorb), auf Mars Freigabe veröffentlicht und live geprüft. 22.12.: FAQ „Welche Größen gibt es?“ an 2+1 angepasst (3 × 30 ml Drop 1 59,80 €, übrige 74,90 €, 2 × 50 ml 69,90 €, je mit Grundpreis; im Warenkorb geprüft), veröffentlicht.
 - **2026-12-21 [Code]** Instagram über Buffer angebunden (nur Entwürfe; 4 Posts, 1 Reel-Idee). Theme #11 mit 2+1 (2+1-Sektion, Hinweis auf Drop-1-Seiten, Leiste → Drop 1) von Mar veröffentlicht. Erste Bestellung #1002 (Probierset). Preise/Versand laut Karussell (`D-013`, `D-014`).
 - **2026-12-20 [Code]** Per Konnektor live gestellt: Produkt „Tag & Nacht Set – 2 × 50 ml“ (6 Kombinationen, nur Drop-1-Düfte), automatischer Rabatt „2+1 gratis – Drop 1“ (Start 21.12. 00:00 Berlin); Probierset geprüft (aktiv, im Onlineshop, bestellbar). Ledger `D-010`, `D-011`.
 
