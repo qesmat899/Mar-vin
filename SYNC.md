@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-12-22 [Code]
+> Zuletzt aktualisiert: 2026-12-24 [Code]
 
 ---
 
@@ -43,11 +43,11 @@
 ## Aktueller Stand (überschreiben, nicht anhängen)
 
 - Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar (Kaufweg bis Warenkorb am 21.11. geprüft). Positionierung noch nicht festgelegt.
-- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Größen und Preise im Shop weichen seit Dezember von `D-007` ab (siehe Offene Fragen). Live-Theme laut Shopify (17.12.): „Azizam #10 – Startseite & Berater 16.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
+- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Größen und Preise im Shop weichen seit Dezember von `D-007` ab (siehe Offene Fragen). Live-Theme seit 24.12.: „Azizam #12 – Angebote bereinigt 24.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
 - **Shopify-Stand 17.12. (per Konnektor gelesen [Code]):** aktiv sind Drop 1 und sieben weitere (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar, seit 08.12.), sieben weitere auf „Entwurf“; nur 30/50 ml zu 29,90/39,90 €, Probierset 5 × 2 ml aktiv. **Yalda-Edition** (Karussell in Pixelcut): Pre-Sale 21.12., 00:00 Uhr bis 27.12.; von Mar bestätigt (17.12.): Versand 28.12., jede Flasche nummeriert, Geschenkkarte über das Notizfeld.
-- **Neue Angebote ab 21.12. (live, Mar 20.12.):** Tag & Nacht Set 2 × 50 ml zu 69,99 € (`D-010`), automatischer 2+1-Rabatt auf Drop 1 ab 21.12., 00:00 Uhr, bewusst ohne Enddatum (Mar, 20.12.; `D-011`); Probierset 5 × 2 ml aktiv und bestellbar. Sichtbar über Menüpunkt und Kollektion „Angebote“ sowie Leiste oben im Shop. Shop-Bestand je Duft 10 × 30 ml + 10 × 50 ml (`D-012`); Set und Probierset ziehen keinen Bestand ab.
+- **Angebote (live, Stand 24.12.):** nur noch ein Mengenangebot, automatischer 2+1-Rabatt auf Drop 1, bewusst ohne Enddatum (`D-011`). Duo-Rabatt, 3 × 30-ml-Rabatt und Tag & Nacht Set beendet (`D-023`, ersetzt `D-010`). Weiter gültig: Probierset 5 × 2 ml mit Gutschein, Gratisversand ab 59 €, Yalda Pre-Sale bis 27.12. Sichtbar über Menüpunkt und Kollektion „Angebote“ sowie Leiste oben im Shop. Shop-Bestand je Duft: `D-012`; das Probierset zieht keinen Bestand ab.
 - **CPNP:** Für die fünf Drop-1-Düfte laut Mar vorhanden, damit verkaufsbereit (Mar, 20.11.); Nachweise noch nicht abgelegt. Für die übrigen Düfte nicht vorhanden (Mar, 17.12.).
 
 ---
@@ -55,7 +55,7 @@
 ## Entscheidungen (dauerhaft, mit Datum)
 
 - Werkzeuge für Bild und Video: Videos nur mit **Kling AI** (Mar schließt ein Abo ab) oder **Google Flow** (Mar hat Google Plus); Cantina und Arcads nicht mehr verwenden. [Mar, 2026-12-22] Pixelcut nur für Bilder. [Mar, 2026-12-17] Für jedes KI-Video gilt Mars Regie-Checkliste: `.claude/skills/ki-video/SKILL.md`. [Mar, 2026-12-22]
-- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #10 (Stand Shopify 17.12.), **nächste: #11**. [Mar, 2026-11-09]
+- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #12 (24.12.), **nächste: #13**. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
@@ -65,8 +65,7 @@
 - Azizam-Namen für alle 19 Düfte (Liste in `duefte.csv`); Markenprüfung der Namen und Intensität 1–5 je Duft (Metafeld `azizam.intensitaet`) von Mar als erledigt bestätigt. [Mar, 2026-11-03]
 - Start mit **30 ml und 50 ml**. **100 ml kommt später**, wenn sich einige 30/50-ml-Flaschen verkauft haben. [Mar, 2026-10-03]
 - Stil: luxuriös mit Goldakzent, hohe schlanke Form, Glas nicht foliert, Magnetkappe gewünscht. Max. ca. 3 € pro Flakon, erste Bestellung 100–200 Stück. [Chat, 2026-10]
-- Drei zuvor vorgeschlagene Standardflakons (schwarz/kantig, mattschwarz mit Goldkappe, schwer quadratisch mit Box) wurden abgelehnt.
-- Eigene Kreation/Sample erst später.
+- Drei zuvor vorgeschlagene Standardflakons (schwarz/kantig, mattschwarz mit Goldkappe, schwer quadratisch mit Box) wurden abgelehnt; eigene Kreation/Sample erst später.
 - Bleiben gültig aus dem Playbook (09/2026): 30 % Duftöl als Kernversprechen; keine erfundenen Bewertungen; keine Herstellungsaussagen wie „Handgefertigt in Deutschland“, „Seltene Zutaten“, „Haute Parfumerie“. [Mar, 2026-10-03]
 - Les Sables Roses ist im Sortiment (`D-002`). [Mar, 2026-10-16]
 - Kein Privatkram im Repo: Adresse, Telefon, USt-IdNr. stehen nur im Impressum. [Mar, 2026-10-03]
@@ -81,7 +80,7 @@
 - **Bestand klären:** In Shopify stehen seit 20.12. je Duft 10 × 30 ml + 10 × 50 ml (`D-012`); die letzte Bestandsaufnahme im Repo (07.10., `bestand_bewegungen.csv`) zeigt bei allen Düften außer Velvet Vanilla weniger Duft (z. B. Sicilia Nobile ca. 95 ml). Mar: gibt es neuere Zugänge oder schon abgefüllte Flaschen? Dann in `bestand_bewegungen.csv` nachtragen.
 - KI-Duftberater: Claude-API-Kosten (geschätzt ca. 0,02 $ je Beratung mit Sonnet 5.5, Tageslimit 300) und Vercel-Hosting brauchen Mars Zustimmung; API wird separat von Pro bezahlt. Kopf-/Herz-/Basisnote, Haltbarkeit, Sillage sind für alle Düfte UNKNOWN (Vorlage: `npm run luecken`). **Ohne KI seit dem Shopwechsel:** Der Server (mar-vin.vercel.app) lehnte Anfragen von azizamfragrances.de ab (CORS, geprüft 21.11.), der Berater rechnete deshalb nur im Browser. Fix im Code (Branch `claude/relaxed-galileo-s09d74`), wirkt nach Merge und Vercel-Deploy. Ist in Vercel die Variable `ERLAUBTE_HERKUNFT` gesetzt, dort die .de-Domains ergänzen (Mar).
 - UI-Bibliotheken shadcn/ui, Magic UI, Aceternity UI über Skill `ui-komponenten` nutzbar (frei, ohne Schlüssel; Mar 20.11.). 21st.dev: Der hinterlegte Schlüssel wird nicht als Konto erkannt (Antwort „signed-out“, nur 2 freie Abrufe/Tag; Hauptdomain `21st.dev` ohne Schlüssel, nur `api.21st.dev` bekommt ihn). Mar prüft Schlüssel bzw. Abo; der Duftberater braucht 21st.dev nicht.
-- Weitere Bundles (Signature, Tag & Nacht) offen; Trio verworfen, Reiseflakon 10 ml umgesetzt (`D-005`). Stückkosten der Proben UNKNOWN.
+- Weitere Bundles (Signature) offen; Tag & Nacht Set beendet (`D-023`), Trio verworfen, Reiseflakon 10 ml umgesetzt (`D-005`). Stückkosten der Proben UNKNOWN.
 - Vorschlag: Geldformat in Shopify auf „12,99 €“ statt „€12,99“ (Einstellungen → Shopdetails → Währungsformat); Knopf „Auschecken“ → „Zur Kasse“ (Theme-Texte). Mar entscheidet.
 - Shop-Einstellung „Preise inkl. Steuern“ ist an; der Warenkorb schrieb deshalb „Inkl. … Steuern“. In #02 per Theme durch den § 19-Hinweis ersetzt; Einstellung selbst mit dem Steuerberater prüfen (Mar).
 - GPSR: Produktseiten brauchen Name, Post- und E-Mail-Adresse der verantwortlichen Person; bisher steht die Anschrift laut Entscheidung nur im Impressum. Mar entscheidet (Feld im Theme-Baustein „Azizam Produktinfos“).
@@ -117,6 +116,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
+- **2026-12-24 [Code]** Angebote bereinigt (`D-023`): zwei automatische Rabatte aus, Tag & Nacht Set auf Entwurf, Leiste, FAQ und Kollektion „Angebote“ angepasst, Theme #12 live. Live im Warenkorb geprüft (2+1, 2 × 50 ml, 3 × 30 ml, Probierset, Gutschein, Versand). **Achtung Ledger:** Die Nummern 013 bis 022 sind auf nicht zusammengeführten Branches teils mehrfach vergeben; nächste freie Nummer ist 024, Zusammenführung offen.
 - **2026-12-20 [Code]** Per Konnektor live gestellt: Produkt „Tag & Nacht Set – 2 × 50 ml“ (6 Kombinationen, nur Drop-1-Düfte), automatischer Rabatt „2+1 gratis – Drop 1“ (Start 21.12. 00:00 Berlin); Probierset geprüft (aktiv, im Onlineshop, bestellbar). Ledger `D-010`, `D-011`.
 - **2026-12-17 [Code]** Yalda-Video vorbereitet: 6 Yalda-Bilder (Muse Image) und 3 Hochformat-Ausschnitte der Duft-Bilder in Pixelcut; Texte nur aus Shop-Metafeldern und Mars Angaben. Cantina aus der Cloud-Sitzung nicht erreichbar (Anmeldung nötig; Vercel-Desktop: keine Berechtigung; kein Computer verbunden), Übergabe an Chat. Vor Mars Klarstellung 5 Pixelcut-Videoclips erzeugt (565 Credits); Restguthaben 119 Credits (zusätzlich ca. 400 Credits durch einen anderen Vorgang am selben Tag). Mars Character Bible der 3D-Figur als `playbook/azizam/markenfigur.md` abgelegt (mit Kurzfassung für Video-Prompts).
 
