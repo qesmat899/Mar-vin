@@ -73,6 +73,7 @@ REGISTRY: list[tuple[str, str, str, str]] = [
     ("docs/*", "REFERENCE", "Original-Playbook und PDF-Build", ""),
     ("frontend/*", "REFERENCE", "3D-Flakon-Komponenten (warten auf Flakon)", ""),
     ("shopify/berater/*", "ACTIVE", "Quelle des Duftberaters (React-Insel); Build schreibt nach shopify/theme/assets/azizam-berater.*", ""),
+    ("shopify/paketkarte.js", "ACTIVE", "Paketkarte mit QR-Code zur Bewertung (A6-PDF), Quelle für den Druck", ""),
     ("shopify/theme/*", "ACTIVE", "Eigene Azizam-Bausteine fürs Shopify-Theme (Quelle für das Entwurfs-Theme)", ""),
 ]
 

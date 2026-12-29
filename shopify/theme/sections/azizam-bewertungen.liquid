@@ -1,0 +1,38 @@
+{%- comment -%}
+  Kundenbewertungen über Judge.me (App-Block). Solange es keine Bewertung gibt, blendet azizam-global den Abschnitt aus.
+  Der Hinweis zur Echtheit muss direkt bei den Bewertungen stehen (§ 5b Abs. 3 UWG): Text nicht entfernen.
+{%- endcomment -%}
+{{ 'azizam.css' | asset_url | stylesheet_tag }}
+{{ 'azizam-bewertungen.css' | asset_url | stylesheet_tag }}
+<section class="az az-section az-bew" id="bewertungen"{% if section.settings.heading != blank %} aria-labelledby="az-bew-{{ section.id }}"{% endif %}>
+  <div class="az-wrap">
+    <div class="az-bew__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 id="az-bew-{{ section.id }}" class="az-h az-bew__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.hinweis != blank or section.settings.link_label != blank -%}
+        <p class="az-bew__hinweis">
+          {{ section.settings.hinweis | escape }}
+          {% if section.settings.link_label != blank and section.settings.link_ziel != blank %}<a href="{{ section.settings.link_ziel | escape }}">{{ section.settings.link_label | escape }}</a>{% endif %}
+        </p>
+      {%- endif -%}
+    </div>
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Azizam Bewertungen",
+  "tag": "div",
+  "blocks": [{ "type": "@app" }],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Bewertungen" },
+    { "type": "header", "content": "Hinweis zur Echtheit (Pflicht)" },
+    { "type": "textarea", "id": "hinweis", "label": "Text", "default": "Bewertungen mit dem Zeichen „Verifiziert“ sind einer Bestellung in unserem Shop zugeordnet. Bei Bewertungen ohne dieses Zeichen ist das nicht sichergestellt." },
+    { "type": "text", "id": "link_label", "label": "Linktext", "default": "Informationen zur Echtheit von Kundenbewertungen" },
+    { "type": "text", "id": "link_ziel", "label": "Linkziel", "default": "/pages/echtheit-bewertungen" }
+  ],
+  "presets": [{ "name": "Azizam Bewertungen" }]
+}
+{% endschema %}

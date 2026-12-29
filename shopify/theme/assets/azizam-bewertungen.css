@@ -1,0 +1,36 @@
+/* Azizam – Bewertungen (Judge.me, 29.12.2026).
+   Judge.me setzt seine Farben direkt am Element (Grün, schwarzer Text), das ist auf dem dunklen Grund nicht lesbar.
+   Darum hier mit !important. Gilt für Bewertungsblock, Sterne am Titel und das Formular. */
+
+/* Bewertungsblock (Abstand unter dem Hinweis: 48px kommen von der App) */
+.az-bew__title { font-size: clamp(2.2rem, 6vw, 4rem); }
+.az-bew__hinweis { margin: 16px 0 0; max-width: 62ch; font-size: .9rem; line-height: 1.65; color: var(--az-muted); }
+.az .az-bew__hinweis a { color: var(--az-gold-2); text-decoration: underline; text-decoration-color: var(--az-line-gold); text-underline-offset: 3px; }
+.az .az-bew__hinweis a:hover { text-decoration-color: currentColor; }
+.az-bew .jm-review-widget, .az-bew .jm-review-item {
+  --jm-review-widget-star-and-histogram-color: var(--az-gold) !important;
+  --jm-review-widget-button-color: var(--az-ink) !important;
+  --jm-review-widget-button-text-color: var(--az-bg) !important;
+  --jm-review-widget-text-color: var(--az-ink) !important;
+  --jm-review-widget-lighter-text-color: var(--az-muted) !important;
+  --jm-widget-primary-color: var(--az-gold) !important;
+  --jm-widget-border-radius: 0 !important;
+  --jm-widget-border-radius-simplified: 0 !important;
+  color: var(--az-ink);
+}
+/* Die Überschrift kommt aus dem Theme, die der App wäre doppelt. */
+.az-bew .jm-review-widget-minimal-header__title { display: none; }
+.az-bew .jdgm-review-widget { max-width: none !important; margin: 0 !important; }
+.az-bew .shopify-app-block { margin-block: 0 !important; }
+.az-bew .jm-review-widget button, .az-bew .jm-review-widget select, .jdgm-write-review-modal button:not(.jdgm-star) { font-family: var(--az-sans) !important; }
+
+/* Sterne unter dem Produktnamen */
+.jdgm-preview-badge .jdgm-star { color: var(--az-gold, #c9a35f) !important; }
+.jdgm-preview-badge .jdgm-prev-badge__text { color: var(--az-muted, #a39684); font-size: .88rem; }
+
+/* Formular „Bewertung schreiben“: helle Fläche, dunkles Gold und Braun statt Grün */
+.jdgm-write-review-modal .jdgm-write-review-modal__content { background: #faf6ee !important; color: #1a1410; }
+.jdgm-write-review-modal .jdgm-star { color: #96702f !important; }
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__nav-btn-next, .jdgm-write-review-modal__nav-btn-close, .jdgm-write-review-modal__btn--repeat-write-another) {
+  background-color: #1a1410 !important; color: #efe6d6 !important; }
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__nav-btn-next, .jdgm-write-review-modal__nav-btn-close):disabled { opacity: .5; }
