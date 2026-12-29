@@ -43,7 +43,7 @@
 ## Aktueller Stand (überschreiben, nicht anhängen)
 
 - Bisher persönlicher Verkauf im Freundeskreis; seit 20.11. sind die fünf Drop-1-Düfte im Shop bestellbar (Kaufweg bis Warenkorb am 21.11. geprüft). Positionierung noch nicht festgelegt.
-- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Größen und Preise im Shop weichen seit Dezember von `D-007` ab (siehe Offene Fragen). Live-Theme laut Shopify (29.12.): „Azizam #12 – Angebote bereinigt 24.12. (Claude)“. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
+- **Shop live auf azizamfragrances.de** (Shopify-Shop „Azizam Fragrances“, einziger aktiver Shop seit 20.11.; .com leitet weiter). 19 Düfte mit Azizam-Namen (`duefte.csv`), Grundpreis €/100 ml an allen Preisen; Größen und Preise im Shop weichen seit Dezember von `D-007` ab (siehe Offene Fragen). Live-Theme laut Shopify (29.12.): „Azizam #15 – Bewertungen sichtbar 29.12. (Claude)“, enthält den Duftberater-Knopf aus #13. Theme-Bausteine im Repo unter `shopify/theme/`; Templates und Einstellungen gelten so, wie sie im Shopify-Theme stehen.
 - Ziel: In den nächsten 3 Monaten deutschlandweit online verkaufen, Shop komplett neu starten.
 - **Flakon und Verpackung provisorisch vorhanden** (Mar, 20.11.); endgültige Lösung weiter offen.
 - **Shopify-Stand 17.12. (per Konnektor gelesen [Code]):** aktiv sind Drop 1 und sieben weitere (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar, seit 08.12.), sieben weitere auf „Entwurf“; nur 30/50 ml zu 29,90/39,90 €, Probierset 5 × 2 ml aktiv. **Yalda-Edition** (Karussell in Pixelcut): Pre-Sale 21.12., 00:00 Uhr bis 27.12.; von Mar bestätigt (17.12.): Versand 28.12., jede Flasche nummeriert, Geschenkkarte über das Notizfeld.
@@ -55,7 +55,7 @@
 ## Entscheidungen (dauerhaft, mit Datum)
 
 - Werkzeuge für Bild und Video: Videos nur mit **Kling AI** (Mar schließt ein Abo ab) oder **Google Flow** (Mar hat Google Plus); Cantina und Arcads nicht mehr verwenden. [Mar, 2026-12-22] Pixelcut nur für Bilder. [Mar, 2026-12-17] Für jedes KI-Video gilt Mars Regie-Checkliste: `.claude/skills/ki-video/SKILL.md`. [Mar, 2026-12-22]
-- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #13 (Stand Shopify 29.12.), **nächste: #14**. [Mar, 2026-11-09]
+- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #15 (Stand Shopify 29.12.), **nächste: #16**. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
@@ -100,7 +100,7 @@
 | Wer | Aufgabe | Status |
 |-----|---------|--------|
 | Mar/Chat | Yalda-Video (60 s, 9:16) in Kling AI oder Google Flow erstellen, im 3D-Animationsstil mit Mars Avatar (Referenzbild liegt noch in Cantina, Mar lädt es vorher herunter; Character Bible: `playbook/azizam/markenfigur.md`): Claude Chat in der Desktop-App (eingebauter Browser) oder mit Claude in Chrome, Mar meldet sich dort selbst an. Nur Velvet Vanilla, Orphéa, Calura (CPNP), keine Preise. Produktfotos aus dem Shop als Vorlage für die Flakons; Ablauf und Texte im Chat-Prompt vom 17.12. (4 Szenen à 15 s). Vorher `.claude/skills/ki-video/SKILL.md` in den Chat laden (Mar). Vorschlag: nach der Checkliste jede Szene aus Einstellungen von 5–8 s schneiden statt 15 s am Stück. | offen |
-| Mar | Bestellungen #1002 (21.12.) und #1005 (24.12.), je ein Probierset, stehen in Shopify auf „nicht versandt“: versenden oder als versandt markieren. Theme #13 „Duftberater oben“ ansehen und freigeben | offen |
+| Mar | Bestellung #1005 (24.12., Probierset) steht in Shopify auf „nicht versandt“: versenden oder als versandt markieren. Startseite zeigt live noch den alten Pre-Sale-Text („ab Mo 21.12. … Versand am Mo 28.12.“): Ersatztext freigeben | offen |
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
@@ -118,7 +118,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-29 [Code]** Auswertung „0 Verkäufe“ (Shopify, Buffer): Besuche aus Deutschland folgen den Instagram-Storys (18.–21.12. zusammen 179 Sitzungen, 25.–29.12. nur 3–5 am Tag); letzte Story am 22.12. Von 322 deutschen Sitzungen seit 20.11. erreichten 14 die Kasse, 5 kauften. Duftberater live durchgeklickt: KI-Server antwortet auf azizamfragrances.de wieder, Direktlink `azizamfragrances.de/#duftberater` funktioniert. Theme-Kopie #13 „Duftberater oben“: Knopf „Duftberater: Finde deinen Duft“ über dem Probierset-Knopf (Wunsch Mar); Veröffentlichung wartet auf Mar.
+- **2026-12-29 [Code]** Auswertung „0 Verkäufe“ (Shopify, Buffer): Besuche aus Deutschland folgen den Instagram-Storys (18.–21.12. zusammen 179 Sitzungen, 25.–29.12. nur 3–5 am Tag); letzte Story am 22.12. Von 322 deutschen Sitzungen seit 20.11. erreichten 14 die Kasse, 5 kauften. Duftberater live durchgeklickt: KI-Server antwortet auf azizamfragrances.de wieder, Direktlink `azizamfragrances.de/#duftberater` funktioniert. Theme-Kopie #13 „Duftberater oben“: Knopf „Duftberater: Finde deinen Duft“ über dem Probierset-Knopf (Wunsch Mar); seit dem Nachmittag live, weil Theme #15 (Bewertungen) darauf aufbaut. Werbe-Empfehlung: zuerst das Probierset, es enthält genau die fünf Düfte mit CPNP-Eintrag laut Mar.
 
 ### Verlauf (zusammengefasst)
 
