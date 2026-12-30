@@ -29,8 +29,9 @@
 .az-fw__preis { margin: 0; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 .az-fw__preis small { display: block; margin-top: 2px; font-size: .8rem; }
 
-/* Blätter bleiben stehen, wenn der Bildschirm hoch genug für den ganzen Inhalt ist. */
-@media (min-height: 700px) and (max-width: 899px) {
+/* Blätter bleiben stehen, wenn der ganze Inhalt über die feste Probierset-Leiste passt; sonst normaler Ablauf. */
+@media (min-height: 780px) and (max-width: 899px) {
+  .az-fw__bild { height: calc(100svh - 480px); min-height: 0; }
   .az-fw__blatt { position: sticky; top: var(--az-kopf); min-height: calc(100svh - var(--az-kopf)); }
 }
 @media (min-width: 900px) {
