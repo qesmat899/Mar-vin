@@ -1,9 +1,9 @@
 # Der erste Ring · Reproduktion von Phase 2
 
-Aus dem Ordner mit AUFTRAG.md ausführen. Die Skripte nutzen das mitgelieferte Python, g++ mit OpenMP und FFmpeg mit libzimg und libx264. Sie lesen das Originalfoto material/p-calura.jpg sowie das Lichtbild produktion/1.png. Die übrigen Aufnahmen werden nicht als Eingaben benötigt.
+Aus dem Ordner `ring/` ausführen. Die Skripte nutzen Python mit NumPy, Pillow, OpenCV, g++ mit OpenMP und FFmpeg mit libzimg und libx264. Sie lesen das Originalfoto material/p-calura.jpg sowie das Lichtbild produktion/1.png. Die übrigen Aufnahmen werden nicht als Eingaben benötigt.
 
 ```bash
-PY=../../v/bl/bin/python
+PY=python3
 mkdir -p film pruefen/ring
 "$PY" produktion/lichttest.py
 for format in desktop mobil
