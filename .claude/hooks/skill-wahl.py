@@ -11,7 +11,7 @@ import sys
 MAX_SKILLS = 5
 # Bei Website- und Shop-Design immer zusätzlich nach weiteren Skills suchen (Mar, 30.12.2026)
 DESIGN_SKILLS = {"ui-ux-pro-max", "impeccable", "ui-komponenten", "gsap-core", "lenis", "emil-design-eng", "mobile-native",
-                 "motionsites-web-builder", "cinematic-scroll-websites", "3d-website-builder"}
+                 "motionsites-web-builder", "cinematic-scroll-websites", "3d-website-builder", "hallmark"}
 
 # (Muster, Skills). Muster gelten ohne Groß-/Kleinschreibung. Reihenfolge = Vorrang.
 REGELN = [
@@ -29,7 +29,7 @@ REGELN = [
     (r"cinematic|kino|filmisch|wie (ein|im) film|scroll-?(story|film|telling)|geschichte beim scrollen",
      ["cinematic-scroll-websites"]),
     (r"virtuelle[rn]? (rundgang|laden)|begehbar", ["walk-in"]),
-    (r"landing-?(page|seite)|\bhero\b|neue (website|webseite|startseite)|wow-?effekt|motionsites", ["motionsites-web-builder"]),
+    (r"landing-?(page|seite)|\bhero\b|neue (website|webseite|startseite)|wow-?effekt|motionsites", ["motionsites-web-builder", "hallmark"]),
     (r"scroll\w*(animation|effekt|telling)|beim scrollen|parallax|scrolltrigger|\bgsap\b",
      ["gsap-core", "gsap-scrolltrigger"]),
     (r"\blenis\b|(weich|sanft|smooth)\w* scroll", ["lenis"]),
@@ -42,6 +42,7 @@ REGELN = [
     (r"mobil(e|ansicht)|auf dem handy|handy-?ansicht|smartphone", ["mobile-native", "ui-ux-pro-max"]),
     (r"ruckel|springt|verschiebt sich|layout ?shift", ["fix-layout-shift", "improve-animations"]),
     (r"wischen|swipe|ziehen|\bdrag\b", ["gestures"]),
+    (r"hallmark|ki-?(look|design)|nach ki aus|generiert aus", ["hallmark", "impeccable"]),
     (r"varianten|prototyp|entwürfe", ["prototype"]),
     (r"conversion|warenkorbabbr|kaufen (zu )?wenig|mehr (verkäufe|bestellungen)|checkout", ["cro"]),
     (r"produkttext|produktbeschreibung|werbetext|shop-?text|slogan|überschrift|texte? (schreib|für)|formulier",

@@ -14,3 +14,6 @@ shopify/berater/node_modules/
 shopify/berater/.env
 shopify/berater/.env.local
 shopify/berater/.vercel/
+
+# Arbeitsdateien des Skills hallmark
+.hallmark/

@@ -37,7 +37,7 @@ class SkillWahlTest(unittest.TestCase):
     def test_design_sucht_immer_weitere_skills(self):
         for text in ("mach die Startseite luxuriöser", "Flakon dreht sich beim Scrollen mit Animation und neuem Design",
                      "es geht um Website Design und Shop Design", "die Handy-Ansicht ist kaputt", "Slider für die Düfte",
-                     "baue eine Landingpage", "3D Flakon"):
+                     "baue eine Landingpage", "3D Flakon", "die Seite sieht nach KI aus"):
             self.assertIn("find-skills", sw.waehle(text), text)
         self.assertNotIn("find-skills", sw.waehle("lohnt sich das Probierset?"))
 
