@@ -80,3 +80,6 @@
 
 /* Produktseite: Hinweiskästen mit gleichmäßigem Rahmen. */
 div.az-testen, div.az-an-pdp { border: 1px solid var(--az-line-gold); background: none; }
+
+/* Handy: Platz unter dem Footer, damit die feste Leiste „Rechtliches“ (Impressum) nicht verdeckt. */
+@media (max-width: 989px) { .shopify-section.footer-utilities { padding-bottom: 88px; background: #120e0a; } }
