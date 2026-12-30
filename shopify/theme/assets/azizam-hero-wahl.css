@@ -1,0 +1,103 @@
+/* Hero-Auswahl (30.12.2026): eine Leiste mit drei Wegen, unten im Startbild verankert.
+   Goldlicht am Rahmen folgt dem Zeiger (Muster nach Magic UI „magic-card“, MIT). */
+/* Höhe ohne Kopfzeile und Ankündigungsleiste, damit die Leiste ganz im ersten Bild steht */
+.azn-hero.azn-hero--wahl { min-height: calc(100svh - var(--header-group-height, 104px)); }
+.azn-hero--wahl .azn-hero__inner { align-self: stretch; display: flex; flex-direction: column; }
+.azn-hero--wahl .azn-hero__aktion { display: block; margin-top: 0; }
+.azn-hero--wahl [data-az-nur~="wait"], .azn-hero--wahl [data-az-nur~="open"] { margin-top: 24px; }
+
+.azw { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.15fr) minmax(0, 1fr); border-radius: 18px;
+  background: rgba(16, 12, 9, .84); box-shadow: inset 0 0 0 1px rgba(228, 204, 149, .2), 0 30px 60px -34px #000;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.azw::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s var(--az-ease);
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0px), #f3e2b8, rgba(201, 163, 95, 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.azw__teil { min-width: 0; padding: 22px 26px 20px; display: flex; flex-direction: column; }
+.azw__teil + .azw__teil { box-shadow: -1px 0 0 rgba(239, 230, 214, .12); }
+.az .azw__titel { margin: 0; font-family: var(--az-serif); font-size: 1.6rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: var(--az-ink); text-transform: none; }
+.azw__kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: -9px 0; color: var(--az-ink); text-decoration: none; }
+.az .azw__klein { margin: auto 0 0; padding-top: 12px; font-size: .84rem; line-height: 1.4; color: #b9ac99; }
+
+.azw__arten { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.azw__arten li, .azw__bilder li { margin: 0; }
+.azw__art { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0 8px; border-radius: 999px;
+  font-size: .95rem; white-space: nowrap; text-decoration: none; color: var(--az-ink); background: rgba(239, 230, 214, .08);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 214, .2); transition: background-color .2s var(--az-ease), color .2s var(--az-ease), box-shadow .2s var(--az-ease), transform .15s var(--az-ease); }
+.azw__art--offen { background: transparent; box-shadow: inset 0 0 0 1px rgba(239, 230, 214, .14); color: #cfc3b0; }
+.azw__art:active, .azw__kauf:active, .azw__bild:active { transform: scale(.97); }
+
+.azw__pfeil { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--az-gold-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--az-ease); }
+.azw__bilder { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.azw__bild { display: block; height: 84px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(239, 230, 214, .14); transition: transform .25s var(--az-ease), box-shadow .25s var(--az-ease); }
+.azw__bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.55); transform-origin: 50% 66%; }
+
+.azw__phiolen { flex: none; width: 70px; height: 34px; }
+.azw__phiolen .kappe { fill: var(--az-gold); }
+.azw__phiolen .glas { fill: rgba(239, 230, 214, .07); stroke: rgba(239, 230, 214, .45); stroke-width: .8; }
+.azw__phiolen .duft { fill: #d9a44e; }
+.az .azw__preis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 8px 0 0; color: #b9ac99; font-size: .84rem; line-height: 1.3; }
+.azw__preis b { font-size: 1.3rem; font-weight: 500; color: var(--az-ink); font-variant-numeric: tabular-nums; }
+.azw__form { margin: 12px 0 0; }
+.azw__kauf { width: 100%; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: .95rem; font-weight: 500;
+  letter-spacing: 0; text-transform: none; color: #17110b; background: linear-gradient(180deg, #ecd6a0, #c9a35f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: filter .2s var(--az-ease), transform .15s var(--az-ease); }
+.azw__kauf[aria-disabled="true"] { filter: saturate(.6); cursor: progress; }
+.azw__art.is-an { background: var(--az-gold-2); color: #17110b; box-shadow: none; }
+
+@media (hover: hover) {
+  .azw:hover::before { opacity: 1; }
+  .azw__art:hover { background: var(--az-gold-2); color: #17110b; box-shadow: none; }
+  .azw__kopf:hover .azw__titel { color: var(--az-gold-2); }
+  .azw__kopf:hover .azw__pfeil { transform: translateX(4px); }
+  .azw__bild:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--az-gold-2), 0 12px 20px -10px #000; }
+  .azw__kauf:hover { filter: brightness(1.07); }
+}
+.azw__bild:focus-visible { transform: translateY(-5px); }
+
+@media (min-width: 900px) {
+  .azn-hero--wahl .azn-hero__inner { padding-top: 48px; padding-bottom: 32px; }
+  .azn-hero--wahl .azn-hero__titel { margin-block: auto; }
+}
+@media (min-width: 750px) and (max-width: 1099px) {
+  .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
+  .azw__teil--duefte.azw__teil--duefte { box-shadow: none; }
+  .azw__arten { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* Handy: Frage oben über die ganze Breite, darunter Düfte und Probierset nebeneinander */
+@media (max-width: 749px) {
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: 150px; padding-bottom: 16px; padding-inline: 12px; }
+  .azn-hero--wahl .azn-hero__titel { margin: 0 4px 18px; }
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: max(290px, calc(100svh - 440px));
+    -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 74%); mask-image: linear-gradient(180deg, #000 52%, transparent 74%); }
+  .azn-hero.azn-hero--wahl .azn-hero__video, .azn-hero.azn-hero--wahl .azn-hero__still { object-position: 50% 22%; }
+  .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; }
+  .azw__teil { padding: 14px; }
+  .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
+  .azw__teil--duefte.azw__teil--duefte { box-shadow: none; }
+  .az .azw__titel { font-size: 1.3rem; }
+  .azw__kopf .azw__titel { font-size: 1.2rem; white-space: nowrap; }
+  .az .azw__klein { font-size: .8rem; padding-top: 10px; }
+  .azw__arten { margin-top: 10px; gap: 6px; }
+  .azw__art { padding: 0 4px; font-size: .92rem; }
+  .azw__art--offen { font-size: .86rem; }
+  .azw__kopf { gap: 6px; }
+  .azw__pfeil { width: 18px; height: 18px; }
+  .azw__teil--berater .azw__klein { display: none; }
+  .azw__bilder { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+  .azw__bilder li:nth-child(n+4) { display: none; }
+  .azw__bild { height: 98px; }
+  .azw__phiolen { width: 41px; height: 20px; }
+  .azw__preis b { font-size: 1.15rem; }
+  .azw__kauf { padding: 0 8px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .azw__teil { animation: azw-rein .7s var(--az-ease) both; animation-delay: .3s; }
+  .azw__teil:nth-child(2) { animation-delay: .38s; }
+  .azw__teil:nth-child(3) { animation-delay: .46s; }
+  .azw__phiolen .duft { transform-box: fill-box; transform-origin: 50% 100%; animation: azw-fuellen .7s var(--az-ease) both; animation-delay: calc(.7s + var(--i) * 80ms); }
+}
+@media (prefers-reduced-motion: reduce) { .azw *, .azw::before { transition: none; } }
+@keyframes azw-rein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes azw-fuellen { from { transform: scaleY(0); } to { transform: none; } }

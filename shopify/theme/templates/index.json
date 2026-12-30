@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -11,39 +20,23 @@
         "persian": "عزیزم",
         "persian_meaning": "persisch für „mein Schatz“",
         "line": "Der Duft der zweiten Generation.",
-        "fakten": "Rund 30 % Duftöl · ab [ab-preis] · Versand ab 20 € kostenlos",
+        "fakten": "Rund 30 % Duftöl · ab [ab-preis] · Versand ab 59 € kostenlos",
         "preis_kollektion": "drop-1",
         "cta_label": "Düfte entdecken",
         "cta_link": "#favoriten",
         "link_label": "Welcher Duft passt zu mir?",
         "link_target": "#duftberater",
         "video_url_mobile": "https://cdn.shopify.com/s/files/1/1084/8141/3450/files/azizam-hero-mobil.mp4?v=1793753099"
-      }
-    },
-    "favoriten": {
-      "type": "azizam-favoriten",
-      "settings": {
-        "products": [
-          "velvet-vanilla",
-          "dolce-sole",
-          "orphea",
-          "calura",
-          "assassin"
-        ],
-        "kicker": "Drop 01 · jetzt erhältlich",
-        "heading_1": "Die ersten",
-        "heading_2": "fünf",
-        "text": "Fünf Düfte machen den Anfang. Vierzehn weitere warten noch im Dunkeln.",
-        "cta": "Duft entdecken",
-        "interval": 6
-      }
+      },
+      "disabled": true
     },
     "probieren": {
       "type": "azizam-probieren",
       "settings": {
         "heading": "Erst testen. Dann entscheiden.",
         "text": "Online kann man nicht schnuppern. So findest du deinen Duft trotzdem – in drei kleinen Schritten.",
-        "anker": "testen"
+        "anker": "testen",
+        "kicker": ""
       },
       "blocks": {
         "p1": {
@@ -58,12 +51,14 @@
         "p2": {
           "type": "set",
           "settings": {
-            "produkt": "discovery-set",
-            "titel": "Drei Düfte testen",
-            "zeile": "Discovery Set, 3 × 5 ml:",
-            "text": "Trag jeden Duft ein paar Tage. Die [preis] bekommst du als Gutschein für deine nächste 30- oder 50-ml-Flasche zurück.",
-            "link_label": "Set zusammenstellen",
-            "link": ""
+            "produkt": "probierset",
+            "titel": "Fünf Düfte testen",
+            "zeile": "Probierset, 5 × 2 ml:",
+            "text": "Velvet Vanilla, Dolce Sole, Orphéa, Calura und Assassin, versandkostenfrei. Die [preis] bekommst du als Gutschein für deine erste 50-ml-Flasche zurück.",
+            "link_label": "Zum Probierset",
+            "link": "",
+            "hervor": true,
+            "abzeichen": "Guter Start"
           }
         },
         "p3": {
@@ -111,7 +106,7 @@
           "type": "fakt",
           "settings": {
             "term": "Größen",
-            "value": "10 ml · 30 ml · 50 ml"
+            "value": "30 ml · 50 ml"
           }
         },
         "f3": {
@@ -134,7 +129,8 @@
         "f2",
         "f3",
         "f4"
-      ]
+      ],
+      "disabled": true
     },
     "anlass": {
       "type": "azizam-anlass",
@@ -202,7 +198,8 @@
         "a5",
         "a6",
         "a7"
-      ]
+      ],
+      "disabled": true
     },
     "kollektion": {
       "type": "azizam-kollektion",
@@ -214,7 +211,7 @@
         "produkte_zeigen": false,
         "discovery_zeigen": false,
         "fog_kicker": "Bald geht es weiter",
-        "fog_text": "Neun weitere Düfte. Das Warten lohnt sich.",
+        "fog_text": "Fünf weitere Düfte. Das Warten lohnt sich.",
         "wl_heading": "Sag uns, worauf du wartest."
       },
       "blocks": {
@@ -301,94 +298,6 @@
             "intern": "Sicilia Nobile",
             "darstellung": "nebel"
           }
-        },
-        "d07": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Tonka. Safran.",
-            "familie": "Süß & warm",
-            "status": "Enthüllung folgt",
-            "code": "d07",
-            "intern": "Alpha Tonka",
-            "darstellung": "nebel"
-          }
-        },
-        "d08": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Rum. Trockenfrüchte.",
-            "familie": "Süß & warm",
-            "status": "Enthüllung folgt",
-            "code": "d08",
-            "intern": "Ambra Dorata",
-            "darstellung": "frage"
-          }
-        },
-        "d09": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Leder. Kardamom.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d09",
-            "intern": "Sombre",
-            "darstellung": "frage"
-          }
-        },
-        "d10": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Bittermandel. Vanille.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d10",
-            "intern": "Velvet Vice",
-            "darstellung": "frage"
-          }
-        },
-        "d11": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Oud. Himbeere.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d11",
-            "intern": "Ombroso",
-            "darstellung": "frage"
-          }
-        },
-        "d12": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Rose. Oud.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d12",
-            "intern": "Duna",
-            "darstellung": "nebel"
-          }
-        },
-        "d13": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Safran. Oud.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d13",
-            "intern": "Oud Majesté",
-            "darstellung": "nebel"
-          }
-        },
-        "d14": {
-          "type": "dunkel",
-          "settings": {
-            "hinweis": "Lavendel. Sandelholz.",
-            "familie": "Dunkel & edel",
-            "status": "Enthüllung folgt",
-            "code": "d14",
-            "intern": "Royal Cedar",
-            "darstellung": "nebel"
-          }
         }
       },
       "block_order": [
@@ -400,16 +309,9 @@
         "d03",
         "d04",
         "d05",
-        "d06",
-        "d07",
-        "d08",
-        "d09",
-        "d10",
-        "d11",
-        "d12",
-        "d13",
-        "d14"
-      ]
+        "d06"
+      ],
+      "disabled": true
     },
     "faq": {
       "type": "azizam-faq",
@@ -427,7 +329,8 @@
           "settings": {
             "frage": "Was ist Azizam?",
             "antwort": "<p>Parfum mit rund 30 % Duftöl, in Deutschland abgefüllt. „Azizam“ ist persisch und heißt „mein Schatz“.</p>"
-          }
+          },
+          "disabled": true
         },
         "q02": {
           "type": "frage",
@@ -440,21 +343,21 @@
           "type": "frage",
           "settings": {
             "frage": "Ich kann online nicht riechen. Wie finde ich meinen Duft?",
-            "antwort": "<p>Mach den <a href=\"#duftberater\">Duftberater</a>: ein paar kurze Fragen, dann bekommst du passende Vorschläge. Oder teste erst: Jeden Duft gibt es als 10-ml-Flasche, und im <a href=\"/products/discovery-set\">Discovery Set</a> stellst du dir drei Düfte à 5 ml zusammen. Den Preis des Sets bekommst du als Gutschein für deine nächste 30- oder 50-ml-Flasche zurück.</p>"
+            "antwort": "<p>Mach den <a href=\"#duftberater\">Duftberater</a>: ein paar kurze Fragen, dann bekommst du passende Vorschläge. Oder teste erst: Im <a href=\"/products/probierset\">Probierset</a> bekommst du fünf Düfte à 2 ml. Den Preis des Sets bekommst du als Gutschein für deine erste 50-ml-Flasche zurück.</p>"
           }
         },
         "q04": {
           "type": "frage",
           "settings": {
             "frage": "Welche Größen gibt es?",
-            "antwort": "<p>10 ml zum Testen und für unterwegs, dazu 30 ml und 50 ml. Je größer die Flasche, desto günstiger der Milliliter. Den Preis pro 100 ml siehst du bei jedem Preis.</p>"
+            "antwort": "<p>30 ml und 50 ml. Je größer die Flasche, desto günstiger der Milliliter. Den Preis pro 100 ml siehst du bei jedem Preis.</p><p>Drei Flaschen werden günstiger, der Warenkorb rechnet automatisch: Auf die fünf Düfte aus <a href=\"/collections/drop-1\">Drop 1</a> gilt 2+1, von drei Flaschen ist die günstigste gratis. Drei 30-ml-Flaschen kosten so 59,80 € (66,44 €/100 ml).</p><p>Zum Testen gibt es das <a href=\"/products/probierset\">Probierset</a> mit fünf Düften à 2 ml.</p>"
           }
         },
         "q05": {
           "type": "frage",
           "settings": {
             "frage": "Was kostet der Versand?",
-            "antwort": "<p>Ab 20 € Bestellwert verschicken wir kostenlos, darunter kostet der Versand 4,95 €. Wir liefern mit DHL innerhalb Deutschlands, in der Regel in 2–4 Werktagen.</p>"
+            "antwort": "<p>Ab 59 € Bestellwert verschicken wir kostenlos, darunter kostet der Versand 4,90 €. Bestellst du nur das Probierset, ist der Versand immer kostenlos. Wir liefern mit DHL innerhalb Deutschlands, in der Regel in 2–4 Werktagen.</p>"
           }
         },
         "q06": {
@@ -469,20 +372,22 @@
           "settings": {
             "frage": "Wie kann ich bezahlen?",
             "antwort": "<p>Zum Beispiel mit PayPal oder Klarna. Alle Möglichkeiten siehst du an der Kasse.</p>"
-          }
+          },
+          "disabled": true
         },
         "q08": {
           "type": "frage",
           "settings": {
             "frage": "Warum steht keine Umsatzsteuer auf der Rechnung?",
-            "antwort": "<p>Azizam ist ein Kleinunternehmen. Nach § 19 UStG berechnen wir keine Umsatzsteuer. Der Preis, den du siehst, ist der Endpreis. Unter 20 € kommt nur der Versand dazu.</p>"
-          }
+            "antwort": "<p>Azizam ist ein Kleinunternehmen. Nach § 19 UStG berechnen wir keine Umsatzsteuer. Der Preis, den du siehst, ist der Endpreis. Unter 59 € kommt nur der Versand dazu.</p>"
+          },
+          "disabled": true
         },
         "q09": {
           "type": "frage",
           "settings": {
             "frage": "Wann kommen die anderen Düfte?",
-            "antwort": "<p>Wir bringen die Düfte nach und nach heraus. Merk dir in der <a href=\"#warteliste\">Warteliste</a> vor, was dich neugierig macht, dann erfährst du es als Erstes.</p>"
+            "antwort": "<p>Wir bringen die Düfte nach und nach heraus. Wenn dich etwas neugierig macht, <a href=\"/pages/contact\">schreib uns</a>, dann sagen wir dir Bescheid.</p>"
           }
         },
         "q10": {
@@ -490,26 +395,28 @@
           "settings": {
             "frage": "Wie trage ich Parfum am besten auf?",
             "antwort": "<p>Auf Hals, Handgelenke oder Nacken sprühen und nicht verreiben. Auf eingecremter Haut hält ein Duft meist länger. Weniger ist oft mehr: Zwei, drei Sprühstöße reichen.</p>"
-          }
+          },
+          "disabled": true
         },
         "q11": {
           "type": "frage",
           "settings": {
             "frage": "Wie erreiche ich euch?",
             "antwort": "<p>Am einfachsten über das <a href=\"/pages/contact\">Kontaktformular</a>. Wir antworten in der Regel innerhalb von 1–2 Werktagen.</p>"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
-        "q01",
         "q02",
         "q03",
         "q04",
         "q05",
         "q06",
+        "q09",
+        "q01",
         "q07",
         "q08",
-        "q09",
         "q10",
         "q11"
       ]
@@ -576,19 +483,175 @@
         "moschus",
         "tonka"
       ]
+    },
+    "yalda_start": {
+      "type": "azizam-nacht-hero",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/s/files/1/1084/8141/3450/files/azizam-hero-desktop.mp4?v=1793753099",
+        "video_url_mobile": "https://cdn.shopify.com/s/files/1/1084/8141/3450/files/azizam-hero-mobil.mp4?v=1793753099",
+        "poster": "shopify://shop_images/azizam-hero-start-1920.jpg",
+        "still": "shopify://shop_images/azizam-hero-end.jpg",
+        "edition": "yalda-edition",
+        "knopf_danach_ziel": "shopify://collections/all",
+        "berater_knopf": "Duftberater: Finde deinen Duft",
+        "berater_ziel": "#duftberater",
+        "set": "probierset",
+        "set_knopf": "Erst testen: 5 Düfte",
+        "set_zeile": "",
+        "titel_logo": "shopify://shop_images/Glaenzendes_goldenes_3D-Wordmark_ALIZAM.png",
+        "titel_1": "Azizam",
+        "titel_2": "",
+        "persisch": "",
+        "persisch_text": "",
+        "text": "",
+        "fakten": "",
+        "wahl": true,
+        "wahl_duefte": [
+          "velvet-vanilla",
+          "dolce-sole",
+          "orphea",
+          "calura",
+          "assassin",
+          "sombre"
+        ]
+      }
+    },
+    "gruender": {
+      "type": "azizam-gruender",
+      "blocks": {
+        "punkt_oel": {
+          "type": "punkt",
+          "settings": {
+            "gross": "30 %",
+            "titel": "Duftöl, rund",
+            "text": "Eau de Parfum liegt meist bei 12 bis 18 %. Beim Duftöl spare ich nicht."
+          }
+        },
+        "punkt_ich": {
+          "type": "punkt",
+          "settings": {
+            "gross": "1",
+            "titel": "Person hinter allem",
+            "text": "Jeder Duft ist von mir ausgewählt und auf die Haut abgestimmt."
+          }
+        },
+        "punkt_de": {
+          "type": "punkt",
+          "settings": {
+            "gross": "DE",
+            "titel": "In Deutschland abgefüllt",
+            "text": "In Azizam-Flakons. Versand ab 59 € kostenlos."
+          }
+        }
+      },
+      "block_order": [
+        "punkt_oel",
+        "punkt_ich",
+        "punkt_de"
+      ],
+      "settings": {
+        "link": "shopify://collections/drop-1",
+        "teaser_url": "https://cdn.shopify.com/videos/c/o/v/028d3f6f7d6740e8a426ffbec54b417f.mp4",
+        "poster_url": "https://cdn.shopify.com/s/files/1/1049/3411/3663/files/preview_images/028d3f6f7d6740e8a426ffbec54b417f.thumbnail.0000000000.jpg?v=1797436703",
+        "film_url": "https://cdn.shopify.com/videos/c/o/v/f5a7719a1e80437f9b4bd1d442a1cc35.mp4",
+        "film_poster_url": "https://cdn.shopify.com/s/files/1/1049/3411/3663/files/preview_images/f5a7719a1e80437f9b4bd1d442a1cc35.thumbnail.0000000000.jpg?v=1797436733",
+        "link_label": "Drop 1 ansehen"
+      }
+    },
+    "angebot": {
+      "type": "azizam-angebot",
+      "settings": {
+        "kollektion": "drop-1"
+      }
+    },
+    "set_leiste": {
+      "type": "azizam-set-leiste",
+      "settings": {
+        "set": "probierset",
+        "titel": "Probierset · 5 × 2 ml",
+        "zeile": "[preis] · [grundpreis] · versandkostenfrei",
+        "knopf": "In den Warenkorb",
+        "zu_label": "Leiste schließen",
+        "nur_mobil": true
+      }
+    },
+    "farbwelten": {
+      "type": "azizam-farbwelten",
+      "blocks": {
+        "f1": {
+          "type": "duft",
+          "settings": {
+            "duft": "velvet-vanilla"
+          }
+        },
+        "f2": {
+          "type": "duft",
+          "settings": {
+            "duft": "dolce-sole"
+          }
+        },
+        "f3": {
+          "type": "duft",
+          "settings": {
+            "duft": "orphea"
+          }
+        },
+        "f4": {
+          "type": "duft",
+          "settings": {
+            "duft": "assassin"
+          }
+        },
+        "f5": {
+          "type": "duft",
+          "settings": {
+            "duft": "calura"
+          }
+        },
+        "f6": {
+          "type": "duft",
+          "settings": {
+            "duft": "sombre"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "settings": {
+        "heading": "Jeder Duft hat seine Farbe.",
+        "cta": "Duft ansehen",
+        "anker": "favoriten"
+      }
+    },
+    "wortsinn": {
+      "type": "azizam-wortsinn",
+      "settings": {
+        "link": "shopify://products/probierset"
+      }
     }
   },
   "order": [
-    "hero",
-    "favoriten",
+    "yalda_start",
+    "farbwelten",
     "probieren",
     "berater",
+    "angebot",
+    "gruender",
+    "faq",
+    "wortsinn",
+    "hero",
     "haltung",
     "anlass",
     "kollektion",
-    "faq",
     "finder",
     "liste",
-    "begriffe"
+    "begriffe",
+    "set_leiste"
   ]
 }
