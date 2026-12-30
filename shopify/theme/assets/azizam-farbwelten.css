@@ -39,11 +39,12 @@
   .az-fw__index a { font-size: 1.5rem; }
   .az-fw__blatt { display: grid; align-items: center; min-height: max(600px, calc(100svh - var(--az-kopf))); }
   .az-fw__bild { position: absolute; inset: 0 0 0 36%; height: auto;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%); mask-image: linear-gradient(to right, transparent, #000 34%); }
+    --verlauf: linear-gradient(to right, transparent, rgba(0, 0, 0, .03) 5%, rgba(0, 0, 0, .16) 13%, rgba(0, 0, 0, .5) 24%, rgba(0, 0, 0, .84) 35%, rgba(0, 0, 0, .97) 43%, #000 48%);
+    -webkit-mask-image: var(--verlauf); mask-image: var(--verlauf); }
   .az-fw__bild img { object-position: 50% 70%; }
   .az-fw__text { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 40px; }
   .az-fw__text > * { max-width: 460px; }
-  .az-fw__name { font-size: clamp(4.5rem, 8vw, 6rem); max-width: 6ch; }
+  .az-fw__name { font-size: clamp(4.5rem, 8vw, 6rem); width: min-content; overflow-wrap: normal; }
   .az-fw__satz { margin-top: 24px; font-size: 1.5rem; }
   .az-fw__daten { margin-top: 28px; font-size: 1rem; }
   .az-fw__kauf { margin-top: 36px; }
@@ -60,11 +61,9 @@
 
 /* Produktseite: Duftwelt in der Farbe des Dufts. */
 .az-welt.az-welt--farbe { background: var(--wand); color: var(--schrift); border-top: 0; }
-.az-welt--farbe .az-h, .az-welt--farbe .az-kicker, .az-welt--farbe .az-welt__noten li span { color: inherit; }
+.az-welt--farbe .az-h { color: inherit; }
 .az-welt--farbe .az-welt__noten, .az-welt--farbe .az-welt__noten li { border-color: color-mix(in srgb, var(--schrift) 28%, transparent); }
 .az-welt--farbe .az-welt__name { margin-top: 0; }
-.az-welt--farbe .az-int__dot.is-on { background: var(--schrift); }
-.az-welt--farbe .az-int__lbl { opacity: 1; }
 
 /* Abschluss: das Wort. */
 .az-ws { padding: 104px 0 112px; }
@@ -78,3 +77,6 @@
   .az-ws { padding: 160px 0; }
   .az-ws__grid { grid-template-columns: 1fr 1fr; gap: 96px; }
 }
+
+/* Produktseite: Hinweiskästen mit gleichmäßigem Rahmen. */
+div.az-testen, div.az-an-pdp { border: 1px solid var(--az-line-gold); background: none; }
