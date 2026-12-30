@@ -36,16 +36,16 @@
     {%- if section.settings.video_url != blank -%}
       <video class="azn-hero__video" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback
         {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% endif %} {% if section.settings.poster_mobile != blank %}data-poster-handy="{{ section.settings.poster_mobile | image_url: width: 1080 }}"{% endif %} data-azn-hero-video>
-        {%- if section.settings.video_url_mobile != blank -%}<source src="{{ section.settings.video_url_mobile }}" type="video/mp4" media="(max-width: 749px)">{%- endif -%}
+        {%- if section.settings.video_url_mobile != blank -%}<source src="{{ section.settings.video_url_mobile }}" type="video/mp4" media="(max-width: 749px), (max-width: 1099px) and (orientation: portrait)">{%- endif -%}
         <source src="{{ section.settings.video_url }}" type="video/mp4">
       </video>
       {%- if section.settings.poster_mobile != blank -%}
-        <script>(function (v) { if (window.matchMedia('(max-width: 749px)').matches) v.poster = v.dataset.posterHandy; })(document.currentScript.previousElementSibling);</script>
+        <script>(function (v) { if (window.matchMedia('(max-width: 749px), (max-width: 1099px) and (orientation: portrait)').matches) v.poster = v.dataset.posterHandy; })(document.currentScript.previousElementSibling);</script>
       {%- endif -%}
     {%- endif -%}
     {%- if still != blank -%}
       <picture>
-        {%- if section.settings.still_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ section.settings.still_mobile | image_url: width: 1080 }}">{%- endif -%}
+        {%- if section.settings.still_mobile != blank -%}<source media="(max-width: 749px), (max-width: 1099px) and (orientation: portrait)" srcset="{{ section.settings.still_mobile | image_url: width: 1080 }}">{%- endif -%}
         {{ still | image_url: width: 1800 | image_tag: class: 'azn-hero__still', loading: 'eager', sizes: '100vw', widths: '720, 1080, 1440, 1800', alt: '' }}
       </picture>
     {%- endif -%}

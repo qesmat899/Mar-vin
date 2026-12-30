@@ -77,6 +77,14 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(180deg, #000 68%, transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(180deg, #000 68%, transparent); mask-composite: intersect; }
 }
+/* Tablet hochkant: Hochformat-Film mittig, Logo darunter */
+@media (min-width: 750px) and (max-width: 1099px) and (orientation: portrait) {
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) :is(.azn-hero__video, .azn-hero__still) { margin-left: 8%; width: 84%; aspect-ratio: 4 / 5; object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, #000 68%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, #000 68%, transparent); }
+  .azn-hero--wahl .azn-hero__nacht { background: none; }
+  .azn-hero--wahl .azn-hero__titel { margin: auto auto 22px; }
+}
 /* Handy: Frage oben über die ganze Breite, darunter Düfte und Probierset nebeneinander */
 @media (max-width: 749px) {
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: 150px; padding-bottom: 16px; padding-inline: 12px; }
