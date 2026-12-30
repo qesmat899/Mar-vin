@@ -24,7 +24,7 @@ Grundlage für jede Analyse und Strategie ist das **E-Commerce Brand-Playbook** 
 | `playbook.py` | Werkzeug: Status, Rechner, Prompts (siehe unten) |
 | `docs/` | Original-Playbook als Markdown + PDF (64 Seiten) |
 | `frontend/` | 3D-Flakon-Komponenten für die Azizam-Website (Next.js) |
-| `.claude/skills/` | Marketing-Skills (coreyhaines31/marketingskills), die fünf Azizam-Skills `azizam-*` (siehe „Azizam Decision Architecture“), `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI, 21st.dev für Shop-Gestaltung) und `ki-video` (**vor jedem KI-Video, Video-Prompt oder Clip-Urteil laden**, Vorrang vor `video`) |
+| `.claude/skills/` | Marketing-Skills (coreyhaines31/marketingskills), die fünf Azizam-Skills `azizam-*` (siehe „Azizam Decision Architecture“), `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI, React Bits, 21st.dev für Shop-Gestaltung), `ui-ux-pro-max` (Design-Datenbank: Stil, Farben, Schriften, UX-Regeln; nur Vorschläge, Markenregeln haben Vorrang; dazu `banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`), `gsap-*` (acht offizielle GSAP-Skills für aufwendige Web-Animationen, Regeln in `gsap-core`), `lenis` (weiches Scrollen), `impeccable` (Design-Qualität), 17 Skills von Emil Kowalski (Bewegung und UI-Details, Regeln in `emil-design-eng`), vier MotionSites-Skills für aufwendige Seiten (`motionsites-web-builder` mit den Regeln, `cinematic-scroll-websites`, `3d-website-builder`, `walk-in`), `hallmark` (neue Seiten, Prüfer gegen KI-Look), `astryx` (React-Baukasten von Meta, nicht für das Shop-Theme), Caveman-Skills (`caveman`: Kurzstil nur auf Ansage; Arbeitsweisen wie `investigate-first`, `surgical-patch`), `headroom` (Token sparen in eigenen KI-Apps), Fable-Methode (`fable-method` Arbeitsablauf, `fable-judge` prüft fertige Arbeit nach, `fable-loop`, `fable-domain`), `brag`/`brag-slim` (kurzes Vorstellungsvideo aus der Website), `understand-anything` (Projektkarte), `find-skills` (weitere Skills suchen, Prüfung vor Installation) und `ki-video` (**vor jedem KI-Video, Video-Prompt oder Clip-Urteil laden**, Vorrang vor `video`) |
 
 ## Befehle
 ```bash
@@ -50,6 +50,26 @@ python3 playbook.py export                          # alles in eine Markdown-Dat
 6. **Source of Truth statt Dokumentenfriedhof** (siehe „Repo-Hygiene“).
 7. **Abkürzung „kwa“ = keine weitere Aktion** (Mar, 22.12.2026). Steht sie in Mars Nachricht, liefert Claude nur das Verlangte
    (z. B. nur die Idee) und hört dann auf: kein Folgeschritt, kein zusätzliches Ergebnis, bis Mar es sagt.
+
+## Skills automatisch nutzen
+Mar möchte Skills nicht selbst ansagen müssen (Mar, 30.12.2026). Vor jeder Aufgabe prüft Claude von sich aus, welcher Skill
+passt, und lädt ihn, bevor er loslegt. Der Hook `.claude/hooks/skill-wahl.py` nennt dazu Vorschläge anhand von Mars
+Nachricht; er ersetzt das Mitdenken nicht (auch ohne Vorschlag prüfen, unpassende Vorschläge weglassen).
+
+- **Alles nutzen, was zur Aufgabe passt** (Mar, 30.12.2026), je Arbeitsschritt den passenden Skill, nicht alle auf einmal. Jeder
+  Skill hat einen Auslöser im Hook. Nur auf Ansage laufen die Caveman-Schreibstile und `fable-loop` (`NUR_AUF_ANSAGE`). Bei
+  kurzen Fragen und Bestätigungen keinen.
+- **Website- und Shop-Design:** `ui-ux-pro-max` (Stil, Farben, Schriften) → `impeccable` (Qualität, Kritik, Feinschliff) →
+  `ui-komponenten` (Bausteine) → Emil-Skills (`emil-design-eng`, `improve-animations`, `mobile-native` …) für Bewegung und
+  Details → `gsap-*`/`lenis` nur bei Bedarf. Große Auftritte (Landingpage, Film beim Scrollen, 3D-Flakon): MotionSites-Skills. Vor der Abgabe einer neuen Seite: Prüfer aus `hallmark`. Nicht alle auf einmal: je Schritt den passenden.
+- **Bei jeder echten Aufgabe automatisch auch `find-skills`** (Mar, 30.12.2026): einmal je Aufgabe mit 1–2 allgemeinen
+  englischen Begriffen suchen, nicht bei kurzen Fragen oder „kwa“. Lohnt sich ein Fund, Mar vorschlagen; installiert wird
+  erst nach Prüfung und Mars Ja. Sonst mit einem Halbsatz „nichts Besseres gefunden“ weiterarbeiten.
+- **Marketing-Skills** nennen teils bezahlte Partner-Tools (Zeichen ◆, `.claude/tools/PARTNERS.md`): kostenlose Wege zuerst.
+- **Produkt, Recht, Preis, Einkauf:** zuständiger `azizam-*`-Skill zuerst, Marketing-Skill danach.
+- **Am Ende in einem Satz nennen**, welche Skills genutzt wurden.
+- Automatisch ist nur das Laden. Freigaben (veröffentlichen, bestellen, senden, bezahlen, installieren) bleiben bei Mar.
+- Neuer Skill im Repo: Zeile in `REGELN` im Hook ergänzen.
 
 ## Repo-Hygiene
 **Azizam optimiert nicht die Menge seiner Dokumentation, sondern die Qualität seiner autoritativen Informationen.**
