@@ -40,6 +40,7 @@ class SkillWahlTest(unittest.TestCase):
             ("gibt es einen Skill für Etiketten", "find-skills"),
             ("baue einen Hintergrund mit Nebel", "ui-komponenten"),
             ("mach ein Launch-Video aus meiner Website", "brag-slim"),
+            ("mach ein Erklärvideo über Duftnoten", "explainer-video"),
             ("wie ist der Duftberater aufgebaut?", "understand-anything"),
             ("der Warenkorb funktioniert nicht", "investigate-first"),
             ("zeig mir 3 Varianten vom Button", "prototype"),
