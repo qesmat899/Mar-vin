@@ -79,6 +79,7 @@
 }
 /* Tablet hochkant: Hochformat-Film mittig, Logo darunter */
 @media (min-width: 750px) and (max-width: 1099px) and (orientation: portrait) {
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: 100%; -webkit-mask-image: none; mask-image: none; }
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) :is(.azn-hero__video, .azn-hero__still) { margin-left: 8%; width: 84%; aspect-ratio: 4 / 5; object-position: 50% 0;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, #000 68%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, #000 68%, transparent); }

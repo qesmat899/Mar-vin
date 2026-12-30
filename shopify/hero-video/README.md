@@ -1,4 +1,14 @@
-# Hero-Film „Licht der Nacht“
+# Hero-Filme
+
+**Im Shop (Entwurf Theme #19): „Der erste Ring“**, Ordner `ring/`. Flakon auf dunklem Wasser, ein Ring bricht den goldenen Reflex, das Licht läuft
+einmal durch Glas und Duft. 6,75 s, 24 Bilder/s, ohne Ton, Desktop 1920×1080 und Handy 1080×1350. Gebaut von GPT-6.3-Astra in Codex (Mars ChatGPT Plus,
+30.12.2026): Flakon aus dem echten Produktfoto (Calura), Hintergrund per Bilderzeugung, Wasser und Licht berechnet. Kein externer Videogenerator.
+Neu rechnen: `ring/produktion/FILM.md`. Dazu nötig: Produktfoto `ring/material/p-calura.jpg` aus dem Shop (nicht im Repo). Fertige Filme liegen unter
+Shopify → Inhalte → Dateien (`azizam-hero-ring-*`).
+
+Der Rest dieses Ordners ist der abgebrochene Blender-Entwurf (Mar, 30.12.2026), nur noch als fertige 3D-Szene vom Flakon nützlich.
+
+## Blender-Entwurf „Licht der Nacht“ (nicht verwendet)
 
 Echter 3D-Film vom Azizam-Flakon, gerendert mit Blender (kein KI-Generator, keine Credits). Der Flakon steht nachts auf der
 Fensterbank, Scheinwerferlicht wandert durchs Glas, der Duft leuchtet auf und wirft goldene Lichtspiele aufs Holz.
