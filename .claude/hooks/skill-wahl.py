@@ -9,6 +9,8 @@ import re
 import sys
 
 MAX_SKILLS = 5
+# Bei Website- und Shop-Design immer zusätzlich nach weiteren Skills suchen (Mar, 30.12.2026)
+DESIGN_SKILLS = {"ui-ux-pro-max", "impeccable", "ui-komponenten", "gsap-core", "lenis", "emil-design-eng", "mobile-native"}
 
 # (Muster, Skills). Muster gelten ohne Groß-/Kleinschreibung. Reihenfolge = Vorrang.
 REGELN = [
@@ -25,12 +27,16 @@ REGELN = [
     (r"scroll\w*(animation|effekt|telling)|beim scrollen|parallax|scrolltrigger|\bgsap\b",
      ["gsap-core", "gsap-scrolltrigger"]),
     (r"\blenis\b|(weich|sanft|smooth)\w* scroll", ["lenis"]),
-    (r"animation|animier|bewegung|übergang|hover", ["ui-komponenten", "gsap-core"]),
+    (r"animation|animier|bewegung|übergang|hover", ["emil-design-eng", "ui-komponenten"]),
     (r"design|gestalt|layout|farb(e|en|palette)\b|schrift(art|en)?\b|typograf|\bui\b|\bux\b|schöner|moderner|luxuriöser|"
-     r"(start|produkt|landing|shop)-?seite .*(bau|änder|verbesser|neu|prüf)|theme|section|barrierefrei|mobil(e|ansicht)",
-     ["ui-ux-pro-max", "ui-komponenten"]),
+     r"(start|produkt|landing|shop)-?seite .*(bau|änder|verbesser|neu|prüf)|theme|section|barrierefrei|web-?(site|seite)|homepage|(on)?line-?shop|\bshop\b .*(bau|änder|verbesser|neu|prüf|aussehen)",
+     ["ui-ux-pro-max", "impeccable", "ui-komponenten"]),
     (r"hintergrund|partikel|shader|slider|karussell|marquee|effekt|komponente|react ?bits|shadcn|aceternity|magic ?ui|21st",
      ["ui-komponenten"]),
+    (r"mobil(e|ansicht)|auf dem handy|handy-?ansicht|smartphone", ["mobile-native", "ui-ux-pro-max"]),
+    (r"ruckel|springt|verschiebt sich|layout ?shift", ["fix-layout-shift", "improve-animations"]),
+    (r"wischen|swipe|ziehen|\bdrag\b", ["gestures"]),
+    (r"varianten|prototyp|entwürfe", ["prototype"]),
     (r"conversion|warenkorbabbr|kaufen (zu )?wenig|mehr (verkäufe|bestellungen)|checkout", ["cro"]),
     (r"produkttext|produktbeschreibung|werbetext|shop-?text|slogan|überschrift|texte? (schreib|für)|formulier",
      ["copywriting"]),
@@ -55,7 +61,7 @@ REGELN = [
 
 
 def waehle(text):
-    """Passende Skills zur Nachricht, ohne Doppelte, höchstens MAX_SKILLS."""
+    """Passende Skills zur Nachricht, ohne Doppelte, höchstens MAX_SKILLS plus find-skills."""
     text = re.sub(r"<pasted_content.*?</pasted_content[^>]*>", " ", text, flags=re.S)
     text = re.sub(r"https?://\S+", " ", text)[:3000]
     if text.lstrip().startswith("/"):
@@ -64,7 +70,10 @@ def waehle(text):
     for muster, skills in REGELN:
         if re.search(muster, text, re.I):
             gefunden += [s for s in skills if s not in gefunden]
-    return gefunden[:MAX_SKILLS]
+    auswahl = [s for s in gefunden if s != "find-skills"][:MAX_SKILLS]
+    if "find-skills" in gefunden or DESIGN_SKILLS & set(gefunden):
+        auswahl.append("find-skills")
+    return auswahl
 
 
 def main():

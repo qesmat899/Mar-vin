@@ -24,7 +24,7 @@ Grundlage für jede Analyse und Strategie ist das **E-Commerce Brand-Playbook** 
 | `playbook.py` | Werkzeug: Status, Rechner, Prompts (siehe unten) |
 | `docs/` | Original-Playbook als Markdown + PDF (64 Seiten) |
 | `frontend/` | 3D-Flakon-Komponenten für die Azizam-Website (Next.js) |
-| `.claude/skills/` | Marketing-Skills (coreyhaines31/marketingskills), die fünf Azizam-Skills `azizam-*` (siehe „Azizam Decision Architecture“), `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI, React Bits, 21st.dev für Shop-Gestaltung), `ui-ux-pro-max` (Design-Datenbank: Stil, Farben, Schriften, UX-Regeln; nur Vorschläge, Markenregeln haben Vorrang), `gsap-*` (sieben offizielle GSAP-Skills für aufwendige Web-Animationen, Regeln in `gsap-core`), `lenis` (weiches Scrollen), `find-skills` (weitere Skills suchen, Prüfung vor Installation) und `ki-video` (**vor jedem KI-Video, Video-Prompt oder Clip-Urteil laden**, Vorrang vor `video`) |
+| `.claude/skills/` | Marketing-Skills (coreyhaines31/marketingskills), die fünf Azizam-Skills `azizam-*` (siehe „Azizam Decision Architecture“), `ui-komponenten` (shadcn/ui, Magic UI, Aceternity UI, React Bits, 21st.dev für Shop-Gestaltung), `ui-ux-pro-max` (Design-Datenbank: Stil, Farben, Schriften, UX-Regeln; nur Vorschläge, Markenregeln haben Vorrang), `gsap-*` (sieben offizielle GSAP-Skills für aufwendige Web-Animationen, Regeln in `gsap-core`), `lenis` (weiches Scrollen), `impeccable` (Design-Qualität), 13 Skills von Emil Kowalski (Bewegung und UI-Details, Regeln in `emil-design-eng`), `find-skills` (weitere Skills suchen, Prüfung vor Installation) und `ki-video` (**vor jedem KI-Video, Video-Prompt oder Clip-Urteil laden**, Vorrang vor `video`) |
 
 ## Befehle
 ```bash
@@ -56,8 +56,13 @@ Mar möchte Skills nicht selbst ansagen müssen (Mar, 30.12.2026). Vor jeder Auf
 passt, und lädt ihn, bevor er loslegt. Der Hook `.claude/hooks/skill-wahl.py` nennt dazu Vorschläge anhand von Mars
 Nachricht; er ersetzt das Mitdenken nicht (auch ohne Vorschlag prüfen, unpassende Vorschläge weglassen).
 
-- **So wenige wie nötig**, meist 1–3. Bei kurzen Fragen und Bestätigungen keinen.
-- **Shop-Gestaltung:** `ui-ux-pro-max` (Stil, Regeln) → `ui-komponenten` (Bausteine) → `gsap-*`/`lenis` nur bei Bedarf.
+- **So wenige wie nötig**, meist 1–3 (Design: plus Suche, siehe unten). Bei kurzen Fragen und Bestätigungen keinen.
+- **Website- und Shop-Design:** `ui-ux-pro-max` (Stil, Farben, Schriften) → `impeccable` (Qualität, Kritik, Feinschliff) →
+  `ui-komponenten` (Bausteine) → Emil-Skills (`emil-design-eng`, `improve-animations`, `mobile-native` …) für Bewegung und
+  Details → `gsap-*`/`lenis` nur bei Bedarf. Nicht alle auf einmal: je Schritt den passenden.
+- **Bei Website- und Shop-Design immer auch `find-skills`** (Mar, 30.12.2026): einmal je Aufgabe mit 1–2 allgemeinen
+  englischen Begriffen suchen. Lohnt sich ein Fund, Mar vorschlagen; installiert wird erst nach Prüfung und Mars Ja. Sonst
+  mit einem Halbsatz „nichts Besseres gefunden“ weiterarbeiten.
 - **Produkt, Recht, Preis, Einkauf:** zuständiger `azizam-*`-Skill zuerst, Marketing-Skill danach.
 - **Am Ende in einem Satz nennen**, welche Skills genutzt wurden.
 - Automatisch ist nur das Laden. Freigaben (veröffentlichen, bestellen, senden, bezahlen, installieren) bleiben bei Mar.

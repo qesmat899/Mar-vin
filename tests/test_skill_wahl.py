@@ -34,6 +34,12 @@ class SkillWahlTest(unittest.TestCase):
         ]:
             self.assertIn(erwartet, sw.waehle(text), text)
 
+    def test_design_sucht_immer_weitere_skills(self):
+        for text in ("mach die Startseite luxuriöser", "Flakon dreht sich beim Scrollen mit Animation und neuem Design",
+                     "es geht um Website Design und Shop Design", "die Handy-Ansicht ist kaputt", "Slider für die Düfte"):
+            self.assertIn("find-skills", sw.waehle(text), text)
+        self.assertNotIn("find-skills", sw.waehle("lohnt sich das Probierset?"))
+
     def test_kein_treffer(self):
         for text in ("ja", "danke, passt", "Pull Request erstellen", "kwa", "/code-review design",
                      "https://github.com/x/design-video", "wie spät ist es?",
@@ -42,7 +48,7 @@ class SkillWahlTest(unittest.TestCase):
 
     def test_begrenzt_und_ohne_doppelte(self):
         r = sw.waehle("Design Animation Video Rabatt Launch Instagram Newsletter Marge CPNP")
-        self.assertLessEqual(len(r), sw.MAX_SKILLS)
+        self.assertLessEqual(len(r), sw.MAX_SKILLS + 1)
         self.assertEqual(len(r), len(set(r)))
 
     def test_hook_blockiert_nie(self):
