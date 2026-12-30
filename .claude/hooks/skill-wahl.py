@@ -44,6 +44,7 @@ REGELN = [
     (r"wischen|swipe|ziehen|\bdrag\b", ["gestures"]),
     (r"hallmark|ki-?(look|design)|nach ki aus|generiert aus", ["hallmark", "impeccable"]),
     (r"astryx|react-?(oberfläche|app|komponente)|duftberater .*(design|aussehen|oberfläche)", ["astryx", "ui-komponenten"]),
+    (r"\bfable\b|prüf\w* (das |es )?(nochmal|noch mal|nach)\b|wirklich (fertig|erledigt)|hat das (wirklich )?(funktioniert|geklappt)", ["fable-judge"]),
     (r"\bbanner\b|titelbild|werbebanner", ["banner-design"]),
     (r"\blogo\b|visitenkarte|corporate|\bicons?\b", ["design", "brand"]),
     (r"präsentation|slides?\b|folien", ["slides"]),
