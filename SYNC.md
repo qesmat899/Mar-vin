@@ -103,7 +103,7 @@
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte und von Sombre ablegen (Drive/Repo) | offen |
-| Mar, dann Code | Theme #15 neu veröffentlichen: gespeicherte Änderung vom 30.12. (Sombre als fünfter Favorit auf der Startseite) wartet auf Freigabe; bis dahin zeigt die Startseite dort nur vier Düfte. Dazu Obergrenze der nummerierten Sombre-Flaschen nennen (Metafeld `azizam.edition_gesamt`) | offen |
+| Mar | Obergrenze der nummerierten Sombre-Flaschen nennen (Metafeld `azizam.edition_gesamt`); bis dahin zeigt die Produktseite den Shop-Bestand („Noch 20 von 20“). Dazu INCI-Liste für die Sombre-Seite | offen |
 | Mar | Shop-Livegang: Shopify-Einstellungen (Sprache Deutsch, Shopname, Steuern aus, Versand, Zahlung), Rechtstexte, dann Theme veröffentlichen und Passwort entfernen. Checkliste im Chat vom 03.11. | in Arbeit |
 | Mar | Flakon (30 ml), Etikett und Verpackung selbst klären — ohne Claude, bis Mar es wieder einbringt | offen |
 | Code | Struktur für Marketing-/Wachstums-Skills im Repo vorbereiten | offen |
@@ -118,7 +118,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-30 [Code]** Sombre ersetzt Velvet Vice (`D-024`): Beschreibung und SEO-Text mit allen drei Hauptnoten, vorhandene Sombre-Bilder, Yalda-Edition getauscht, alte Produktadresse leitet weiter. Live geprüft: Produktseite, Kollektionen, Duftberater, Warenkorb (Desktop und Handy). Dabei gefunden, schon vorher da: Block „Im Set: fünf Düfte“ (`blocks/azizam-set-inhalt.liquid`) erscheint auf Produktseiten einzelner Düfte statt nur beim Probierset; Startseite nennt noch den Pre-Sale bis 27.12.
+- **2026-12-30 [Code]** Sombre ersetzt Velvet Vice (`D-024`): Beschreibung und SEO-Text mit allen drei Hauptnoten, vorhandene Sombre-Bilder, Yalda-Edition getauscht, fünfter Favorit auf der Startseite (Theme #15, von Mar freigegeben), alte Produktadresse leitet weiter. Live geprüft: Produktseite, Kollektionen, Duftberater, Warenkorb (Desktop und Handy). Dabei gefunden, schon vorher da: Block „Im Set: fünf Düfte“ (`blocks/azizam-set-inhalt.liquid`) erscheint auf Produktseiten einzelner Düfte statt nur beim Probierset; Startseite nennt noch den Pre-Sale bis 27.12.
 
 ### Verlauf (zusammengefasst)
 
