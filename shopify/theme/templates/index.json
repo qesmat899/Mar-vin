@@ -487,10 +487,12 @@
     "yalda_start": {
       "type": "azizam-nacht-hero",
       "settings": {
-        "video_url": "https://cdn.shopify.com/s/files/1/1084/8141/3450/files/azizam-hero-desktop.mp4?v=1793753099",
-        "video_url_mobile": "https://cdn.shopify.com/s/files/1/1084/8141/3450/files/azizam-hero-mobil.mp4?v=1793753099",
-        "poster": "shopify://shop_images/azizam-hero-start-1920.jpg",
-        "still": "shopify://shop_images/azizam-hero-end.jpg",
+        "video_url": "https://cdn.shopify.com/s/files/1/1049/3411/3663/files/azizam-hero-ring-desktop.mp4?v=1798657951",
+        "video_url_mobile": "https://cdn.shopify.com/s/files/1/1049/3411/3663/files/azizam-hero-ring-mobil.mp4?v=1798657951",
+        "poster": "shopify://shop_images/azizam-hero-ring-desktop-start.jpg",
+        "poster_mobile": "shopify://shop_images/azizam-hero-ring-mobil-start.jpg",
+        "still": "shopify://shop_images/azizam-hero-ring-desktop-ende.jpg",
+        "still_mobile": "shopify://shop_images/azizam-hero-ring-mobil-ende.jpg",
         "edition": "yalda-edition",
         "knopf_danach_ziel": "shopify://collections/all",
         "berater_knopf": "Duftberater: Finde deinen Duft",
