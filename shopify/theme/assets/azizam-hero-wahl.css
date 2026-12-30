@@ -59,14 +59,7 @@
   .azn-hero--wahl .azn-hero__inner { padding-top: 48px; padding-bottom: 32px; }
   .azn-hero--wahl .azn-hero__titel { margin-block: auto; }
 }
-/* Film „Licht der Nacht“: Flakon rechts oben, die linke Hälfte ist von sich aus dunkel, daher nur ein leichter Verlauf */
-@media (min-width: 750px) {
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__video, .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__still { object-position: 72% 0; }
-  .azn-hero--wahl .azn-hero__nacht { background: linear-gradient(90deg, rgba(11, 9, 7, .72) 0%, rgba(11, 9, 7, .55) 28%, rgba(11, 9, 7, 0) 52%), linear-gradient(0deg, var(--az-bg) 0%, rgba(18, 14, 10, 0) 26%); }
-}
 @media (min-width: 750px) and (max-width: 1099px) {
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__video, .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__still { object-position: 42% 0; }
-  .azn-hero--wahl .azn-hero__titel--logo img { width: 38vw; }
   .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
   .azw__teil--duefte.azw__teil--duefte { box-shadow: none; }
@@ -76,9 +69,9 @@
 @media (max-width: 749px) {
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: 150px; padding-bottom: 16px; padding-inline: 12px; }
   .azn-hero--wahl .azn-hero__titel { margin: 0 4px 18px; }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: max(300px, calc(100svh - 420px));
-    -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 92%); mask-image: linear-gradient(180deg, #000 66%, transparent 92%); }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__video, .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__still { object-position: 50% 14%; }
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: max(290px, calc(100svh - 440px));
+    -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 74%); mask-image: linear-gradient(180deg, #000 52%, transparent 74%); }
+  .azn-hero.azn-hero--wahl .azn-hero__video, .azn-hero.azn-hero--wahl .azn-hero__still { object-position: 50% 22%; }
   .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; }
   .azw__teil { padding: 14px; }
   .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
@@ -98,11 +91,6 @@
   .azw__phiolen { width: 41px; height: 20px; }
   .azw__preis b { font-size: 1.15rem; }
   .azw__kauf { padding: 0 8px; font-size: .9rem; }
-}
-/* Niedrige Handys: Startbild etwas höher, damit das Logo unter dem Flakon steht */
-@media (max-width: 749px) and (max-height: 760px) {
-  .azn-hero.azn-hero--wahl { min-height: 690px; }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: 380px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .azw__teil { animation: azw-rein .7s var(--az-ease) both; animation-delay: .3s; }
