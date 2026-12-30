@@ -28,3 +28,7 @@ shopify/berater/.vercel/
 # Ausgaben der Skills brag und understand-anything
 brag-output*/
 .ua/
+
+# Hero-Film: geladenes Material und gerenderte Bilder
+shopify/hero-video/material/
+shopify/hero-video/bilder/
