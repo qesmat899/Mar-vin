@@ -55,7 +55,7 @@
 ## Entscheidungen (dauerhaft, mit Datum)
 
 - Werkzeuge für Bild und Video: Videos nur mit **Kling AI** (Mar schließt ein Abo ab) oder **Google Flow** (Mar hat Google Plus); Cantina und Arcads nicht mehr verwenden. [Mar, 2026-12-22] Pixelcut nur für Bilder. [Mar, 2026-12-17] Für jedes KI-Video gilt Mars Regie-Checkliste: `.claude/skills/ki-video/SKILL.md`. [Mar, 2026-12-22]
-- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #15 (Stand Shopify 30.12.), **nächste: #16**. [Mar, 2026-11-09]
+- Theme-Kopien von Claude werden fortlaufend nummeriert: „Azizam #NN – Inhalt TT.MM. (Claude)“; vergeben bis #16 (#16 blaues Codex-Design, von Mar am 30.12. verworfen; live bleibt #15), **nächste: #17**. ChatGPT (Codex) bleibt passiv, bis Mar es sagt. [Mar, 2026-11-09]
 - Shop gewechselt: Alles läuft über den Shopify-Shop „Azizam Fragrances“ (pyxp-v308b4-80.myshopify.com), Hauptdomain azizamfragrances.de. [Mar, 2026-11-20]
 - Preisleiter einheitlich für alle Düfte: 10 ml 12,99 €, 30 ml 29,99 €, 50 ml 44,99 €, verbindlich im Ledger `D-007` (ersetzt D-003 und D-005). [Mar, 2026-11-20]
 - Frühere interne Namen (Originale) bleiben in `duefte.csv`; nur Kundentexte bleiben ohne fremde Markennamen. Berater: Assassin nicht „elegant“; Royal Cedar, Oud Majesté, Ombroso „unisex-maskulin“. [Mar, 2026-11-09]
@@ -118,7 +118,7 @@ Status: `offen` · `in Arbeit` · `erledigt` (erledigte Zeilen nach dem nächste
 
 ## Log (neueste oben, max. 10)
 
-- **2026-12-30 [Code]** Sombre ersetzt Velvet Vice (`D-024`): Beschreibung und SEO-Text mit allen drei Hauptnoten, vorhandene Sombre-Bilder, Yalda-Edition getauscht, fünfter Favorit auf der Startseite (Theme #15, von Mar freigegeben), alte Produktadresse leitet weiter. Live geprüft: Produktseite, Kollektionen, Duftberater, Warenkorb (Desktop und Handy). Dabei gefunden, schon vorher da: Block „Im Set: fünf Düfte“ (`blocks/azizam-set-inhalt.liquid`) erscheint auf Produktseiten einzelner Düfte statt nur beim Probierset; Startseite nennt noch den Pre-Sale bis 27.12.
+- **2026-12-30 [Code]** Sombre ersetzt Velvet Vice (`D-024`): Beschreibung und SEO-Text mit allen drei Hauptnoten, vorhandene Sombre-Bilder, Yalda-Edition getauscht, fünfter Favorit auf der Startseite (Theme #15, von Mar freigegeben), alte Produktadresse leitet weiter. Live geprüft: Produktseite, Kollektionen, Duftberater, Warenkorb (Desktop und Handy). Dabei gefunden, schon vorher da: Block „Im Set: fünf Düfte“ (`blocks/azizam-set-inhalt.liquid`) erscheint auf Produktseiten einzelner Düfte statt nur beim Probierset; Startseite nennt noch den Pre-Sale bis 27.12. Danach auf Mars Wunsch im Hero von #15 alle Texte durch das Azizam-Logo ersetzt: gespeichert, noch nicht veröffentlicht.
 
 ### Verlauf (zusammengefasst)
 
