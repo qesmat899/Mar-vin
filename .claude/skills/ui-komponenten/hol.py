@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""UI-Komponenten aus shadcn/ui, Magic UI, Aceternity UI und 21st.dev suchen und holen.
+"""UI-Komponenten aus shadcn/ui, Magic UI, Aceternity UI, React Bits und 21st.dev suchen und holen.
 
-  python3 .claude/skills/ui-komponenten/hol.py suche <begriff> [--quelle shadcn|magicui|aceternity]
+  python3 .claude/skills/ui-komponenten/hol.py suche <begriff> [--quelle shadcn|magicui|aceternity|reactbits]
   python3 .claude/skills/ui-komponenten/hol.py hol <quelle> <name> [--ziel <ordner>]
   python3 .claude/skills/ui-komponenten/hol.py hol 21st <autor>/<name> [--ziel <ordner>]
 
@@ -20,6 +20,10 @@ QUELLEN = {
     "aceternity": {"index": "https://ui.aceternity.com/registry.json",
                    "item": "https://ui.aceternity.com/registry/{name}.json",
                    "seite": "https://ui.aceternity.com/components/{name}"},
+    # React Bits: je Komponente 4 Varianten; ohne Endung im Namen wird -JS-CSS geholt (am leichtesten umzubauen)
+    "reactbits": {"index": "https://reactbits.dev/r/registry.json",
+                  "item": "https://reactbits.dev/r/{name}.json",
+                  "seite": "https://reactbits.dev (Suche: {name})"},
     "21st": {"index": None, "item": "https://21st.dev/r/{name}", "seite": "https://21st.dev/{name}"},
 }
 
@@ -32,7 +36,10 @@ def lade(url):
 
 def eintraege(quelle):
     d = lade(QUELLEN[quelle]["index"])
-    return d["items"] if isinstance(d, dict) else d
+    items = d["items"] if isinstance(d, dict) else d
+    if quelle == "reactbits":
+        items = [i for i in items if i["name"].endswith("-JS-CSS")]
+    return items
 
 
 def suche(begriff, nur=None):
@@ -57,6 +64,8 @@ def suche(begriff, nur=None):
 
 
 def hol(quelle, name, ziel):
+    if quelle == "reactbits" and "-" not in name:
+        name += "-JS-CSS"
     d = lade(QUELLEN[quelle]["item"].format(name=name))
     ziel = ziel or os.path.join(os.environ.get("CLAUDE_SCRATCHPAD", tempfile.gettempdir()), "ui-komponenten", quelle, name.replace("/", "__"))
     os.makedirs(ziel, exist_ok=True)
