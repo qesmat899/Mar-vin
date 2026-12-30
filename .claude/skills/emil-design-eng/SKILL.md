@@ -13,7 +13,7 @@ description: Build and polish UI motion and the invisible details that make an i
 > - Aufträge an Unteragenten nur, wenn Mar das ausdrücklich will.
 >
 > Quelle: github.com/emilkowalski/skills, Commit `3ee2f06` (MIT, `../LICENSE-emilkowalski-skills`), geprüft und
-> übernommen am 30.12.2026 ohne `animate-expo`, `write-swift`, `ask-sonner`, `ask-emil`.
+> übernommen am 30.12.2026 (alle 17 Skills).
 
 ## Initial Response
 

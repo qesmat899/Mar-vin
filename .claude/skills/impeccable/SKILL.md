@@ -8,9 +8,9 @@ license: Apache 2.0
 ---
 
 > **Azizam (hat Vorrang vor dem Text unten):**
-> - **Ohne Programmdatei installiert.** `scripts/impeccable` fehlt mit Absicht: Es lädt ein fertiges Programm nach, das
->   mit fremden Servern spricht. Setup-Schritt 1 und alle `scripts/impeccable …`-Befehle überspringen, nicht nachladen,
->   nicht melden. `live`, `generate`, `hooks`, `doctor`, `pin` gibt es hier nicht. Seiten mit Playwright ansehen.
+> - **Vollständig installiert**, nur die automatischen Hooks sind nicht aktiv. `scripts/impeccable` lädt beim ersten Aufruf
+>   sein Prüfprogramm (feste Version, Prüfsumme) nach `~/.impeccable`. Befunde melden, deshalb nicht den Shop umbauen.
+>   Nutzungsdaten nur, wenn Mar der Frage zustimmt.
 > - **Kontext** statt PRODUCT.md/DESIGN.md: `playbook/azizam/brand-briefing.md`, `SYNC.md`, `shopify/theme/assets/azizam.css`.
 >   Diese beiden Dateien nicht anlegen (zweite Quelle für Markenregeln), außer Mar will es.
 > - **Mar wählt die Richtung:** bei neuem Look 2–3 Varianten im Chat bzw. als Bild zeigen, erst dann bauen.
@@ -18,7 +18,7 @@ license: Apache 2.0
 > - Der Shop ist ein Shopify-Theme; Änderungen nur in einer Theme-Kopie. Keine Schriften oder Skripte von fremden Servern.
 >
 > Quelle: github.com/pbakaus/impeccable, Commit `98b3a9d`, Version 4.13.22 (Apache 2.0, `LICENSE`, `NOTICE.md`).
-> Geprüft und übernommen am 30.12.2026. Geändert gegenüber dem Original: dieser Kasten, Ordner `scripts/` entfernt.
+> Geprüft und übernommen am 30.12.2026. Geändert gegenüber dem Original: nur dieser Kasten.
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 

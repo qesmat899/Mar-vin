@@ -5,7 +5,17 @@ Great pages are carried by their media. Choose it before you design the layout a
 ## Order of preference
 1. **The user's assets.** Ask once if the brief clearly needs them (a product photo, footage, a logo). Otherwise don't block on it.
 2. **Generate them** if you have an image or video generation tool. Use the formulas below.
-3. **No media.** Build a type-led hero, for example:
+3. **The media shelf** (`media/MEDIA.md` + `media/sheet-*.jpg`):
+   - Open the contact sheets, look at them, and pick by eye. Match:
+     - the **edge colour** to your intended page background;
+     - the **subject position** to the side opposite your text;
+     - the **palette** to the brand;
+     - the **motion type** (ambient loop vs. something you'll scrub).
+   - Use the URL exactly as listed.
+   - Skip anything showing recognisable characters, celebrities, logos or brands.
+   - "Site preview" entries are screenshots of finished designs. Use them only as project thumbnails in a portfolio grid, never as a hero background.
+   - Tell the user which shelf items you used and that they're stand-ins they may want to replace.
+4. **No media.** Build a type-led hero, for example:
    - mega word at 14–28vw with mono labels;
    - monochrome + grain + one soft directional light falloff (≤8% alpha, static);
    - a dot grid at 5%;
@@ -13,7 +23,7 @@ Great pages are carried by their media. Choose it before you design the layout a
 
    Never use grey placeholder boxes, random stock photos or lorem-picsum.
 
-**Before you rely on any URL,** check it's alive (a quick ranged GET). Never invent URLs or file paths you don't have.
+**Before you rely on any URL,** check it's alive (a quick ranged GET, or the QA report from `scripts/shoot.py`). Never invent URLs or file paths you don't have.
 
 ## What makes hero media work
 - **One subject, one continuous shot, no cuts.** Slow motion: gentle orbit, drift, float, turn in place, a slow push-in. Nothing enters or leaves the frame.

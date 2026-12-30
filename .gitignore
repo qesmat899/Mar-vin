@@ -17,3 +17,10 @@ shopify/berater/.vercel/
 
 # Arbeitsdateien des Skills hallmark
 .hallmark/
+
+# Nur lokal nutzbare Teile (Lizenz: nicht als Sammlung weiterverteilen)
+.claude/skills/motionsites-web-builder/examples/
+.claude/skills/motionsites-web-builder/media/
+
+# Arbeitsdateien des Skills impeccable
+.impeccable/

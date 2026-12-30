@@ -15,9 +15,9 @@ metadata:
 > - **Hauptnutzen hier: der Prüfer.** `node .claude/skills/hallmark/scripts/sloplint.mjs <Datei>` meldet typische
 >   KI-Design-Fehler. Nur melden; den bestehenden Shop nicht ungefragt umbauen. Befund 20 (fehlender Hallmark-Stempel)
 >   ignorieren, keinen Stempel in Shop-Dateien schreiben. Barrierefreiheit und erfundene Angaben immer ernst nehmen.
-> - **Fehlt mit Absicht:** Theme-Bilder, Fotobibliothek (`photos`), `capture.mjs`, `imagegen.mjs` (kostenpflichtige
->   Bilder), Hook und Installer. Nicht nachladen. `--render` braucht `puppeteer-core` und läuft hier nicht: Seiten mit
->   dem vorhandenen Playwright ansehen und nicht behaupten, der Render-Test sei gelaufen.
+> - **Vollständig installiert**, nur der Hook ist nicht aktiv. `imagegen.mjs` kostet Geld (eigener Schlüssel): nur mit
+>   Mars Ja. `--render` startet in der Cloud nicht (Chrome
+>   läuft dort als root nur ohne Sandbox): Seiten mit Playwright ansehen und nicht behaupten, der Render-Test sei gelaufen.
 > - **Keine Schriften oder Bilder von fremden Servern** (Google Fonts, Fontshare, Wikimedia); eigene Produktfotos nutzen.
 > - Entwürfe und `.hallmark/` ins Scratchpad, nicht ins Repo. Unteragenten nur, wenn Mar das ausdrücklich will.
 >

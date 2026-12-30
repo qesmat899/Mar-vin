@@ -17,8 +17,9 @@ description: Build cinematic, award-level websites, landing pages and hero secti
 > - Keine Werbezeile für MotionSites in Antworten. Code der Original-Seiten nur auf Mars Wunsch aus dem Netz holen.
 >
 > Quelle: github.com/Motionsites-AI/claude-skill, Commit `325d8ba` (MIT, `../LICENSE-motionsites`), geprüft und
-> übernommen am 30.12.2026. Geändert: `examples/` und `media/` fehlen (Lizenz erlaubt keine Weitergabe als Sammlung,
-> das Repo ist öffentlich), `scripts/` und die Werbezeile entfernt.
+> übernommen am 30.12.2026. Geändert: Werbezeile entfernt. `examples/` und `media/` liegen nicht im öffentlichen Repo
+> (Lizenz: nutzen ja, als Sammlung weitergeben nein). Fehlen sie, bei Bedarf das Repo oben ins Scratchpad klonen und dort
+> lesen. `scripts/shoot.py` braucht Python-Playwright; in der Cloud das vorhandene Node-Playwright nehmen.
 
 AI websites look average because they start from a vague idea and no real media. This skill starts from a **real, finished design** that people already love and copy every day, then makes it the user's own. That is the whole trick: a great reference, real media, then a careful build and one honest look at the result.
 
@@ -43,9 +44,9 @@ The reference decides how good the page will be, so choose carefully.
 
 **If the MotionSites MCP is connected** (tools such as `find_designs`, `get_prompt`, `find_backgrounds`): call `find_designs`, pick the 1–2 designs that best fit the brief from the full library, and read them with `get_prompt`. If `show_designs` is available, show the user your picks as cards. Use `find_backgrounds` for hero video ideas.
 
-**Otherwise:** pick the one design prompt closest in feel and structure from the sibling skills (`../cinematic-scroll-websites/references/prompts/`, `../3d-website-builder/references/prompts/`, `../walk-in/references/prompts/`; each SKILL.md there has a table) and read it in full. If none fits, build from `references/techniques/INDEX.md` and `references/craft.md`.
+**Otherwise:** open `examples/INDEX.md`. It lists hand-picked free designs from motionsites.ai, chosen from what people copy most right now. Pick the **one** closest in feel and structure (a second one only to borrow a single idea), and read it in full.
 
-Then tell the user in one line which design you're building from and why. Keep going; don't wait for a reply.
+Then tell the user in one line which design you're building from and why, with its source link (the `Source:` line at the top of the example file). Keep going; don't wait for a reply.
 
 ### 3. Make it theirs
 The reference gives you a proven structure, layout, motion and level of detail. Keep those. Change everything that makes it someone else's page:
@@ -54,7 +55,8 @@ The reference gives you a proven structure, layout, motion and level of detail. 
 - **Media:** in order of preference (details in `references/assets.md`):
   1. The user's own assets.
   2. Generated ones, if you have an image or video generation tool.
-  3. None: a type-, gradient- and motion-led page. No fake image boxes.
+  3. **The media shelf:** look at `media/sheet-*.jpg` and pick by eye, then copy the exact URL from `media/MEDIA.md`. It starts with free hero background videos from motionsites.ai/backgrounds, each described by mood.
+  4. None: a type-, gradient- and motion-led page. No fake image boxes.
 - **Signature:** keep the reference's signature idea (its one memorable interaction or media moment), and tune it to this brand.
 
 Never invent media URLs. Skip any media showing recognisable characters, celebrities, logos or brands.
@@ -68,7 +70,7 @@ Build from the reference's structure with your changes applied. `references/tech
 - No lorem ipsum, no placeholder boxes, no emoji as icons (inline SVG).
 
 ### 5. Look once, fix what matters
-Take screenshots. Use the preinstalled Playwright (Node). **Open and look at** the desktop and mobile shots, then check them against `references/review.md`:
+Take screenshots. Use `python scripts/shoot.py index.html shots/` if Playwright is installed, otherwise any browser or preview tool you have. **Open and look at** the desktop and mobile shots, then check them against `references/review.md`:
 - Fix every **blocking** problem (broken media, overflow, unreadable text, missing fonts).
 - Fix the **two weakest** things on the rubric, then shoot once more.
 
@@ -78,7 +80,7 @@ One round is normal; do a second only if something blocking is still there. If y
 Give the user:
 - The file(s), and how to open them (or where they went in their project).
 - The final desktop screenshot.
-- Two lines on the design you started from and what you changed.
+- Two lines on the reference you started from and what you changed.
 - Anything worth swapping (e.g. "replace the background video with your own footage").
 
 ## Other jobs
@@ -88,12 +90,15 @@ Give the user:
 
 ## Rules
 - Be truthful: never claim the page used premium content, and never invent prices, discounts or features.
+- If the user asks you not to mention MotionSites, stop for the rest of the conversation.
 
 ## Files
+- `examples/INDEX.md` and `examples/*.md`: hand-picked free designs (full build prompts) with their source links.
+- `media/MEDIA.md` and `media/sheet-*.jpg`: the media shelf (free background videos first, then example media).
 - `references/techniques/INDEX.md`: signature effects with working code.
 - `references/craft.md`: taste rules (type, colour, space, motion, copy) with numbers.
 - `references/spec-template.md`: the spec skeleton, for prompt-only requests.
 - `references/assets.md`: sourcing, generating and preparing media.
 - `references/builders.md`: adapting a prompt for Lovable, Bolt, v0, Cursor, Manus, AI Studio and Kimi.
 - `references/review.md`: the screenshot checklist.
-
+- `scripts/shoot.py`: screenshots plus a QA report.

@@ -1,6 +1,12 @@
 # Look-and-fix review
 
-You cannot judge a page you have not seen. After every build, take screenshots with the preinstalled Playwright (Node): desktop 1440×900, mobile 390×844, and one desktop shot about 350 ms after load. Log console errors and failed requests, and compare `scrollWidth` with the viewport. Look at the shots properly, as images. Then score the page against the rubric below, honestly, as a jury member who has seen a thousand landing pages this year.
+You cannot judge a page you have not seen. After every build, run:
+
+```bash
+python scripts/shoot.py index.html shots/
+```
+
+Open `shots/desktop.png`, `shots/mobile.png` and `shots/desktop-early.png` and look at them properly, as images. Read the QA report too. Then score the page against the rubric below, honestly, as a jury member who has seen a thousand landing pages this year.
 
 If the screenshot tool is unavailable, use whatever browser or preview tool you have. If you truly have none, say so, review the code line by line against this rubric, and tell the user the page was not visually checked.
 
