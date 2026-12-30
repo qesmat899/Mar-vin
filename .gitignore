@@ -24,3 +24,7 @@ shopify/berater/.vercel/
 
 # Arbeitsdateien des Skills impeccable
 .impeccable/
+
+# Ausgaben der Skills brag und understand-anything
+brag-output*/
+.ua/

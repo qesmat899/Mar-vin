@@ -6,6 +6,8 @@ description: Helps users discover and install agent skills. Use when the user as
 # Find Skills
 
 > **Azizam (hat Vorrang vor dem Text unten):**
+> - **Bei jeder echten Aufgabe automatisch** (Mar, 30.12.2026), nicht bei kurzen Fragen, Bestätigungen oder „kwa“: einmal
+>   `DISABLE_TELEMETRY=1 npx -y skills find <1–2 englische Begriffe>`. Dieselbe Suche in der Sitzung nicht wiederholen.
 > - **Erst prüfen, was da ist** (`.claude/skills/`, Plugins). Überschneidet sich ein Fund, das Mar sagen.
 > - **Nur suchen, nicht blind installieren:** Nach Mars Ja das Quell-Repo im Scratchpad klonen, `SKILL.md`, Skripte und
 >   Lizenz lesen, dann nur das Nötige nach `.claude/skills/` kopieren, mit Quelle, Commit und Datum. Kein `npx skills add`.

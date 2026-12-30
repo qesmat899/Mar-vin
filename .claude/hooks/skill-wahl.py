@@ -9,9 +9,12 @@ import re
 import sys
 
 MAX_SKILLS = 5
-# Bei Website- und Shop-Design immer zusätzlich nach weiteren Skills suchen (Mar, 30.12.2026)
-DESIGN_SKILLS = {"ui-ux-pro-max", "impeccable", "ui-komponenten", "gsap-core", "lenis", "emil-design-eng", "mobile-native",
-                 "motionsites-web-builder", "cinematic-scroll-websites", "3d-website-builder", "hallmark"}
+# find-skills läuft bei jeder echten Aufgabe mit (Mar, 30.12.2026): sobald ein Skill passt oder ein Auftrag erkennbar ist.
+AUFTRAG = r"\b(mach|bau|erstell|schreib|änder|verbesser|plan|entwickel|entwirf|gestalt|optimier|analysier|recherchier|organisier|" \
+          r"programmier|richte|hilf mir)e?\b|\b(ich (will|brauche|möchte)|kannst du|wie (kann|könnte|soll) ich)\b"
+KEINE_SUCHE = r"\bkwa\b|pull request"
+# Nur auf ausdrückliche Ansage: ändern Claudes Schreibstil, überschreiben Dateien oder starten Unteragenten.
+NUR_AUF_ANSAGE = {"caveman", "ultracave", "megacave", "caveman-help", "caveman-compress", "caveman-explore", "fable-loop"}
 
 # (Muster, Skills). Muster gelten ohne Groß-/Kleinschreibung. Reihenfolge = Vorrang.
 REGELN = [
@@ -24,6 +27,7 @@ REGELN = [
     (r"produktdaten|stammdaten|duftnoten|datensatz", ["azizam-product-data"]),
     (r"soll(en)? (ich|wir) .*(launch|verkauf|starten|bestell|kaufen|aufnehmen)|entscheidungsvorlage|go oder|freigeben",
      ["azizam-ceo-orchestrator"]),
+    (r"\bbrag\b|(launch|vorstellungs|website|shop)-?video|video (aus|von) .*(website|shop|seite)", ["brag-slim", "brag"]),
     (r"\bvideos?\b|\bclips?\b|\breels?\b|\bkling\b|google flow|\bveo\b|storyboard", ["ki-video"]),
     (r"\b3-?d\b|three\.?js|webgl|(flakon|produkt) .*(dreh|rotier)", ["3d-website-builder"]),
     (r"cinematic|kino|filmisch|wie (ein|im) film|scroll-?(story|film|telling)|geschichte beim scrollen",
@@ -48,7 +52,7 @@ REGELN = [
     (r"\bbanner\b|titelbild|werbebanner", ["banner-design"]),
     (r"\blogo\b|visitenkarte|corporate|\bicons?\b", ["design", "brand"]),
     (r"präsentation|slides?\b|folien", ["slides"]),
-    (r"varianten|prototyp|entwürfe", ["prototype"]),
+    (r"varianten|prototyp|entwürfe", ["prototype", "ui-research"]),
     (r"conversion|warenkorbabbr|kaufen (zu )?wenig|mehr (verkäufe|bestellungen)|checkout", ["cro"]),
     (r"produkttext|produktbeschreibung|werbetext|shop-?text|slogan|überschrift|texte? (schreib|für)|formulier",
      ["copywriting"]),
@@ -68,6 +72,70 @@ REGELN = [
     (r"marketing-?plan|marketingstrategie", ["marketing-plan"]),
     (r"marketing-?idee|ideen für", ["marketing-ideas"]),
     (r"empfehlungsprogramm|freunde werben", ["referrals"]),
+    (r"a/?b-?test|variante a|testen welche", ["ab-testing"]),
+    (r"chatgpt|perplexity|ki-?(suche|sichtbarkeit)|von ki (gefunden|empfohlen)|llms\.txt", ["ai-seo"]),
+    (r"analytics|\bga4\b|kennzahlen|auswertung", ["analytics"]),
+    (r"tracking|\bpixel\b|tag manager|\bgtm\b|conversions? api|\bcapi\b", ["conversion-tracking", "analytics"]),
+    (r"attribution|woher .*(kund|verkäuf|bestellung)|welcher kanal", ["attribution"]),
+    (r"app-?store|play store", ["aso"]),
+    (r"backlinks?|linkaufbau|verlinkt werden", ["link-building"]),
+    (r"verzeichnis|branchenbuch|directory|product hunt", ["directory-submissions"]),
+    (r"seitenstruktur|navigation|menü|sitemap|seitenaufbau", ["site-architecture"]),
+    (r"strukturierte daten|schema\.org|rich (snippets?|results?)", ["schema"]),
+    (r"viele (seiten|landingpages)|programmatic", ["programmatic-seo"]),
+    (r"pop-?ups?\b|overlay|exit-?intent", ["popups"]),
+    (r"registrier|anmelde(formular|seite)|kundenkonto|sign-?up", ["signup"]),
+    (r"onboarding|erste schritte (der|für) kund", ["onboarding"]),
+    (r"paywall|upgrade-?(seite|fenster)", ["paywalls"]),
+    (r"abwander|kündig|kunden (verlier|zurückgewinn|halten)|wiederkauf|\babo(s|modell)?\b", ["churn-prevention"]),
+    (r"\bsms\b|whatsapp", ["sms"]),
+    (r"lead-?magnet|freebie|checkliste zum download", ["lead-magnets"]),
+    (r"kostenlose[sn]? (tool|werkzeug|rechner|quiz)|duftquiz", ["free-tools"]),
+    (r"kaltakquise|cold (mail|email)|händler anschreiben|anschreiben an", ["cold-email", "prospecting"]),
+    (r"b2b|großhandel|boutiquen|vertriebspartner|leads?\b", ["prospecting", "sales-enablement"]),
+    (r"\bcrm\b|vertriebsprozess|sales-?prozess", ["revops"]),
+    (r"co-?marketing|markenpartner|gemeinsame aktion", ["co-marketing"]),
+    (r"community|discord|fangruppe", ["community-marketing"]),
+    (r"presse|journalist|medienbericht|\bpr\b.*(text|arbeit|strategie)", ["public-relations"]),
+    (r"\bmesse\b|\bevents?\b|webinar|pop-?up-?store|veranstaltung", ["events"]),
+    (r"content-?(plan|strategie|ideen)|redaktionsplan|\bblog", ["content-strategy"]),
+    (r"positionierung|marketing-?kontext|markenprofil", ["product-marketing"]),
+    (r"psycholog|warum kaufen|kaufverhalten|überzeugen", ["marketing-psychology"]),
+    (r"zweite meinung|marketing-?(rat|council)|verschiedene (meinungen|perspektiven)", ["marketing-council"]),
+    (r"marketing .*(automatisier|routine)|wiederkehrende? marketing|marketing-?loop", ["marketing-loops"]),
+    (r"vergleichsseite|\balternative zu\b|\bvs\.?\b", ["competitors"]),
+    (r"wie (ist|sind|hat|haben) .*(gewachsen|groß geworden|erfolgreich)|nachmachen", ["reverse-engineer-marketing"]),
+    (r"design-?system|design-?tokens?|farbvariablen", ["design-system"]),
+    (r"tailwind", ["ui-styling", "ui-ux-pro-max"]),
+    (r"inspiration|wie machen (das )?(andere|gute)|referenzen? (für|such)", ["ui-research"]),
+    (r"wie (heißt|nennt man) .*(effekt|animation|bewegung)", ["animation-vocabulary"]),
+    (r"wie (bei )?apple|apple-?(stil|look)|liquid glass", ["apple-design"]),
+    (r"nacheinander (einblend|erschein|auftauch)|gestaffelt|choreograf", ["choreograph"]),
+    (r"kaputt ?(machen|testen)|lange(r|n)? texte? .*(layout|seite)|randfälle", ["break-ui"]),
+    (r"merk dir .*(design|stil|geschmack)|mein (geschmack|stil)|so mag ich", ["learn-taste"]),
+    (r"welche (bibliothek|library)|ui-?bibliothek", ["pick-ui-library"]),
+    (r"\btoasts?\b|sonner|hinweis-?meldung", ["ask-sonner"]),
+    (r"welche[rn]? (ui|design|emil)-?skill", ["ask-emil"]),
+    (r"gsap .*(timeline|sequenz|ablauf)|animations-?(ablauf|sequenz)", ["gsap-timeline"]),
+    (r"text(e)? .*(buchstab|zeichen|wort) .*(animier|einblend)|splittext|morph|gsap-?plugin", ["gsap-plugins"]),
+    (r"gsap .*(react|next)", ["gsap-react"]),
+    (r"gsap .*(vue|svelte|nuxt)", ["gsap-frameworks"]),
+    (r"gsap .*(utils|clamp|snap)", ["gsap-utils"]),
+    (r"(animation|scroll\w*) .*(langsam|ruckel|hakt)|ruckel", ["gsap-performance"]),
+    (r"expo\b|react native", ["animate-expo"]),
+    (r"\bswift(ui)?\b|iphone-?app|\bios-?app", ["write-swift"]),
+    (r"fehler|funktioniert nicht|geht nicht|kaputt|\bbug\b", ["investigate-first", "surgical-patch"]),
+    (r"aufräumen|refactor|code .*(vereinfach|umbau)", ["safe-refactor"]),
+    (r"umzieh|umzug|migrier|migration", ["migration"]),
+    (r"neue funktion|feature|programmier", ["lean-build"]),
+    (r"(teste|überprüf|kontrollier)\w* (ob|das|die|den|alles)|läuft alles", ["verify-and-stop"]),
+    (r"code-?review|pull request (prüf|review)", ["caveman-review"]),
+    (r"commit-?(text|nachricht|message)", ["caveman-commit"]),
+    (r"token (spar|verbrauch)|api-?kosten|ki-?kosten", ["headroom"]),
+    (r"skill (für|zu) .*(bauen|erstellen)|eigenen skill|neues fachgebiet", ["fable-domain"]),
+    (r"schritt für schritt|gründlich|große aufgabe|komplette[rsn]? (umbau|plan|projekt)", ["fable-method"]),
+    (r"wie (ist|hängt) .*(aufgebaut|zusammen)|projekt-?(karte|übersicht)|\bunderstand\b|erklär\w* .*(repo|projekt|code)",
+     ["understand-anything"]),
     (r"skills? (für|such|find|install)|gibt es (einen|ein) skill|skills\.sh", ["find-skills"]),
 ]
 
@@ -83,7 +151,7 @@ def waehle(text):
         if re.search(muster, text, re.I):
             gefunden += [s for s in skills if s not in gefunden]
     auswahl = [s for s in gefunden if s != "find-skills"][:MAX_SKILLS]
-    if "find-skills" in gefunden or DESIGN_SKILLS & set(gefunden):
+    if (gefunden or re.search(AUFTRAG, text, re.I)) and not re.search(KEINE_SUCHE, text, re.I):
         auswahl.append("find-skills")
     return auswahl
 
@@ -97,7 +165,8 @@ def main():
     if skills:
         print("Automatische Skill-Wahl (Stichwörter in Mars Nachricht): " + ", ".join(skills) + ". Mar möchte, dass "
               "Skills ohne Ansage genutzt werden. Lade davon mit dem Skill-Werkzeug, was zur Aufgabe wirklich passt, "
-              "bevor du loslegst; Unpassendes weglassen, bereits Geladenes nicht erneut laden. Regeln: CLAUDE.md, "
+              "bevor du loslegst; Unpassendes weglassen, bereits Geladenes nicht erneut laden. find-skills: eine kurze Suche je "
+              "Aufgabe, Funde nur vorschlagen. Regeln: CLAUDE.md, "
               "Abschnitt „Skills automatisch nutzen“.")
 
 

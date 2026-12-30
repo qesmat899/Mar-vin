@@ -57,6 +57,7 @@ REGISTRY: list[tuple[str, str, str, str]] = [
     (".claude/settings.json", "ACTIVE", "Hooks", ""),
     (".claude/hooks/*", "ACTIVE", "Sessionstart/-ende", ""),
     (".claude/skills/*", "ACTIVE", "Skills", ""),
+    (".claude/tools/*", "REFERENCE", "Werkzeug-Anleitungen zu den Marketing-Skills", ""),
     (".claude/agents/*", "ACTIVE", "mitgelieferte Unteragenten des Skills impeccable", ""),
     ("playbook/azizam/commercial/*", "ACTIVE", "Commercial-Daten (Source of Truth) und ihre Regeln", ""),
     ("playbook/KONTEXT-EXPORT.md", "ACTIVE", "belegte Fakten und Entscheidungen, Einstieg", ""),
@@ -242,7 +243,7 @@ def check_duplicates(root: pathlib.Path, files: list[str], r: Report) -> None:
 
     seen: dict[str, set[str]] = {}
     for path in files:
-        if not path.endswith(".md") or path.startswith((".claude/skills/", ".claude/agents/", "docs/")):
+        if not path.endswith(".md") or path.startswith((".claude/skills/", ".claude/agents/", ".claude/tools/", "docs/")):
             continue
         for block in re.split(r"\n\s*\n", _read(root, path)):
             norm = " ".join(block.split())
@@ -257,7 +258,7 @@ def check_duplicates(root: pathlib.Path, files: list[str], r: Report) -> None:
 def check_superseded_numbers(root: pathlib.Path, files: list[str], r: Report) -> None:
     """Prüfungen 3 und 9: Bestandszahlen je Gebinde außerhalb der Commercial-Daten."""
     for path in files:
-        if not path.endswith(".md") or path.startswith(("playbook/azizam/commercial/", ".claude/skills/", ".claude/agents/", "docs/")):
+        if not path.endswith(".md") or path.startswith(("playbook/azizam/commercial/", ".claude/skills/", ".claude/agents/", ".claude/tools/", "docs/")):
             continue
         hits = [i + 1 for i, line in enumerate(_read(root, path).splitlines()) if GEBINDE_ML_RE.search(line)]
         if hits:
@@ -300,7 +301,7 @@ def check_conflicts(root: pathlib.Path, files: list[str], r: Report) -> None:
     known = _decisions(root)
     if known is not None:
         for path in files:
-            if not path.endswith(".md") or path.startswith((".claude/skills/", ".claude/agents/", "docs/")):
+            if not path.endswith(".md") or path.startswith((".claude/skills/", ".claude/agents/", ".claude/tools/", "docs/")):
                 continue
             for i, line in enumerate(_read(root, path).splitlines(), 1):
                 for d in DECISION_RE.findall(line):
@@ -315,7 +316,7 @@ def check_links(root: pathlib.Path, files: list[str], r: Report) -> None:
     for path in files:
         # frontend/ beschreibt Dateien im Ziel-Projekt (Next.js), nicht in diesem Repo.
         if not path.endswith(".md") or path.startswith(("docs/", "frontend/")) \
-                or path.startswith((".claude/skills/", ".claude/agents/")) and "/azizam-" not in path:
+                or path.startswith((".claude/skills/", ".claude/agents/", ".claude/tools/")) and "/azizam-" not in path:
             continue
         base = pathlib.PurePosixPath(path).parent
         for i, line in enumerate(_read(root, path).splitlines(), 1):

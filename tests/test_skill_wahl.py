@@ -20,6 +20,14 @@ class SkillWahlTest(unittest.TestCase):
             for s in skills:
                 self.assertTrue((ROOT / ".claude/skills" / s / "SKILL.md").exists(), s)
 
+    def test_jeder_skill_hat_einen_ausloeser(self):
+        genannt = {s for _, skills in sw.REGELN for s in skills}
+        vorhanden = {p.parent.name for p in (ROOT / ".claude/skills").glob("*/SKILL.md")}
+        self.assertEqual(vorhanden - genannt - sw.NUR_AUF_ANSAGE - {"video"}, set())  # video: ki-video hat Vorrang
+        for s in genannt - {"ask-emil"}:
+            kopf = (ROOT / ".claude/skills" / s / "SKILL.md").read_text("utf-8").split("\n---", 1)[0]
+            self.assertNotIn("disable-model-invocation: true", kopf, s)
+
     def test_typische_nachrichten(self):
         for text, erwartet in [
             ("mach die Produktseite von Velvet Vanilla schöner", "ui-ux-pro-max"),
@@ -31,15 +39,21 @@ class SkillWahlTest(unittest.TestCase):
             ("Idee für einen TikTok Post", "social"),
             ("gibt es einen Skill für Etiketten", "find-skills"),
             ("baue einen Hintergrund mit Nebel", "ui-komponenten"),
+            ("mach ein Launch-Video aus meiner Website", "brag-slim"),
+            ("wie ist der Duftberater aufgebaut?", "understand-anything"),
+            ("der Warenkorb funktioniert nicht", "investigate-first"),
+            ("zeig mir 3 Varianten vom Button", "prototype"),
+            ("wie bekomme ich Backlinks?", "link-building"),
         ]:
             self.assertIn(erwartet, sw.waehle(text), text)
 
-    def test_design_sucht_immer_weitere_skills(self):
+    def test_jede_aufgabe_sucht_weitere_skills(self):
         for text in ("mach die Startseite luxuriöser", "Flakon dreht sich beim Scrollen mit Animation und neuem Design",
                      "es geht um Website Design und Shop Design", "die Handy-Ansicht ist kaputt", "Slider für die Düfte",
-                     "baue eine Landingpage", "3D Flakon", "die Seite sieht nach KI aus"):
+                     "baue eine Landingpage", "3D Flakon", "die Seite sieht nach KI aus", "lohnt sich das Probierset?",
+                     "ich brauche eine Liste mit Verpackungen", "schreib mir eine Antwort"):
             self.assertIn("find-skills", sw.waehle(text), text)
-        self.assertNotIn("find-skills", sw.waehle("lohnt sich das Probierset?"))
+        self.assertNotIn("find-skills", sw.waehle("Idee für einen TikTok Post, kwa"))
 
     def test_kein_treffer(self):
         for text in ("ja", "danke, passt", "Pull Request erstellen", "kwa", "/code-review design",
