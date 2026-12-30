@@ -40,7 +40,7 @@
     <ul class="azw__bilder" role="list">
       {%- for p in einstellungen.wahl_duefte limit: 6 -%}
         <li><a class="azw__bild" href="{{ p.url }}" data-name="{{ p.title | escape }}" data-familie="{{ p.metafields.azizam.familie.value | escape }}">
-          {{- p.featured_image | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '64px', loading: 'eager', alt: p.title -}}
+          {{- p.featured_image | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '100px', loading: 'eager', alt: p.title -}}
         </a></li>
       {%- endfor -%}
     </ul>
