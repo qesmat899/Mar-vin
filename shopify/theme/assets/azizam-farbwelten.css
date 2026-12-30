@@ -1,0 +1,80 @@
+/* Farbwelten: Startseite (sections/azizam-farbwelten), Produktseite (sections/azizam-duftwelt), Abschluss (sections/azizam-wortsinn). */
+.az-fw { --az-kopf: var(--header-height, 64px); }
+.az-fw__auftakt { padding-top: 88px; padding-bottom: 72px; }
+.az-fw__titel { font-size: clamp(2.2rem, 5vw, 3.6rem); text-wrap: balance; }
+.az-fw__index { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.az-fw__index a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--az-serif); font-size: 1.25rem; transition: color .2s var(--az-ease); }
+.az-fw__punkt { width: 14px; height: 14px; border-radius: 50%; background: var(--wand); border: 1px solid rgba(239, 230, 214, .4); transition: transform .2s var(--az-ease); }
+@media (hover: hover) { .az-fw__index a:hover { color: var(--az-gold-2); } .az-fw__index a:hover .az-fw__punkt { transform: scale(1.35); } }
+
+.az-fw__stapel { position: relative; }
+.az-fw__anker { display: block; height: 0; scroll-margin-top: var(--az-kopf); }
+.az-fw__blatt { position: relative; display: flex; flex-direction: column; overflow: clip; background: var(--wand); color: var(--schrift); }
+.az-fw__bild { position: relative; height: 46svh; min-height: 300px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent); mask-image: linear-gradient(to bottom, #000 74%, transparent); }
+.az-fw__bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.az-fw__text { position: relative; padding: 4px 16px 36px; }
+.az-fw__name { margin: 0; font-family: var(--az-serif); font-weight: 400; font-size: clamp(3rem, 14vw, 4.2rem); line-height: .95; letter-spacing: -.02em; color: inherit; }
+.az-fw__satz { margin: 14px 0 0; max-width: 34ch; font-family: var(--az-serif); font-size: 1.25rem; line-height: 1.35; text-wrap: pretty; }
+.az-fw__daten { margin: 18px 0 0; font-size: .95rem; line-height: 1.5; }
+.az-fw__daten div { display: flex; gap: 14px; }
+.az-fw__daten dt { flex: 0 0 88px; }
+.az-fw__daten dd { margin: 0; font-weight: 500; }
+.az-fw__kauf { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; }
+.az .az-fw__knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; background: var(--schrift); color: var(--wand);
+  text-decoration: none; font-size: 1rem; font-weight: 500; transition: transform .15s var(--az-ease), opacity .2s var(--az-ease); }
+.az .az-fw__knopf:active { transform: scale(.97); }
+@media (hover: hover) { .az .az-fw__knopf:hover { opacity: .88; } }
+.az .az-fw__knopf:focus-visible { outline-color: var(--schrift); }
+.az-fw__preis { margin: 0; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.az-fw__preis small { display: block; margin-top: 2px; font-size: .8rem; }
+
+/* Blätter bleiben stehen, wenn der Bildschirm hoch genug für den ganzen Inhalt ist. */
+@media (min-height: 700px) and (max-width: 899px) {
+  .az-fw__blatt { position: sticky; top: var(--az-kopf); min-height: calc(100svh - var(--az-kopf)); }
+}
+@media (min-width: 900px) {
+  .az-fw__auftakt { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: end; padding-top: 128px; padding-bottom: 96px; }
+  .az-fw__index { margin: 0; gap: 4px 36px; }
+  .az-fw__index a { font-size: 1.5rem; }
+  .az-fw__blatt { display: grid; align-items: center; min-height: max(600px, calc(100svh - var(--az-kopf))); }
+  .az-fw__bild { position: absolute; inset: 0 0 0 36%; height: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%); mask-image: linear-gradient(to right, transparent, #000 34%); }
+  .az-fw__bild img { object-position: 50% 70%; }
+  .az-fw__text { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 40px; }
+  .az-fw__text > * { max-width: 460px; }
+  .az-fw__name { font-size: clamp(4.5rem, 8vw, 6rem); max-width: 6ch; }
+  .az-fw__satz { margin-top: 24px; font-size: 1.5rem; }
+  .az-fw__daten { margin-top: 28px; font-size: 1rem; }
+  .az-fw__kauf { margin-top: 36px; }
+}
+@media (min-width: 900px) and (min-height: 660px) { .az-fw__blatt { position: sticky; top: var(--az-kopf); } }
+
+/* Beim Hereinschieben setzt sich das Bild. Nur wo der Browser es per Scrollen kann; sonst steht es ruhig. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .az-fw__bild img { animation: az-fw-setzen linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes az-fw-setzen { from { transform: scale(1.14); } to { transform: none; } }
+  }
+}
+
+/* Produktseite: Duftwelt in der Farbe des Dufts. */
+.az-welt.az-welt--farbe { background: var(--wand); color: var(--schrift); border-top: 0; }
+.az-welt--farbe .az-h, .az-welt--farbe .az-kicker, .az-welt--farbe .az-welt__noten li span { color: inherit; }
+.az-welt--farbe .az-welt__noten, .az-welt--farbe .az-welt__noten li { border-color: color-mix(in srgb, var(--schrift) 28%, transparent); }
+.az-welt--farbe .az-welt__name { margin-top: 0; }
+.az-welt--farbe .az-int__dot.is-on { background: var(--schrift); }
+.az-welt--farbe .az-int__lbl { opacity: 1; }
+
+/* Abschluss: das Wort. */
+.az-ws { padding: 104px 0 112px; }
+.az-ws__grid { display: grid; gap: 48px; align-items: center; }
+.az-ws__wort svg { display: block; width: min(100%, 420px); height: auto; color: var(--az-gold-2); }
+.az-ws__titel { font-size: clamp(2.2rem, 6vw, 4rem); text-wrap: balance; }
+.az-ws__text { margin: 22px 0 0; max-width: 46ch; font-size: 1.05rem; line-height: 1.7; }
+.az-ws__text p { margin: 0 0 .8em; }
+.az-ws__aktion { margin-top: 32px; }
+@media (min-width: 900px) {
+  .az-ws { padding: 160px 0; }
+  .az-ws__grid { grid-template-columns: 1fr 1fr; gap: 96px; }
+}

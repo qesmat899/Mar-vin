@@ -1,0 +1,59 @@
+{%- doc -%}
+  Wandfarbe eines Dufts als CSS-Variablen: --wand (Fläche) und --schrift (Text darauf). Werte stammen aus dem Produktfoto
+  des Dufts (Wand hinter dem Flakon); Kontrast Schrift zu Wand mindestens 6:1. Unbekannter Duft: dunkler Standard.
+  Neuer Duft: Zeile ergänzen.
+
+  @param {object} product - Das Produkt.
+{%- enddoc -%}
+{%- liquid
+  assign wand = '#1a1410'
+  assign schrift = '#f6eee0'
+  case product.handle
+    when 'velvet-vanilla'
+      assign wand = '#e7d8c9'
+      assign schrift = '#24170d'
+    when 'dolce-sole'
+      assign wand = '#eead78'
+      assign schrift = '#24170d'
+    when 'assassin'
+      assign wand = '#91a1ae'
+      assign schrift = '#1b130c'
+    when 'bergamo'
+      assign wand = '#e6d6a7'
+      assign schrift = '#24170d'
+    when 'borbus'
+      assign wand = '#bacbda'
+      assign schrift = '#24170d'
+    when 'marea'
+      assign wand = '#b8cdce'
+      assign schrift = '#24170d'
+    when 'sicilia-nobile'
+      assign wand = '#e3aa64'
+      assign schrift = '#24170d'
+    when 'orphea'
+      assign wand = '#8f3f42'
+    when 'calura'
+      assign wand = '#4a2450'
+    when 'sombre'
+      assign wand = '#6a4427'
+    when 'alpha-tonka'
+      assign wand = '#4a1c10'
+    when 'ambra-dorata'
+      assign wand = '#7b4f29'
+    when 'duna'
+      assign wand = '#6a4b50'
+    when 'mare-vita'
+      assign wand = '#345d7f'
+    when 'midnight-cafe'
+      assign wand = '#70503e'
+    when 'ombroso'
+      assign wand = '#3f3a35'
+    when 'oud-majeste'
+      assign wand = '#8d2c2f'
+    when 'royal-cedar'
+      assign wand = '#395d47'
+    when 'velvet-vice'
+      assign wand = '#392a38'
+  endcase
+-%}
+--wand: {{ wand }}; --schrift: {{ schrift }};

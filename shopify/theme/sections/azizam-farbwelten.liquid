@@ -1,0 +1,94 @@
+{{ 'azizam.css' | asset_url | stylesheet_tag }}
+{{ 'azizam-farbwelten.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Startseite: jeder Duft füllt den Bildschirm mit der Wandfarbe seines Produktfotos (30.12.2026, ersetzt die Favoriten).
+  Die Blätter bleiben beim Scrollen oben stehen (position: sticky), das nächste schiebt sich darüber. Kein JavaScript.
+  Oben ein Verzeichnis der Namen als Sprungmarken. Namen, Charakter, Noten, Preis und Grundpreis kommen live aus Shopify.
+  Nur Düfte eintragen, die beworben werden dürfen (CPNP, Ledger D-008).
+{%- endcomment -%}
+<section class="az az-fw" id="{{ section.settings.anker | default: 'favoriten' | handleize }}" aria-labelledby="az-fw-{{ section.id }}">
+  <div class="az-wrap az-fw__auftakt">
+    <h2 id="az-fw-{{ section.id }}" class="az-h az-fw__titel">{{ section.settings.heading }}</h2>
+    <ul class="az-fw__index" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.duft -%}
+        {%- if p == blank -%}{%- continue -%}{%- endif -%}
+        <li style="{% render 'azizam-farbe', product: p %}"><a href="#farbe-{{ p.handle }}"><span class="az-fw__punkt" aria-hidden="true"></span>{{ p.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="az-fw__stapel">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign p = block.settings.duft
+        if p == blank
+          continue
+        endif
+        assign m = p.metafields.azizam
+        assign noten = m.noten.value
+        assign bild = block.settings.bild
+        assign bild_alt = p.title
+        if bild == blank
+          assign medium = p.media[1] | default: p.media[0]
+          assign bild = medium.preview_image
+          assign bild_alt = medium.alt | default: p.title
+        endif
+        assign zeiten = m.tageszeit.value
+        if m.saison.value != blank
+          assign zeiten = zeiten | append: ' · ' | append: m.saison.value
+        endif
+      -%}
+      <span class="az-fw__anker" id="farbe-{{ p.handle }}"></span>
+      <article class="az-fw__blatt" style="{% render 'azizam-farbe', product: p %}" {{ block.shopify_attributes }}>
+        <div class="az-fw__bild">
+          {%- if bild != blank -%}
+            {{ bild | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '500, 800, 1100, 1600', sizes: '(min-width: 900px) 64vw, 100vw', alt: bild_alt }}
+          {%- endif -%}
+        </div>
+        <div class="az-fw__text">
+          <h3 class="az-fw__name">{{ p.title }}</h3>
+          {%- if m.charakter.value != blank -%}<p class="az-fw__satz">{{ m.charakter.value }}</p>{%- endif -%}
+          {%- if noten != blank or zeiten != blank -%}
+            <dl class="az-fw__daten">
+              {%- if noten != blank -%}<div><dt>Hauptnoten</dt><dd>{{ noten | join: ', ' }}</dd></div>{%- endif -%}
+              {%- if zeiten != blank -%}<div><dt>Passt</dt><dd>{{ zeiten }}</dd></div>{%- endif -%}
+            </dl>
+          {%- endif -%}
+          <div class="az-fw__kauf">
+            <a class="az-fw__knopf" href="{{ p.url }}">{{ section.settings.cta }}<span class="az-visually-hidden">: {{ p.title }}</span></a>
+            <p class="az-fw__preis">
+              {%- if p.available -%}
+                {% if p.price_varies %}ab {% endif %}{{ p.price_min | money }}<small>{% render 'azizam-grundpreis', product: p %}</small>
+              {%- else -%}Gerade ausverkauft{%- endif -%}
+            </p>
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Azizam Farbwelten",
+  "tag": "div",
+  "class": "az-fw-huelle",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Jeder Duft hat seine Farbe." },
+    { "type": "text", "id": "cta", "label": "Knopf je Duft", "default": "Duft ansehen" },
+    { "type": "text", "id": "anker", "label": "Anker", "default": "favoriten" }
+  ],
+  "blocks": [
+    {
+      "type": "duft",
+      "name": "Duft",
+      "settings": [
+        { "type": "product", "id": "duft", "label": "Duft" },
+        { "type": "image_picker", "id": "bild", "label": "Anderes Bild", "info": "Leer = Produktfoto mit farbiger Wand." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Azizam Farbwelten" }]
+}
+{% endschema %}
