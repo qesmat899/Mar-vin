@@ -28,6 +28,8 @@ REGELN = [
     (r"soll(en)? (ich|wir) .*(launch|verkauf|starten|bestell|kaufen|aufnehmen)|entscheidungsvorlage|go oder|freigeben",
      ["azizam-ceo-orchestrator"]),
     (r"\bbrag\b|(launch|vorstellungs|website|shop)-?video|video (aus|von) .*(website|shop|seite)", ["brag-slim", "brag"]),
+    (r"erklär-?(video|film)|explainer|motion ?graphics?|animierte[sn]? (video|film|karte|infografik)|thumbnail|vorschaubild",
+     ["explainer-video"]),
     (r"\bvideos?\b|\bclips?\b|\breels?\b|\bkling\b|google flow|\bveo\b|storyboard", ["ki-video"]),
     (r"\b3-?d\b|three\.?js|webgl|(flakon|produkt) .*(dreh|rotier)", ["3d-website-builder"]),
     (r"cinematic|kino|filmisch|wie (ein|im) film|scroll-?(story|film|telling)|geschichte beim scrollen",
