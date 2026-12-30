@@ -71,6 +71,7 @@
 - Les Sables Roses ist im Sortiment (`D-002`). [Mar, 2026-10-16]
 - Kein Privatkram im Repo: Adresse, Telefon, USt-IdNr. stehen nur im Impressum. [Mar, 2026-10-03]
 - Buchhaltung macht der Steuerberater (kein Buchhaltungsprogramm). Geschäftsjahr = Kalenderjahr. Wochenüberblick montags. Claude-Plan: Pro. Geschäfts-E-Mail ist `azizamfragrance@gmail.com` (ohne „s“). [Mar, 2026-10-04]
+- Claude Code nutzt Skills von selbst, ohne Mars Ansage: Regel in `CLAUDE.md` („Skills automatisch nutzen“), Hook `.claude/hooks/skill-wahl.py`. Freigaben bleiben bei Mar. [Mar, 2026-12-30]
 
 ---
 

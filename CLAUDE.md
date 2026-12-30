@@ -51,6 +51,18 @@ python3 playbook.py export                          # alles in eine Markdown-Dat
 7. **Abkürzung „kwa“ = keine weitere Aktion** (Mar, 22.12.2026). Steht sie in Mars Nachricht, liefert Claude nur das Verlangte
    (z. B. nur die Idee) und hört dann auf: kein Folgeschritt, kein zusätzliches Ergebnis, bis Mar es sagt.
 
+## Skills automatisch nutzen
+Mar möchte Skills nicht selbst ansagen müssen (Mar, 30.12.2026). Vor jeder Aufgabe prüft Claude von sich aus, welcher Skill
+passt, und lädt ihn, bevor er loslegt. Der Hook `.claude/hooks/skill-wahl.py` nennt dazu Vorschläge anhand von Mars
+Nachricht; er ersetzt das Mitdenken nicht (auch ohne Vorschlag prüfen, unpassende Vorschläge weglassen).
+
+- **So wenige wie nötig**, meist 1–3. Bei kurzen Fragen und Bestätigungen keinen.
+- **Shop-Gestaltung:** `ui-ux-pro-max` (Stil, Regeln) → `ui-komponenten` (Bausteine) → `gsap-*`/`lenis` nur bei Bedarf.
+- **Produkt, Recht, Preis, Einkauf:** zuständiger `azizam-*`-Skill zuerst, Marketing-Skill danach.
+- **Am Ende in einem Satz nennen**, welche Skills genutzt wurden.
+- Automatisch ist nur das Laden. Freigaben (veröffentlichen, bestellen, senden, bezahlen, installieren) bleiben bei Mar.
+- Neuer Skill im Repo: Zeile in `REGELN` im Hook ergänzen.
+
 ## Repo-Hygiene
 **Azizam optimiert nicht die Menge seiner Dokumentation, sondern die Qualität seiner autoritativen Informationen.**
 Neue Dateien brauchen einen Zweck. Existiert eine Information bereits an einer autoritativen Stelle, wird sie nicht
