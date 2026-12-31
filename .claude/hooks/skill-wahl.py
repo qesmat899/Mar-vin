@@ -9,12 +9,16 @@ import re
 import sys
 
 MAX_SKILLS = 5
+HANDOFF_AB = 350_000  # Token; Autocompact griff vorher bei rund 460k
 # find-skills läuft bei jeder echten Aufgabe mit (Mar, 30.12.2026): sobald ein Skill passt oder ein Auftrag erkennbar ist.
 AUFTRAG = r"\b(mach|bau|erstell|schreib|änder|verbesser|plan|entwickel|entwirf|gestalt|optimier|analysier|recherchier|organisier|" \
           r"programmier|richte|hilf mir)e?\b|\b(ich (will|brauche|möchte)|kannst du|wie (kann|könnte|soll) ich)\b"
 KEINE_SUCHE = r"\bkwa\b|pull request"
-# Nur auf ausdrückliche Ansage: ändern Claudes Schreibstil, überschreiben Dateien oder starten Unteragenten.
-NUR_AUF_ANSAGE = {"caveman", "ultracave", "megacave", "caveman-help", "caveman-compress", "caveman-explore", "fable-loop"}
+# Nur auf ausdrückliche Ansage: ändern Claudes Schreibstil, überschreiben Dateien, legen Issues an oder starten Unteragenten.
+NUR_AUF_ANSAGE = {"caveman", "ultracave", "megacave", "caveman-help", "caveman-compress", "caveman-explore", "fable-loop",
+                  "grill-me", "grill-with-docs", "ask-matt", "triage", "improve-codebase-architecture",
+                  "setup-matt-pocock-skills", "to-spec", "to-tickets", "wayfinder", "implement", "implement-spec", "retro",
+                  "code-review-matt"}
 
 # (Muster, Skills). Muster gelten ohne Groß-/Kleinschreibung. Reihenfolge = Vorrang.
 REGELN = [
@@ -30,6 +34,16 @@ REGELN = [
     (r"\bbrag\b|(launch|vorstellungs|website|shop)-?video|video (aus|von) .*(website|shop|seite)", ["brag-slim", "brag"]),
     (r"erklär-?(video|film)|explainer|motion ?graphics?|animierte[sn]? (video|film|karte|infografik)|thumbnail|vorschaubild",
      ["explainer-video"]),
+    (r"\bfigma\b", ["figma"]),
+    (r"\bremotion\b|after effects|\blottie\b", ["remotion-to-hyperframes"]),
+    (r"video .*(nachbau|nachmach|nachgebaut)|(genau )?wie dieses video", ["reverse-any-video", "hyperframes"]),
+    (r"video-?(serie|reihe)|(video|youtube)-?folgen?\b", ["style-sampling", "hyperframes"]),
+    (r"hyperframes|untertitel|(video|clip)s? .*(schneid|zusammen|bearbeit|text|einblend)|video-?schnitt|text(e)? (ins|im|auf (das|dem)) video",
+     ["hyperframes"]),
+    (r"video .*(render|exportier)|\bmp4\b", ["hyperframes-cli"]),
+    (r"bauchbinde|(video|clip)s? .*(übergang|übergänge|effekt)", ["hyperframes-registry"]),
+    (r"hintergrundmusik|soundeffekt|sprecherstimme|voice-?over|transkri|musik (für|zu|unter)", ["media-use"]),
+    (r"(live|html|interaktiv)\w*[- ]präsentation|sprechernotizen", ["slideshow"]),
     (r"\bvideos?\b|\bclips?\b|\breels?\b|\bkling\b|google flow|\bveo\b|storyboard", ["ki-video"]),
     (r"\b3-?d\b|three\.?js|webgl|(flakon|produkt) .*(dreh|rotier)", ["3d-website-builder"]),
     (r"cinematic|kino|filmisch|wie (ein|im) film|scroll-?(story|film|telling)|geschichte beim scrollen",
@@ -138,6 +152,25 @@ REGELN = [
     (r"schritt für schritt|gründlich|große aufgabe|komplette[rsn]? (umbau|plan|projekt)", ["fable-method"]),
     (r"wie (ist|hängt) .*(aufgebaut|zusammen)|projekt-?(karte|übersicht)|\bunderstand\b|erklär\w* .*(repo|projekt|code)",
      ["understand-anything"]),
+    (r"\bcouncil\b|\b(codex|gemini)\b|(andere|zweite)[nr]? ki\b", ["council"]),
+    (r"welches (ki-?)?modell|\bclaudex\b", ["claudex-route"]),
+    (r"playwright|screenshot|bildschirmfoto|im (echten )?browser|klick\w* .*durch|kaufweg|(shop|seite|warenkorb) .*test", ["playwright-cli"]),
+    (r"\btrace\b", ["playwright-trace"]),
+    (r"komponenten?-?tests?\b", ["playwright-component-testing"]),
+    (r"\bgrill(e|en)?\b|frag mich aus|stell mir .*fragen|(plan|idee|entscheidung) .*(hinterfrag|durchdenk|auf herz)", ["grilling"]),
+    (r"fragebogen|fragenliste|fragen (an|für) (die |den |meinen? )?(fabrik|steuerberater|lieferant|anwalt|bewerter)", ["to-questionnaire"]),
+    (r"versteh\w* (ich |das )?(ich |das )?nicht|nicht verstanden|einfacher erklär|erklär\w* .*einfach", ["wait-what"]),
+    (r"bring mir .*\bbei\b|(will|möchte) .*\blernen\b", ["teach"]),
+    (r"handoff|übergabe(text|dokument| an)", ["handoff"]),
+    (r"recherch|primärquelle", ["research"]),
+    (r"hartnäckig\w* fehler|(fehler|bug) .*(immer wieder|schon wieder|ursache)|debugg", ["diagnosing-bugs"]),
+    (r"\btdd\b|testgetrieben|tests? zuerst", ["tdd"]),
+    (r"(logik|ablauf) .*(ausprobier|prototyp|durchspiel)", ["prototype-matt"]),
+    (r"schnittstelle .*(entwerf|entwurf|gestalt)|code-?(struktur|architektur)", ["codebase-design"]),
+    (r"fachbegriffe|glossar", ["domain-modeling"]),
+    (r"(einrichtungs|setup)-?(assistent|skript)|durch die einrichtung führ", ["wizard"]),
+    (r"(pull request|\bpr\b)-?.*(text|beschreibung)", ["pr"]),
+    (r"claude\.md|agents\.md|skill\.md", ["writing-for-agents"]),
     (r"skills? (für|such|find|install)|gibt es (einen|ein) skill|skills\.sh", ["find-skills"]),
 ]
 
@@ -158,12 +191,38 @@ def waehle(text):
     return auswahl
 
 
+def kontext_tokens(pfad):
+    """Größe des Gesprächs laut letzter Antwort im Verlauf; 0, wenn nicht lesbar."""
+    try:
+        with open(pfad, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 3_000_000))
+            zeilen = f.read().decode("utf-8", "ignore").splitlines()
+    except (OSError, TypeError):
+        return 0
+    for zeile in reversed(zeilen):
+        try:
+            d = json.loads(zeile)
+            if d.get("type") == "assistant" and not d.get("isSidechain"):
+                u = d["message"]["usage"]
+                return sum(u.get(k) or 0 for k in
+                           ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return 0
+
+
 def main():
     try:
-        text = json.load(sys.stdin).get("prompt") or ""
-        skills = waehle(text)
+        daten = json.load(sys.stdin)
+        skills = waehle(daten.get("prompt") or "")
+        groesse = kontext_tokens(daten.get("transcript_path"))
     except Exception:  # noqa: BLE001 – ein Hook darf Mars Nachricht nie blockieren
         return
+    if groesse >= HANDOFF_AB:
+        print(f"Gespräch ist lang ({groesse // 1000}k Token), Autocompact ist aus. Diese Nachricht erledigen, danach Skill "
+              "handoff laden, Übergabe als Markdown-Block ausgeben und Mar eine neue Session vorschlagen. Gibt es schon eine "
+              "aktuelle Übergabe: nur kurz daran erinnern.")
     if skills:
         print("Automatische Skill-Wahl (Stichwörter in Mars Nachricht): " + ", ".join(skills) + ". Mar möchte, dass "
               "Skills ohne Ansage genutzt werden. Lade davon mit dem Skill-Werkzeug, was zur Aufgabe wirklich passt, "

@@ -1,0 +1,19 @@
+---
+name: implement
+description: "Implement a piece of work based on a spec or set of tickets."
+disable-model-invocation: true
+---
+
+> **Azizam:** Es gelten die Regeln oben in `../ask-matt/SKILL.md` (Vorrang; Quelle und Lizenz dort).
+
+Implement the work described by the user in the spec or tickets.
+
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+
+Before you change behaviour, call the Skill tool with "tdd".
+
+Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+
+Once done, commit your work to the current branch.
+
+Then call the Skill tool with "code-review-matt" to review all commits made in this session. Commit any fixes on top.

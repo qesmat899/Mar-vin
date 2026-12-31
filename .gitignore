@@ -28,3 +28,8 @@ shopify/berater/.vercel/
 # Ausgaben der Skills brag und understand-anything
 brag-output*/
 .ua/
+
+# Arbeitsdateien der Skills playwright-cli, hyperframes und media-use
+.playwright-cli/
+.hyperframes/
+.media/

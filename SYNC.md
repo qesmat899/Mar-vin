@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-12-30 [Code]
+> Zuletzt aktualisiert: 2026-12-31 [Code]
 
 ---
 
@@ -72,6 +72,7 @@
 - Kein Privatkram im Repo: Adresse, Telefon, USt-IdNr. stehen nur im Impressum. [Mar, 2026-10-03]
 - Buchhaltung macht der Steuerberater (kein Buchhaltungsprogramm). Geschäftsjahr = Kalenderjahr. Wochenüberblick montags. Claude-Plan: Pro. Geschäfts-E-Mail ist `azizamfragrance@gmail.com` (ohne „s“). [Mar, 2026-10-04]
 - Claude Code nutzt Skills von selbst, ohne Mars Ansage: Regel in `CLAUDE.md` („Skills automatisch nutzen“), Hook `.claude/hooks/skill-wahl.py`. `find-skills` läuft bei jeder echten Aufgabe mit. Freigaben bleiben bei Mar. [Mar, 2026-12-30]
+- Neu im Repo auf Mars Wunsch: `hyperframes` (Clips schneiden, Untertitel, Text, Musik; nur lokal und ohne HeyGen-Credits), `playwright-cli` (Shop im Browser prüfen), `council` (Codex/Gemini nur auf Mars Ansage; braucht deren Programm und Anmeldung auf Mars Rechner). Dazu 27 Skills von Matt Pocock (u. a. `grilling`, `to-questionnaire`; keine GitHub-Issues ohne Freigabe). Lange Sessions: `handoff` statt Autocompact. KI-Clips weiter nur mit Kling oder Google Flow. [Mar, 2026-12-31]
 
 ---
 
