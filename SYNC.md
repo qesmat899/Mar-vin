@@ -1,7 +1,7 @@
 # SYNC.md – Übergabe zwischen Claude Chat und Claude Code (Azizam)
 
 > Gemeinsame Datei für **Claude Chat** und **Claude Code**. Sie ist die einzige Brücke zwischen beiden.
-> Zuletzt aktualisiert: 2026-12-30 [Code]
+> Zuletzt aktualisiert: 2026-12-31 [Code]
 
 ---
 
@@ -78,6 +78,7 @@
 ## Offene Fragen
 
 - **Compliance, vor dem Pre-Sale 21.12.:** Sieben aktive Shop-Düfte (Alpha Tonka, Ambra Dorata, Velvet Vice, Ombroso, Duna, Oud Majesté, Royal Cedar) haben laut Mar keinen CPNP-Eintrag, sind aber bestellbar und im Yalda-Karussell beworben. Verkauf und Werbung je Duft erst nach CPNP (`D-008`). Mar entscheidet (CPNP nachholen oder Düfte bis dahin auf Entwurf).
+- **30 % Duftöl über IFRA-Höchstmenge? (geprüft 31.12. an den öffentlichen IFRA-Bescheinigungen der Fabrik, Klasse 4, Ausgabe 29.10.2026):** Velvet Vanilla (1182) max. 24,74 %, Midnight Café (1120) max. 21,50 %, Alpha Tonka (1156) max. 20,63 %; Royal Cedar (1031, 33,33 %) und Ambra Dorata (1193, 35,48 %) knapp, falls „30 %“ Volumen- statt Gewichtsprozent sind. Die Fabrik verkauft diese Bulk-Parfums als „30 % Duftöl“; ihr KI-Chat sagt, sie würden „angepasst“ (nicht verbindlich). Offen: tatsächlicher Duftölanteil in Gewichtsprozent schriftlich von der Fabrik. Betrifft Sicherheit, CPSR und das Versprechen „30 % Duftöl“. CPSR für diese Düfte erst nach Antwort bestellen (Vorschlag).
 - **Preise und Versand widersprüchlich:** Shop und Karussell 29,90/39,90 €, Ledger `D-007` 29,99/44,99 € (10 ml im Shop nicht mehr vorhanden); Karussell „Versand frei ab 59 €“, Ledger `D-006` ab 20 €. Mar: gültigen Stand nennen, dann Ledger nachziehen.
 - **Bestand klären:** In Shopify stehen seit 20.12. je Duft 10 × 30 ml + 10 × 50 ml (`D-012`); die letzte Bestandsaufnahme im Repo (07.10., `bestand_bewegungen.csv`) zeigt bei allen Düften außer Velvet Vanilla weniger Duft (z. B. Sicilia Nobile ca. 95 ml). Mar: gibt es neuere Zugänge oder schon abgefüllte Flaschen? Dann in `bestand_bewegungen.csv` nachtragen.
 - KI-Duftberater: Claude-API-Kosten (geschätzt ca. 0,02 $ je Beratung mit Sonnet 5.5, Tageslimit 300) und Vercel-Hosting brauchen Mars Zustimmung; API wird separat von Pro bezahlt. Kopf-/Herz-/Basisnote, Haltbarkeit, Sillage sind für alle Düfte UNKNOWN (Vorlage: `npm run luecken`). **Ohne KI seit dem Shopwechsel:** Der Server (mar-vin.vercel.app) lehnte Anfragen von azizamfragrances.de ab (CORS, geprüft 21.11.), der Berater rechnete deshalb nur im Browser. Fix im Code (Branch `claude/relaxed-galileo-s09d74`), wirkt nach Merge und Vercel-Deploy. Ist in Vercel die Variable `ERLAUBTE_HERKUNFT` gesetzt, dort die .de-Domains ergänzen (Mar).
@@ -104,6 +105,7 @@
 | Mar | Vor den Pixeln klären (Todoist, Label `vor-pixel`): CPNP je Duft eingetragen? · LUCID registriert? · GPSR-Angaben auf Produktseiten · Hausnummer Impressum/Widerruf vereinheitlichen · Titel und Meta-Beschreibung der Startseite im Admin | offen |
 | Mar | Pixel: Shopify-Apps „Facebook & Instagram“ und „TikTok“ verbinden, Datenschutzerklärung ergänzen, Double-Opt-in an, Testkauf (Anleitung im Artifact „Azizam Release-Plan“) | offen |
 | Mar | CPNP-Nachweise der fünf Drop-1-Düfte ablegen (Drive/Repo) | offen |
+| Mar | Weitere CPSR bei der Parfumfabrik: erst Mail mit Fragen an support@/info@parfumfabrik.com, nach schriftlicher Antwort bestellen (107,10 € je Duft, 3–5 Wochen laut Website 31.12.). Artikelnummer von Duna fehlt. CPSR Velvet Vanilla (bezahlt 16.08.) im Kundenkonto prüfen | offen |
 | Mar | Shop-Livegang: Shopify-Einstellungen (Sprache Deutsch, Shopname, Steuern aus, Versand, Zahlung), Rechtstexte, dann Theme veröffentlichen und Passwort entfernen. Checkliste im Chat vom 03.11. | in Arbeit |
 | Mar | Flakon (30 ml), Etikett und Verpackung selbst klären — ohne Claude, bis Mar es wieder einbringt | offen |
 | Code | Struktur für Marketing-/Wachstums-Skills im Repo vorbereiten | offen |
