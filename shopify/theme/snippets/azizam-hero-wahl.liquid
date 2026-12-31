@@ -1,7 +1,7 @@
 {%- doc -%}
   Zwei Balken im Startbild, gleich lang (Mar, 31.12.2026: „Düfte entdecken“ entfernt, Probierset so lang wie die Frage):
   - Berater: erste Frage des Duftberaters direkt hier; ein Tipp startet ihn mit dieser Antwort
-  - Testen:  Probierset mit Preis und Grundpreis (live aus Shopify), direkt in den Warenkorb; der übrige Balken führt zum Set
+  - Testen:  nur Name und Preis (Mar, 31.12.2026; Grundpreis per Einstellung zuschaltbar), direkt in den Warenkorb; der übrige Balken führt zum Set
   Ohne JavaScript bleiben alle Teile normale Links bzw. ein normales Formular.
   Muster gesehen bei 21st.dev („AI Input with Suggestions“) und Magic UI („magic-card“, MIT);
   eigener Code in Liquid, CSS und wenig JS.
@@ -35,15 +35,10 @@
       <div class="azw__text">
         <a class="azw__kopf" href="{{ set.url }}">
           <span class="azw__titel">{{ einstellungen.wahl_set_titel }}</span>
-          <svg class="azw__phiolen" viewBox="0 0 70 34" aria-hidden="true" focusable="false">
-            {%- for x in (0..4) -%}{%- assign vx = x | times: 14 | plus: 2 -%}
-              <g style="--i: {{ x }}"><rect class="kappe" x="{{ vx | plus: 2 }}" y="1" width="6" height="6" rx="1"/><rect class="glas" x="{{ vx }}" y="7.5" width="10" height="26" rx="2.5"/><rect class="duft" x="{{ vx | plus: 1.5 }}" y="16" width="7" height="16" rx="1.5"/></g>
-            {%- endfor -%}
-          </svg>
         </a>
-        <p class="azw__klein">{{ einstellungen.wahl_set_zeile }}</p>
+        {%- if einstellungen.wahl_set_zeile != blank -%}<p class="azw__klein">{{ einstellungen.wahl_set_zeile }}</p>{%- endif -%}
       </div>
-      <p class="azw__preis"><b>{{ v.price | money }}</b> <span>{% render 'azizam-grundpreis', variant: v, product: set %}</span></p>
+      <p class="azw__preis"><b>{{ v.price | money }}</b>{% if einstellungen.wahl_set_grundpreis %} <span>{% render 'azizam-grundpreis', variant: v, product: set %}</span>{% endif %}</p>
       <form class="azw__form" method="post" action="{{ routes.cart_add_url }}" data-azw-form>
         <input type="hidden" name="id" value="{{ v.id }}">
         <input type="hidden" name="quantity" value="1">

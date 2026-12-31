@@ -508,7 +508,10 @@
         "text": "",
         "fakten": "",
         "wahl": true,
-        "wahl_frage": "Wie riechst du gern?"
+        "wahl_frage": "Wie riechst du gern?",
+        "wahl_set_titel": "Probierset - 5 x 2ml",
+        "wahl_set_zeile": "",
+        "wahl_set_grundpreis": false
       }
     },
     "gruender": {
