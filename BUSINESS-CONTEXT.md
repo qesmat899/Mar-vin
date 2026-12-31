@@ -17,7 +17,7 @@
 - **Weekly cadence:** "Monday brief" every Monday
 - **Website:** azizamfragrances.de (live; Shopify-Shop „Azizam Fragrances“, pyxp-v308b4-80.myshopify.com, einziger aktiver Shop seit 20.11.2026; .com leitet weiter)
 - **Brand colors:** luxuriös mit Goldakzent – genaue Farben werden festgelegt, wenn der Flakon feststeht
-- **Logo:** none yet
+- **Logo:** goldenes Flakon-Zeichen mit Blattranken unter der Wortmarke AZIZAM (Mar, 31.12.2026); Zeichen freigestellt: `playbook/azizam/visitenkarte/quelle/emblem.png`
 - **Output preference:** visual artifacts
 - **Onboarded:** 2026-10-04
 
