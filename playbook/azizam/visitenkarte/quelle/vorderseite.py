@@ -1,16 +1,19 @@
-"""Vorderseite rechnen: goldener Schriftzug hinter dem Flakon -> front.jpg (600 dpi).
+"""Vorderseite rechnen: goldener Schriftzug hinter dem Flakon -> front.jpg (800 dpi).
 Aufruf in diesem Ordner: python3 vorderseite.py [Skalierung, z. B. 0.45 als schnelle Vorschau]. Braucht numpy, scipy, Pillow."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 import sys
 Q=float(sys.argv[1]) if len(sys.argv)>1 else 1
-W,H=int(3638*Q),int(2622*Q)
+W,H=int(2866*Q),int(1921*Q)   # 91 x 61 mm bei 800 dpi
+Q*=.76                          # Fasen und Unschärfen passend zur Schriftgröße
 _g=gf
 def gf(a,s): return _g(a,tuple(x*Q for x in s) if isinstance(s,tuple) else s*Q)
-L,T,CW,CH=424,0,1304,940
+L,T,CW,CH=306,-50,1492,1000
 src=Image.open('flakon.jpg').convert('RGB')
-bg=src.resize((W,H),Image.LANCZOS,box=(L,T,L+CW,T+CH)).filter(ImageFilter.UnsharpMask(5,55,2))
+# 50 px Luft über der Kappe: glatten Hintergrund nach oben spiegeln
+_p=np.pad(np.asarray(src),((50,0),(0,0),(0,0)),'reflect')
+bg=Image.fromarray(_p).resize((W,H),Image.LANCZOS,box=(L,0,L+CW,CH)).filter(ImageFilter.UnsharpMask(5,55,2))
 B=np.asarray(bg).astype(float)/255
 S=W/CW
 def P(pts): return [((x-L)*S,(y-T)*S) for x,y in pts]
@@ -24,10 +27,10 @@ body=[(1147,268),(1150,258),(1230,248),(1293,238),(1410,238),(1470,248),(1549,25
 solid=mask([cap,neck]); glass=mask([body])
 # word
 w=Image.open('schriftzug.png').convert('L');w=w.crop(w.getbbox())
-ww=int(W*.572);wh=int(ww*w.height/w.width)
-x0=int(W*.061); y1=int(H*.768); y0=y1-wh
+ww=int(W*.55);wh=int(ww*w.height/w.width)
+x0=int(W*.079); y1=int(H*.772); y0=y1-wh
 M=np.zeros((H,W));M[y0:y1,x0:x0+ww]=np.asarray(w.resize((ww,wh),Image.LANCZOS))/255
-print('word mm',ww/W*154,wh/H*111,'top',y0/H)
+print('word mm',ww/W*91,wh/H*61,'top',y0/H)
 # bevel
 D=edt(M>.5)/Q
 h=gf(D*.95,5*Q/Q)                       # gemeisselter Grat statt Wulst
@@ -64,7 +67,5 @@ Mr=gf(Mr,2.2);Gr=np.dstack([gf(Gr[...,i],2.2) for i in range(3)])
 aw=(M*(1-np.clip(glass+solid,0,1)))[...,None]; C=C*(1-aw)+G*aw
 lum=B.mean(2); keep=np.clip((lum-.30)/.30,0,1)   # Glanzkanten des Glases bleiben vorn
 ag=(Mr*glass*(1-solid)*.66*(1-keep))[...,None]; C=C*(1-ag)+Gr*np.array([1,.80,.52])*ag
-# ruhiger Grund unten links für die Zeile
-v=np.clip((Y-.80)/.2,0,1)*np.clip(1-X/.62,0,1)*.55; C*=1-v[...,None]
 C=np.clip(C+rng.normal(0,.006,(H,W,1)),0,1)
-Image.fromarray((C*255).astype('uint8')).save('front.jpg',quality=95,subsampling=0,dpi=(600,600))
+Image.fromarray((C*255).astype('uint8')).save('front.jpg',quality=95,subsampling=0,dpi=(800,800))

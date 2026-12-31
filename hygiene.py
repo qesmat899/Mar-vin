@@ -73,7 +73,7 @@ REGISTRY: list[tuple[str, str, str, str]] = [
     ("playbook/prompts.md", "REFERENCE", "Prompt-Vorlagen für playbook.py prompt", ""),
     ("playbook/templates/*", "REFERENCE", "Vorlagen", ""),
     ("docs/*", "REFERENCE", "Original-Playbook und PDF-Build", ""),
-    ("playbook/azizam/karteikarte/*", "ACTIVE", "Karteikarte A6 als Paketbeilage: Druck-PDF, Vorschau, Quelle", ""),
+    ("playbook/azizam/visitenkarte/*", "ACTIVE", "Visitenkarte 85 x 55 mm: Druck-PDF, Vorschau, Quelle", ""),
     ("frontend/*", "REFERENCE", "3D-Flakon-Komponenten (warten auf Flakon)", ""),
     ("shopify/berater/*", "ACTIVE", "Quelle des Duftberaters (React-Insel); Build schreibt nach shopify/theme/assets/azizam-berater.*", ""),
     ("shopify/theme/*", "ACTIVE", "Eigene Azizam-Bausteine fürs Shopify-Theme (Quelle für das Entwurfs-Theme)", ""),

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Azizam Visitenkarte</title>
+<style>
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-latin-600-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(fonts/cormorant-latin-500-italic.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2)}
+/* 85 x 55 mm + 3 mm Beschnitt. Alle Masse ab Beschnittkante. */
+@page{size:91mm 61mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:91mm;height:61mm;overflow:hidden;break-after:page}
+section:last-child{break-after:auto}
+section>*{position:absolute}
+.vorn{background:#0d0805}
+.vorn img{inset:0;width:100%;height:100%}
+.hinten{background:#efe6d6;color:#1b140e;font:400 7pt/1.5 Jost}
+.band{left:0;top:0;width:30mm;height:61mm;background:#120e0a url(band.jpg) 0 0/100% 100%}
+.emblem{left:6.5mm;top:22.45mm;width:20mm}
+.gold{left:30mm;top:0;width:.7mm;height:61mm;background:#c9a35f}
+h1{left:36.5mm;top:9.2mm;font:600 16.5pt/1 Cormorant;white-space:nowrap}
+.rolle{left:36.5mm;top:16.4mm;font:italic 500 10pt/1.1 Cormorant;color:#8a6420}
+.kontakt{left:36.5mm;bottom:8.1mm;white-space:nowrap}
+.qr{right:7.5mm;bottom:9mm;width:13.5mm;height:13.5mm}
+.qr svg{display:block;width:100%;height:100%}
+</style></head><body>
+<section class="vorn"><img src="front.jpg" alt=""></section>
+<section class="hinten">
+<div class="band"></div><img class="emblem" src="emblem.png" alt=""><div class="gold"></div>
+<h1>Marvin Farienfar</h1>
+<p class="rolle">Inhaber, Azizam Fragrances</p>
+<p class="kontakt">azizamfragrances.de<br>azizamfragrance@gmail.com</p>
+<div class="qr"><!--QR--></div>
+</section></body></html>
