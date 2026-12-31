@@ -143,6 +143,8 @@ Ausgabe als Markdown-Block; ins Repo nur auf Mars Wunsch.
 ## Synchronisation
 **Zu Beginn jeder Session `SYNC.md` komplett lesen** und am Ende bzw. nach wichtigen Entscheidungen aktualisieren. Sie ist die gemeinsame Übergabe-Datei zwischen Claude Chat und Claude Code (nur Azizam; Regeln stehen in der Datei selbst).
 
+**Lange Gespräche: `handoff` statt Autocompact** (Mar, 31.12.2026). Autocompact ist in `.claude/settings.json` aus. Ab rund 350.000 Token erinnert der Hook; dann schreibt Claude mit `handoff` eine Übergabe als Markdown-Block in den Chat, die Mar in eine neue Session einfügt. Vorher alles committen und pushen.
+
 ## Wissensbasis (wird automatisch mitgeladen)
 Zusätzliches Wissen zur Arbeitsweise mit Claude kommt immer aus dieser Datei. Bei Widerspruch gelten `SYNC.md` und `playbook/KONTEXT-EXPORT.md`. Neues Wissen über Claude-Funktionen, Agenten oder Compliance dort nachziehen.
 

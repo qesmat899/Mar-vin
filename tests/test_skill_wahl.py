@@ -5,6 +5,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -27,6 +28,17 @@ class SkillWahlTest(unittest.TestCase):
         for s in genannt - {"ask-emil"}:
             kopf = (ROOT / ".claude/skills" / s / "SKILL.md").read_text("utf-8").split("\n---", 1)[0]
             self.assertNotIn("disable-model-invocation: true", kopf, s)
+
+    def test_handoff_bei_langem_gespraech(self):
+        with tempfile.TemporaryDirectory() as d:
+            for tokens, erwartet in [(sw.HANDOFF_AB - 1, False), (sw.HANDOFF_AB, True)]:
+                verlauf = pathlib.Path(d) / "v.jsonl"
+                verlauf.write_text(json.dumps({"type": "assistant", "message": {"usage": {
+                    "input_tokens": 1, "cache_read_input_tokens": tokens - 1}}}) + "\nkaputt\n")
+                aus = subprocess.run([sys.executable, str(HOOK)], capture_output=True, text=True,
+                                     input=json.dumps({"prompt": "ok", "transcript_path": str(verlauf)}))
+                self.assertEqual("handoff" in aus.stdout, erwartet)
+        self.assertEqual(sw.kontext_tokens(None), 0)
 
     def test_typische_nachrichten(self):
         for text, erwartet in [

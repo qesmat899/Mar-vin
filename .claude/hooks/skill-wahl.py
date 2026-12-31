@@ -9,6 +9,7 @@ import re
 import sys
 
 MAX_SKILLS = 5
+HANDOFF_AB = 350_000  # Token; Autocompact griff vorher bei rund 460k
 # find-skills läuft bei jeder echten Aufgabe mit (Mar, 30.12.2026): sobald ein Skill passt oder ein Auftrag erkennbar ist.
 AUFTRAG = r"\b(mach|bau|erstell|schreib|änder|verbesser|plan|entwickel|entwirf|gestalt|optimier|analysier|recherchier|organisier|" \
           r"programmier|richte|hilf mir)e?\b|\b(ich (will|brauche|möchte)|kannst du|wie (kann|könnte|soll) ich)\b"
@@ -190,12 +191,38 @@ def waehle(text):
     return auswahl
 
 
+def kontext_tokens(pfad):
+    """Größe des Gesprächs laut letzter Antwort im Verlauf; 0, wenn nicht lesbar."""
+    try:
+        with open(pfad, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 3_000_000))
+            zeilen = f.read().decode("utf-8", "ignore").splitlines()
+    except (OSError, TypeError):
+        return 0
+    for zeile in reversed(zeilen):
+        try:
+            d = json.loads(zeile)
+            if d.get("type") == "assistant" and not d.get("isSidechain"):
+                u = d["message"]["usage"]
+                return sum(u.get(k) or 0 for k in
+                           ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return 0
+
+
 def main():
     try:
-        text = json.load(sys.stdin).get("prompt") or ""
-        skills = waehle(text)
+        daten = json.load(sys.stdin)
+        skills = waehle(daten.get("prompt") or "")
+        groesse = kontext_tokens(daten.get("transcript_path"))
     except Exception:  # noqa: BLE001 – ein Hook darf Mars Nachricht nie blockieren
         return
+    if groesse >= HANDOFF_AB:
+        print(f"Gespräch ist lang ({groesse // 1000}k Token), Autocompact ist aus. Diese Nachricht erledigen, danach Skill "
+              "handoff laden, Übergabe als Markdown-Block ausgeben und Mar eine neue Session vorschlagen. Gibt es schon eine "
+              "aktuelle Übergabe: nur kurz daran erinnern.")
     if skills:
         print("Automatische Skill-Wahl (Stichwörter in Mars Nachricht): " + ", ".join(skills) + ". Mar möchte, dass "
               "Skills ohne Ansage genutzt werden. Lade davon mit dem Skill-Werkzeug, was zur Aufgabe wirklich passt, "
