@@ -22,6 +22,7 @@
 | etwas regelmäßig erledigen lassen (Montagsbericht, Postfach) | **Cowork** (Rechner an) oder **Cloud-Routine** (Rechner aus) |
 | Shop-Daten sehen oder ändern | **Shopify-Konnektor** – lesen frei, ändern nur mit Freigabe |
 | KI-Video planen, Prompts schreiben, Clips beurteilen | **Claude Chat** oder **Code** mit Skill `ki-video` (in Chat die `SKILL.md` hochladen); generiert wird auf der Video-Website |
+| KI-Bilder mit Astra (ChatGPT) | **ChatGPT**, bedient Mar selbst. Claude liefert dafür immer den genauen, fertigen Prompt zum Einfügen und nennt die Datei zum Hochladen (Mar, 31.12.2026) |
 | E-Mails, Termine | **Gmail/Kalender-Konnektor** – nie automatisch senden |
 
 Faustregel: **Am Ende soll eine Entscheidung stehen → Chat. Am Ende soll eine Datei stehen → Code.**
