@@ -45,6 +45,11 @@ class SkillWahlTest(unittest.TestCase):
             ("der Warenkorb funktioniert nicht", "investigate-first"),
             ("zeig mir 3 Varianten vom Button", "prototype"),
             ("wie bekomme ich Backlinks?", "link-building"),
+            ("mach Untertitel auf den Kling-Clip", "hyperframes"),
+            ("brauche Hintergrundmusik für den Clip", "media-use"),
+            ("frag mal Codex was er davon hält", "council"),
+            ("mach einen Screenshot vom Shop", "playwright-cli"),
+            ("teste den Kaufweg im Shop", "playwright-cli"),
         ]:
             self.assertIn(erwartet, sw.waehle(text), text)
 
