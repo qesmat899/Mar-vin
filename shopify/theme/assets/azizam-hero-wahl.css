@@ -66,7 +66,7 @@
 /* Handy: Film so breit, wie es die Höhe zulässt, damit Flakon und beide Balken zusammen ins erste Bild passen.
    --balken = beide Balken mit Rand; der Flakon endet bei 78 % der Filmbreite. Ist der Film schmaler als das Handy, laufen die Seiten weich aus */
 @media (max-width: 749px) {
-  .azn-hero.azn-hero--wahl { --balken: 266px; --film: clamp(255px, calc((100svh - var(--kopf) - var(--balken)) / .775), 100vw);
+  .azn-hero.azn-hero--wahl { --balken: 264px; --film: clamp(255px, calc((100svh - var(--kopf) - var(--balken)) / .775), 100vw);
     --rand: min(calc((100vw - var(--film)) * 2), 24vw); min-height: max(calc(100svh - var(--kopf)), calc(var(--film) * .775 + var(--balken))); }
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: calc(var(--film) * .775); padding-bottom: 10px; padding-inline: 12px; }
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: calc(100% - 200px); -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 96%); mask-image: linear-gradient(180deg, #000 66%, transparent 96%); }
