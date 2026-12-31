@@ -1,83 +1,132 @@
-/* Hero-Auswahl (30.12.2026): eine Leiste mit drei Wegen, unten im Startbild verankert.
+/* Hero-Auswahl: zwei gleich lange Balken unten im Startbild (Mar, 31.12.2026), Frage und Probierset.
    Goldlicht am Rahmen folgt dem Zeiger (Muster nach Magic UI „magic-card“, MIT). */
-/* Höhe ohne Kopfzeile und Ankündigungsleiste, damit die Leiste ganz im ersten Bild steht */
-.azn-hero.azn-hero--wahl { min-height: calc(100svh - var(--header-group-height, 104px)); }
+/* Höhe ohne Kopfzeile und Ankündigungsleiste, damit beide Balken ganz im ersten Bild stehen.
+   Das Theme setzt --header-group-height erst per JS (vorher 60px); die feste Untergrenze verhindert, dass die Balken dann springen */
+.azn-hero.azn-hero--wahl { --kopf: max(var(--header-group-height, 97px), 97px); min-height: calc(100svh - var(--kopf)); }
+@media (min-width: 990px) { .azn-hero.azn-hero--wahl { --kopf: max(var(--header-group-height, 103px), 103px); } }
 .azn-hero--wahl .azn-hero__inner { align-self: stretch; display: flex; flex-direction: column; }
 .azn-hero--wahl .azn-hero__aktion { display: block; margin-top: auto; }
 /* Kein großes Logo im Startbild (Mar, 30.12.2026): Der Name steht auf dem Flakon; die Überschrift bleibt für Google und Screenreader */
 .azn-hero--wahl .azn-hero__titel.azn-hero__titel { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .azn-hero--wahl [data-az-nur~="wait"], .azn-hero--wahl [data-az-nur~="open"] { margin-top: 24px; }
 
-.azw { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.15fr) minmax(0, 1fr); border-radius: 18px;
-  background: rgba(16, 12, 9, .84); box-shadow: inset 0 0 0 1px rgba(228, 204, 149, .2), 0 30px 60px -34px #000;
+/* Grundform = Handy: Frage über den Antworten, darunter das Probierset mit dem Knopf rechts im Daumenbereich */
+.azw { position: relative; border-radius: 16px; background: rgba(16, 12, 9, .84); box-shadow: inset 0 0 0 1px rgba(228, 204, 149, .2), 0 30px 60px -34px #000;
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .azw::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s var(--az-ease);
   background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0px), #f3e2b8, rgba(201, 163, 95, 0) 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
-.azw__teil { min-width: 0; padding: 22px 26px 20px; display: flex; flex-direction: column; }
-.azw__teil + .azw__teil { box-shadow: -1px 0 0 rgba(239, 230, 214, .12); }
-.az .azw__titel { margin: 0; font-family: var(--az-serif); font-size: 1.6rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: var(--az-ink); text-transform: none; }
-.azw__kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: -9px 0; color: var(--az-ink); text-decoration: none; }
-.az .azw__klein { margin: auto 0 0; padding-top: 12px; font-size: .84rem; line-height: 1.4; color: #b9ac99; }
+.azw__teil { min-width: 0; padding: 12px 14px; }
+.azw__teil + .azw__teil { box-shadow: 0 -1px 0 rgba(239, 230, 214, .12); }
+.azw__text { min-width: 0; }
+.az .azw__titel { margin: 0; font-family: var(--az-serif); font-size: 1.4rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: var(--az-ink); text-transform: none; }
+.az .azw__klein { margin: 4px 0 0; font-size: .84rem; line-height: 1.35; color: #b9ac99; }
 
-.azw__arten { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.azw__arten li, .azw__bilder li { margin: 0; }
-.azw__art { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0 8px; border-radius: 999px;
+.azw__arten { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.azw__arten li { margin: 0; }
+.azw__art { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 4px; border-radius: 999px;
   font-size: .95rem; white-space: nowrap; text-decoration: none; color: var(--az-ink); background: rgba(239, 230, 214, .08);
   box-shadow: inset 0 0 0 1px rgba(239, 230, 214, .2); transition: background-color .2s var(--az-ease), color .2s var(--az-ease), box-shadow .2s var(--az-ease), transform .15s var(--az-ease); }
 .azw__art--offen { background: transparent; box-shadow: inset 0 0 0 1px rgba(239, 230, 214, .14); color: #cfc3b0; }
-.azw__art:active, .azw__kauf:active, .azw__bild:active { transform: scale(.97); }
+.azw__art.is-an { background: var(--az-gold-2); color: #17110b; box-shadow: none; }
 
-.azw__pfeil { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--az-gold-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--az-ease); }
-.azw__bilder { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.azw__bild { display: block; height: 84px; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(239, 230, 214, .14); transition: transform .25s var(--az-ease), box-shadow .25s var(--az-ease); }
-.azw__bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.55); transform-origin: 50% 66%; }
-
-.azw__phiolen { flex: none; width: 70px; height: 34px; }
+/* Ganzer Balken führt zum Set, nur der Knopf legt direkt in den Warenkorb */
+.azw__teil--set { position: relative; display: grid; grid-template: "titel knopf" auto "preis knopf" auto "zeile zeile" auto / minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.azw__teil--set .azw__text { display: contents; }
+.azw__teil--set .azw__klein { grid-area: zeile; margin-top: 6px; }
+.azw__kopf { grid-area: titel; justify-self: start; display: inline-flex; align-items: center; gap: 10px; color: var(--az-ink); text-decoration: none; }
+.azw__kopf::after { content: ""; position: absolute; inset: 0; border-radius: 0 0 16px 16px; }
+.azw__kopf .azw__titel { white-space: nowrap; transition: color .2s var(--az-ease); }
+.azw .azw__kopf:focus-visible { outline: 0; }
+.azw .azw__kopf:focus-visible::after { outline: 2px solid var(--az-gold-2); outline-offset: -4px; }
+.azw__phiolen { flex: none; width: 45px; height: 22px; }
 .azw__phiolen .kappe { fill: var(--az-gold); }
 .azw__phiolen .glas { fill: rgba(239, 230, 214, .07); stroke: rgba(239, 230, 214, .45); stroke-width: .8; }
 .azw__phiolen .duft { fill: #d9a44e; }
-.az .azw__preis { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 8px 0 0; color: #b9ac99; font-size: .84rem; line-height: 1.3; }
-.azw__preis b { font-size: 1.3rem; font-weight: 500; color: var(--az-ink); font-variant-numeric: tabular-nums; }
-.azw__form { margin: 12px 0 0; }
-.azw__kauf { width: 100%; min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: .95rem; font-weight: 500;
+.az .azw__preis { grid-area: preis; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 2px 0 0; color: #b9ac99; font-size: .84rem; line-height: 1.3; }
+.azw__preis b { font-size: 1.2rem; font-weight: 500; color: var(--az-ink); font-variant-numeric: tabular-nums; }
+.azw__form { grid-area: knopf; position: relative; z-index: 1; margin: 0; }
+.azw__kauf { width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: .95rem; font-weight: 500; white-space: nowrap;
   letter-spacing: 0; text-transform: none; color: #17110b; background: linear-gradient(180deg, #ecd6a0, #c9a35f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
   transition: filter .2s var(--az-ease), transform .15s var(--az-ease); }
 .azw__kauf[aria-disabled="true"] { filter: saturate(.6); cursor: progress; }
-.azw__art.is-an { background: var(--az-gold-2); color: #17110b; box-shadow: none; }
 
-@media (hover: hover) {
+/* Antippen: sofortige Rückmeldung statt grauem Blitz, kein Markieren der Beschriftung */
+.azw__art, .azw__kauf, .azw__kopf { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.azw__art:active, .azw__kauf:active { transform: scale(.97); }
+.azw__kopf:active .azw__titel { color: var(--az-gold-2); }
+@media (hover: hover) and (pointer: fine) {
   .azw:hover::before { opacity: 1; }
   .azw__art:hover { background: var(--az-gold-2); color: #17110b; box-shadow: none; }
   .azw__kopf:hover .azw__titel { color: var(--az-gold-2); }
-  .azw__kopf:hover .azw__pfeil { transform: translateX(4px); }
-  .azw__bild:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--az-gold-2), 0 12px 20px -10px #000; }
   .azw__kauf:hover { filter: brightness(1.07); }
 }
-.azw__bild:focus-visible { transform: translateY(-5px); }
 
-@media (min-width: 900px) {
-  .azn-hero--wahl .azn-hero__inner { padding-top: 48px; padding-bottom: 32px; }
+/* Handy: Film so breit, wie es die Höhe zulässt, damit Flakon und beide Balken zusammen ins erste Bild passen.
+   --balken = beide Balken mit Rand; der Flakon endet bei 78 % der Filmbreite. Ist der Film schmaler als das Handy, laufen die Seiten weich aus */
+@media (max-width: 749px) {
+  .azn-hero.azn-hero--wahl { --balken: 266px; --film: clamp(255px, calc((100svh - var(--kopf) - var(--balken)) / .775), 100vw);
+    --rand: min(calc((100vw - var(--film)) * 2), 24vw); min-height: max(calc(100svh - var(--kopf)), calc(var(--film) * .775 + var(--balken))); }
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: calc(var(--film) * .775); padding-bottom: 10px; padding-inline: 12px; }
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: calc(100% - 200px); -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 96%); mask-image: linear-gradient(180deg, #000 66%, transparent 96%); }
+  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) :is(.azn-hero__video, .azn-hero__still) { inset: 0 auto auto 0; width: var(--film); height: 100%; margin-left: calc((100% - var(--film)) / 2); object-fit: cover; object-position: 50% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--rand), #000 calc(100% - var(--rand)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--rand), #000 calc(100% - var(--rand)), transparent); }
+  .azw__teil--berater .azw__klein { display: none; }
 }
+@media (max-width: 384px) {
+  .azw__art--offen { font-size: .86rem; }
+  .azw__teil--set { column-gap: 8px; }
+  .azw__kauf { padding: 0 12px; font-size: .9rem; }
+  .az .azw__preis { column-gap: 6px; font-size: .8rem; }
+}
+/* Sehr schmale Handys: Knopf unter die Angaben, statt alles zu quetschen */
+@media (max-width: 349px) {
+  .azn-hero.azn-hero--wahl { --balken: 324px; }
+  .azw__teil--set { grid-template: "titel" auto "preis" auto "zeile" auto "knopf" auto / minmax(0, 1fr); }
+  .azw__form { margin-top: 10px; }
+  .azw__art { font-size: .86rem; }
+  .azw__art--offen { font-size: .8rem; }
+}
+
+/* Ab Tablet: sechs Antworten in einer Reihe */
+@media (min-width: 750px) {
+  .azw { border-radius: 18px; }
+  .azw__teil { padding: 18px 24px; }
+  .az .azw__titel { font-size: 1.6rem; }
+  .azw__arten { grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.25fr); }
+  .azw__teil--set { column-gap: 24px; }
+  .azw__kauf { min-width: 220px; }
+  .azw__phiolen { width: 62px; height: 30px; }
+  .azw__kopf { gap: 14px; }
+}
+/* Desktop: beide Balken im selben Raster, links worum es geht, rechts die Auswahl bzw. Preis und Knopf */
+@media (min-width: 1100px) {
+  .azw__teil--berater, .azw__teil--set { display: grid; grid-template: "text rechts" auto / minmax(0, 1fr) minmax(0, 2.2fr); column-gap: 32px; align-items: center; }
+  .azw__teil--set { grid-template: "text rechts" auto / minmax(0, 1fr) minmax(0, 2.2fr); }
+  .azw__teil--set .azw__preis { grid-area: rechts; justify-self: start; }
+  /* Knopf so breit wie die letzten beiden Antworten darüber */
+  .azw__teil--set .azw__form { grid-area: rechts; justify-self: end; width: calc((100% - 40px) * .36 + 8px); }
+  .azw__teil--set .azw__text { display: block; grid-area: text; }
+  .azw__teil--set .azw__klein { margin-top: 4px; }
+  .azw__arten { margin: 0; }
+  .az .azw__preis { margin: 0; gap: 0 12px; }
+  .azw__preis b { font-size: 1.5rem; }
+}
+@media (min-width: 750px) { .azn-hero.azn-hero--wahl .azn-hero__inner { padding-top: 48px; padding-bottom: 24px; } }
+@media (min-width: 900px) { .azn-hero.azn-hero--wahl .azn-hero__inner { padding-bottom: 32px; } }
 /* Film „Der erste Ring“: Flakon rechts, die linke Hälfte ist von sich aus dunkel, daher nur ein leichter Verlauf */
 @media (min-width: 750px) {
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__video, .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__still { object-position: 72% 0; }
   .azn-hero--wahl .azn-hero__nacht { background: linear-gradient(90deg, rgba(11, 9, 7, .72) 0%, rgba(11, 9, 7, .55) 28%, rgba(11, 9, 7, 0) 52%), linear-gradient(0deg, var(--az-bg) 0%, rgba(18, 14, 10, 0) 26%); }
 }
-@media (min-width: 750px) and (max-width: 1099px) {
-  .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
-  .azw__teil--duefte.azw__teil--duefte { box-shadow: none; }
-  .azw__arten { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-}
-/* Wenig Höhe über der Leiste (Tablet, niedriger Laptop): Film kleiner und rechts, Ränder laufen ins Dunkel aus */
+/* Wenig Höhe über den Balken (Tablet, niedriger Laptop): Film kleiner und rechts, Ränder laufen ins Dunkel aus */
 @media (min-width: 750px) and (max-width: 1099px), (min-width: 1100px) and (max-height: 760px) {
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) :is(.azn-hero__video, .azn-hero__still) { inset: 0 auto auto 0; margin-left: 30%; width: 70%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(180deg, #000 68%, transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(90deg, transparent, #000 40%), linear-gradient(180deg, #000 68%, transparent); mask-composite: intersect; }
 }
-/* Tablet hochkant: Hochformat-Film mittig, Logo darunter */
+/* Tablet hochkant: Hochformat-Film mittig */
 @media (min-width: 750px) and (max-width: 1099px) and (orientation: portrait) {
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: 100%; -webkit-mask-image: none; mask-image: none; }
   .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) :is(.azn-hero__video, .azn-hero__still) { margin-left: 8%; width: 84%; aspect-ratio: 4 / 5; object-position: 50% 0;
@@ -85,41 +134,9 @@
     mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(180deg, #000 68%, transparent); }
   .azn-hero--wahl .azn-hero__nacht { background: none; }
 }
-/* Handy: Frage oben über die ganze Breite, darunter Düfte und Probierset nebeneinander */
-@media (max-width: 749px) {
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__inner { justify-content: flex-end; padding-top: 150px; padding-bottom: 16px; padding-inline: 12px; }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: max(300px, calc(100svh - 420px));
-    -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 92%); mask-image: linear-gradient(180deg, #000 66%, transparent 92%); }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__video, .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__still { object-position: 50% 0; }
-  .azw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; }
-  .azw__teil { padding: 14px; }
-  .azw__teil--berater { grid-column: 1 / -1; box-shadow: 0 1px 0 rgba(239, 230, 214, .12); }
-  .azw__teil--duefte.azw__teil--duefte { box-shadow: none; }
-  .az .azw__titel { font-size: 1.3rem; }
-  .azw__kopf .azw__titel { font-size: 1.2rem; white-space: nowrap; }
-  .az .azw__klein { font-size: .8rem; padding-top: 10px; }
-  .azw__arten { margin-top: 10px; gap: 6px; }
-  .azw__art { padding: 0 4px; font-size: .92rem; }
-  .azw__art--offen { font-size: .86rem; }
-  .azw__kopf { gap: 6px; }
-  .azw__pfeil { width: 18px; height: 18px; }
-  .azw__teil--berater .azw__klein { display: none; }
-  .azw__bilder { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
-  .azw__bilder li:nth-child(n+4) { display: none; }
-  .azw__bild { height: 98px; }
-  .azw__phiolen { width: 41px; height: 20px; }
-  .azw__preis b { font-size: 1.15rem; }
-  .azw__kauf { padding: 0 8px; font-size: .9rem; }
-}
-/* Niedrige Handys: Startbild etwas höher, damit das Logo unter dem Flakon steht */
-@media (max-width: 749px) and (max-height: 760px) {
-  .azn-hero.azn-hero--wahl { min-height: 715px; }
-  .azn-hero.azn-hero--wahl:has(.azn-hero__titel--logo) .azn-hero__media { height: 400px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .azw__teil { animation: azw-rein .7s var(--az-ease) both; animation-delay: .3s; }
-  .azw__teil:nth-child(2) { animation-delay: .38s; }
-  .azw__teil:nth-child(3) { animation-delay: .46s; }
+  .azw__teil + .azw__teil { animation-delay: .38s; }
   .azw__phiolen .duft { transform-box: fill-box; transform-origin: 50% 100%; animation: azw-fuellen .7s var(--az-ease) both; animation-delay: calc(.7s + var(--i) * 80ms); }
 }
 @media (prefers-reduced-motion: reduce) { .azw *, .azw::before { transition: none; } }

@@ -1,10 +1,9 @@
 {%- doc -%}
-  Drei Wege im Startbild als eine Leiste statt drei loser Knöpfe (Mar, 30.12.2026). Jeder Teil tut schon etwas:
-  - Berater:   erste Frage des Duftberaters direkt hier; ein Tipp startet ihn mit dieser Antwort
-  - Entdecken: Düfte als Bilder, je Bild ein Link zum Duft; der Name steht darunter
-  - Testen:    Probierset mit Preis und Grundpreis (live aus Shopify), direkt in den Warenkorb
+  Zwei Balken im Startbild, gleich lang (Mar, 31.12.2026: „Düfte entdecken“ entfernt, Probierset so lang wie die Frage):
+  - Berater: erste Frage des Duftberaters direkt hier; ein Tipp startet ihn mit dieser Antwort
+  - Testen:  Probierset mit Preis und Grundpreis (live aus Shopify), direkt in den Warenkorb; der übrige Balken führt zum Set
   Ohne JavaScript bleiben alle Teile normale Links bzw. ein normales Formular.
-  Muster gesehen bei 21st.dev („AI Input with Suggestions“, „Preview Switch Hero“) und Magic UI („magic-card“, MIT);
+  Muster gesehen bei 21st.dev („AI Input with Suggestions“) und Magic UI („magic-card“, MIT);
   eigener Code in Liquid, CSS und wenig JS.
 
   @param {object} einstellungen - section.settings des Heros.
@@ -12,15 +11,15 @@
   @param {string} id - Eindeutiger Teil für IDs (section.id).
 {%- enddoc -%}
 {%- liquid
-  assign alle = collections.all.products
-  assign parfums = alle | where: 'type', 'Parfum'
-  assign alle_url = einstellungen.knopf_danach_ziel | default: routes.all_products_collection_url
   assign berater_ziel = einstellungen.berater_ziel | default: '#duftberater'
   assign v = set.selected_or_first_available_variant
 -%}
 <div class="azw" data-azw>
   <div class="azw__teil azw__teil--berater">
-    <h2 class="azw__titel" id="azw-frage-{{ id }}">{{ einstellungen.wahl_frage }}</h2>
+    <div class="azw__text">
+      <h2 class="azw__titel" id="azw-frage-{{ id }}">{{ einstellungen.wahl_frage }}</h2>
+      <p class="azw__klein">{{ einstellungen.wahl_frage_hinweis }}</p>
+    </div>
     <ul class="azw__arten" role="list" aria-labelledby="azw-frage-{{ id }}">
       <li><a class="azw__art" href="{{ berater_ziel }}" data-duftart="frisch">Frisch</a></li>
       <li><a class="azw__art" href="{{ berater_ziel }}" data-duftart="warm">Warm</a></li>
@@ -29,41 +28,27 @@
       <li><a class="azw__art" href="{{ berater_ziel }}" data-duftart="dunkel">Dunkel</a></li>
       <li><a class="azw__art azw__art--offen" href="{{ berater_ziel }}" data-duftart="unsicher">Weiß ich nicht</a></li>
     </ul>
-    <p class="azw__klein">{{ einstellungen.wahl_frage_hinweis }}</p>
-  </div>
-
-  <div class="azw__teil azw__teil--duefte">
-    <a class="azw__kopf" href="{{ alle_url }}">
-      <span class="azw__titel">{{ einstellungen.knopf_danach }}</span>
-      <svg class="azw__pfeil" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"/></svg>
-    </a>
-    <ul class="azw__bilder" role="list">
-      {%- for p in einstellungen.wahl_duefte limit: 6 -%}
-        <li><a class="azw__bild" href="{{ p.url }}" data-name="{{ p.title | escape }}" data-familie="{{ p.metafields.azizam.familie.value | escape }}">
-          {{- p.featured_image | image_url: width: 240 | image_tag: widths: '120, 180, 240', sizes: '100px', loading: 'eager', alt: p.title -}}
-        </a></li>
-      {%- endfor -%}
-    </ul>
-    <p class="azw__klein" data-azw-name aria-hidden="true">Alle {{ parfums.size }} Düfte ansehen</p>
   </div>
 
   {%- if set != blank and set.available and v != blank -%}
     <div class="azw__teil azw__teil--set">
-      <a class="azw__kopf" href="{{ set.url }}">
-        <span class="azw__titel">{{ einstellungen.wahl_set_titel }}</span>
-        <svg class="azw__phiolen" viewBox="0 0 70 34" aria-hidden="true" focusable="false">
-          {%- for x in (0..4) -%}{%- assign vx = x | times: 14 | plus: 2 -%}
-            <g style="--i: {{ x }}"><rect class="kappe" x="{{ vx | plus: 2 }}" y="1" width="6" height="6" rx="1"/><rect class="glas" x="{{ vx }}" y="7.5" width="10" height="26" rx="2.5"/><rect class="duft" x="{{ vx | plus: 1.5 }}" y="16" width="7" height="16" rx="1.5"/></g>
-          {%- endfor -%}
-        </svg>
-      </a>
+      <div class="azw__text">
+        <a class="azw__kopf" href="{{ set.url }}">
+          <span class="azw__titel">{{ einstellungen.wahl_set_titel }}</span>
+          <svg class="azw__phiolen" viewBox="0 0 70 34" aria-hidden="true" focusable="false">
+            {%- for x in (0..4) -%}{%- assign vx = x | times: 14 | plus: 2 -%}
+              <g style="--i: {{ x }}"><rect class="kappe" x="{{ vx | plus: 2 }}" y="1" width="6" height="6" rx="1"/><rect class="glas" x="{{ vx }}" y="7.5" width="10" height="26" rx="2.5"/><rect class="duft" x="{{ vx | plus: 1.5 }}" y="16" width="7" height="16" rx="1.5"/></g>
+            {%- endfor -%}
+          </svg>
+        </a>
+        <p class="azw__klein">{{ einstellungen.wahl_set_zeile }}</p>
+      </div>
       <p class="azw__preis"><b>{{ v.price | money }}</b> <span>{% render 'azizam-grundpreis', variant: v, product: set %}</span></p>
       <form class="azw__form" method="post" action="{{ routes.cart_add_url }}" data-azw-form>
         <input type="hidden" name="id" value="{{ v.id }}">
         <input type="hidden" name="quantity" value="1">
         <button class="azw__kauf" type="submit">{{ einstellungen.wahl_set_knopf }}</button>
       </form>
-      <p class="azw__klein">{{ einstellungen.wahl_set_zeile }}</p>
     </div>
   {%- endif -%}
 </div>
@@ -79,27 +64,16 @@
       window.azizamDuftart = a.dataset.duftart;
       window.dispatchEvent(new Event('azizam:duftart'));
     });
-    var name = w.querySelector('[data-azw-name]');
-    if (name) {
-      var sonst = name.textContent;
-      w.querySelectorAll('.azw__bild').forEach(function (b) {
-        var an = function () { name.textContent = b.dataset.name + (b.dataset.familie ? ' · ' + b.dataset.familie : ''); };
-        var aus = function () { name.textContent = sonst; };
-        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') an(); });
-        b.addEventListener('pointerleave', aus);
-        b.addEventListener('focus', an);
-        b.addEventListener('blur', aus);
-      });
-    }
     var f = w.querySelector('[data-azw-form]');
     if (f) {
       var k = f.querySelector('button'), text = k.textContent;
       f.addEventListener('submit', function (e) {
         if (k.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
         k.setAttribute('aria-disabled', 'true');
-        k.textContent = 'Kommt in den Warenkorb …';
+        k.style.minWidth = k.offsetWidth + 'px';
+        k.textContent = 'Moment …';
       });
-      window.addEventListener('pageshow', function () { k.removeAttribute('aria-disabled'); k.textContent = text; });
+      window.addEventListener('pageshow', function () { k.removeAttribute('aria-disabled'); k.style.minWidth = ''; k.textContent = text; });
     }
     if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
       w.addEventListener('pointermove', function (e) {

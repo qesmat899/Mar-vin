@@ -508,14 +508,7 @@
         "text": "",
         "fakten": "",
         "wahl": true,
-        "wahl_duefte": [
-          "velvet-vanilla",
-          "dolce-sole",
-          "orphea",
-          "calura",
-          "assassin",
-          "sombre"
-        ]
+        "wahl_frage": "Wie riechst du gern?"
       }
     },
     "gruender": {
