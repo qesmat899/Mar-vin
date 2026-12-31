@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Azizam Karteikarte A6</title>
+<style>
+@font-face{font-family:Cormorant;font-weight:500;src:url(fonts/cormorant-latin-500-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-latin-600-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(fonts/cormorant-latin-500-italic.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2)}
+@font-face{font-family:Nastaliq;font-weight:700;src:url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2)}
+/* A6 quer 148 x 105 mm + 3 mm Beschnitt. Alle Masse ab Beschnittkante. */
+@page{size:154mm 111mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:154mm;height:111mm;overflow:hidden;break-after:page}
+section:last-child{break-after:auto}
+section>*{position:absolute}
+.vorn{background:#0d0805}
+.vorn img{inset:0;width:100%;height:100%}
+.zeile{left:19mm;top:92mm;font:italic 500 19pt/1 Cormorant;color:#f3e6cb}
+
+.hinten{background:#efe6d6;color:#1b140e;font:400 7.5pt/1.4 Jost}
+.band{left:0;top:0;width:154mm;height:30.2mm;background:#120e0a url(kopf.jpg) 0 0/100% 100%}
+.band::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,8,5,.72),rgba(13,8,5,.55) 55%,rgba(13,8,5,.42))}
+.wort{left:12mm;top:2mm;font:700 25pt/2.2 Nastaliq;color:#e4c078;white-space:nowrap}
+.lex{left:43mm;top:12.6mm}
+.lex b{display:block;font:italic 500 17pt/1 Cormorant;color:#f3e6cb}
+.lex span{display:block;margin-top:1.1mm;color:#d8c9ae;font-size:7.5pt}
+.marke{right:12mm;top:13.2mm;width:36mm}
+.kopf{left:0;right:0;top:30.2mm;height:1.1mm;background:#c9a35f}
+.rand{left:95.5mm;top:31.3mm;bottom:0;width:0;border-left:.2mm solid #b9975a}
+h1{left:12mm;top:38.5mm;width:84mm;font:500 23pt/1.02 Cormorant;letter-spacing:-.01em}
+.feld{left:12mm;width:77.5mm;height:0;border-bottom:.2mm solid #7d6a50}
+.feld span{position:absolute;left:0;bottom:1.1mm;font:italic 500 11.5pt/1 Cormorant;color:#8a6420}
+.fakt{left:101.5mm;top:39mm;width:40.5mm}
+.fakt b{display:block;font:600 18pt/1 Cormorant;font-variant-numeric:lining-nums;white-space:nowrap}
+.fakt span{display:block;margin-top:1.4mm;color:#5d4d39}
+.tragen{left:101.5mm;top:59mm;width:40.5mm;white-space:nowrap;list-style:none;font:500 10.5pt/1.36 Cormorant}
+.qr{left:101.5mm;top:80.5mm;width:18.5mm;height:18.5mm}
+.qr svg{display:block;width:100%;height:100%}
+.qrt{left:122.4mm;bottom:11.6mm;white-space:nowrap}
+.qrt b{display:block;font:500 11pt/1.1 Cormorant}
+.qrt span{display:block;margin-top:.8mm;font-size:6.5pt;line-height:1.3;color:#5d4d39}
+</style></head><body>
+<section class="vorn"><img src="front.jpg" alt=""><p class="zeile">Für dich, azizam.</p></section>
+<section class="hinten">
+<div class="band"></div>
+<p class="wort" dir="rtl" lang="fa">عزیزم</p>
+<p class="lex"><b>azizam</b><span>persisch für „mein Schatz, meine Liebe“</span></p>
+<img class="marke" src="wordmark.png" alt="AZIZAM">
+<div class="rand"></div><div class="kopf"></div>
+<h1>So nennt man Menschen,<br>die man liebt.</h1>
+<div class="feld" style="top:69mm"><span>Für</span></div>
+<div class="feld" style="top:84mm"><span>Von</span></div>
+<div class="feld" style="top:99mm"><span>Dein Duft</span></div>
+<p class="fakt"><b>30 % Duftöl</b><span>in jedem Duft.<br>In Deutschland abgefüllt.</span></p>
+<ul class="tragen"><li>Zwei Sprüher, nicht sechs.</li><li>Auf Hals und Handgelenk.</li><li>Nicht verreiben.</li></ul>
+<div class="qr"><!--QR--></div>
+<p class="qrt"><b>Alle Düfte</b><span>azizamfragrances.de</span></p>
+</section></body></html>

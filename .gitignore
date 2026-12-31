@@ -28,3 +28,6 @@ shopify/berater/.vercel/
 # Ausgaben der Skills brag und understand-anything
 brag-output*/
 .ua/
+
+# Karteikarte: Zwischenbild, neu erzeugbar mit vorderseite.py
+playbook/azizam/karteikarte/quelle/front.jpg
