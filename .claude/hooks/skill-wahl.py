@@ -13,8 +13,11 @@ MAX_SKILLS = 5
 AUFTRAG = r"\b(mach|bau|erstell|schreib|änder|verbesser|plan|entwickel|entwirf|gestalt|optimier|analysier|recherchier|organisier|" \
           r"programmier|richte|hilf mir)e?\b|\b(ich (will|brauche|möchte)|kannst du|wie (kann|könnte|soll) ich)\b"
 KEINE_SUCHE = r"\bkwa\b|pull request"
-# Nur auf ausdrückliche Ansage: ändern Claudes Schreibstil, überschreiben Dateien oder starten Unteragenten.
-NUR_AUF_ANSAGE = {"caveman", "ultracave", "megacave", "caveman-help", "caveman-compress", "caveman-explore", "fable-loop"}
+# Nur auf ausdrückliche Ansage: ändern Claudes Schreibstil, überschreiben Dateien, legen Issues an oder starten Unteragenten.
+NUR_AUF_ANSAGE = {"caveman", "ultracave", "megacave", "caveman-help", "caveman-compress", "caveman-explore", "fable-loop",
+                  "grill-me", "grill-with-docs", "ask-matt", "triage", "improve-codebase-architecture",
+                  "setup-matt-pocock-skills", "to-spec", "to-tickets", "wayfinder", "implement", "implement-spec", "retro",
+                  "code-review-matt"}
 
 # (Muster, Skills). Muster gelten ohne Groß-/Kleinschreibung. Reihenfolge = Vorrang.
 REGELN = [
@@ -153,6 +156,20 @@ REGELN = [
     (r"playwright|screenshot|bildschirmfoto|im (echten )?browser|klick\w* .*durch|kaufweg|(shop|seite|warenkorb) .*test", ["playwright-cli"]),
     (r"\btrace\b", ["playwright-trace"]),
     (r"komponenten?-?tests?\b", ["playwright-component-testing"]),
+    (r"\bgrill(e|en)?\b|frag mich aus|stell mir .*fragen|(plan|idee|entscheidung) .*(hinterfrag|durchdenk|auf herz)", ["grilling"]),
+    (r"fragebogen|fragenliste|fragen (an|für) (die |den |meinen? )?(fabrik|steuerberater|lieferant|anwalt|bewerter)", ["to-questionnaire"]),
+    (r"versteh\w* (ich |das )?(ich |das )?nicht|nicht verstanden|einfacher erklär|erklär\w* .*einfach", ["wait-what"]),
+    (r"bring mir .*\bbei\b|(will|möchte) .*\blernen\b", ["teach"]),
+    (r"handoff|übergabe(text|dokument| an)", ["handoff"]),
+    (r"recherch|primärquelle", ["research"]),
+    (r"hartnäckig\w* fehler|(fehler|bug) .*(immer wieder|schon wieder|ursache)|debugg", ["diagnosing-bugs"]),
+    (r"\btdd\b|testgetrieben|tests? zuerst", ["tdd"]),
+    (r"(logik|ablauf) .*(ausprobier|prototyp|durchspiel)", ["prototype-matt"]),
+    (r"schnittstelle .*(entwerf|entwurf|gestalt)|code-?(struktur|architektur)", ["codebase-design"]),
+    (r"fachbegriffe|glossar", ["domain-modeling"]),
+    (r"(einrichtungs|setup)-?(assistent|skript)|durch die einrichtung führ", ["wizard"]),
+    (r"(pull request|\bpr\b)-?.*(text|beschreibung)", ["pr"]),
+    (r"claude\.md|agents\.md|skill\.md", ["writing-for-agents"]),
     (r"skills? (für|such|find|install)|gibt es (einen|ein) skill|skills\.sh", ["find-skills"]),
 ]
 

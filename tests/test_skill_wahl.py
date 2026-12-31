@@ -50,6 +50,10 @@ class SkillWahlTest(unittest.TestCase):
             ("frag mal Codex was er davon hält", "council"),
             ("mach einen Screenshot vom Shop", "playwright-cli"),
             ("teste den Kaufweg im Shop", "playwright-cli"),
+            ("frag mich aus zu meinem Launch-Plan", "grilling"),
+            ("mach mir einen Fragebogen für die Fabrik", "to-questionnaire"),
+            ("das verstehe ich nicht", "wait-what"),
+            ("bring mir Shopify bei", "teach"),
         ]:
             self.assertIn(erwartet, sw.waehle(text), text)
 
